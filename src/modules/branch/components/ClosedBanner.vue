@@ -55,7 +55,7 @@ const reason = computed(() =>
 </script>
 
 <template>
-  <div v-if="state" class="w-full max-w-7xl mx-auto px-4 py-4 has-[+.story-strip]:pt-6">
+  <div v-if="state" class="closed-banner-spacing w-full max-w-7xl mx-auto px-4 pb-4">
     <div
       class="closed-banner relative isolate flex min-h-32 items-center overflow-hidden rounded-3xl p-4 sm:min-h-36 sm:p-5"
     >
@@ -75,6 +75,33 @@ const reason = computed(() =>
 </template>
 
 <style scoped>
+.closed-banner-spacing {
+  /* The 60px header centers the 36px mobile menu icon and the 48px desktop cart. */
+  --header-control-gap: calc(var(--spacing) * 3);
+  --following-gap: calc(var(--spacing) * 4);
+  --story-outline: 0px;
+  padding-top: calc(var(--following-gap) - var(--story-outline) - var(--header-control-gap));
+}
+
+.closed-banner-spacing:has(+ .story-strip) {
+  /* The story track adds 8px of padding to the 16px between sections. */
+  --following-gap: calc(var(--spacing) * 6);
+}
+
+.closed-banner-spacing:has(+ .story-strip .story-card.outline-3) {
+  --story-outline: 5px;
+}
+
+.closed-banner-spacing:has(+ .story-strip--loading:not(:focus-within)) {
+  --story-outline: 4px;
+}
+
+@media (width >= 768px) {
+  .closed-banner-spacing {
+    --header-control-gap: calc(var(--spacing) * 1.5);
+  }
+}
+
 .closed-banner {
   --closed-bg: color-mix(in srgb, var(--color-primary) 18%, var(--surface-card, white));
   background: var(--closed-bg);
