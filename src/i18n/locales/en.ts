@@ -370,7 +370,13 @@ export const en: typeof ru = {
     },
     paused: {
       title: 'Not taking orders for now',
-      until: 'until {time}',
+      until: 'Until {time}',
+    },
+    cutoff: {
+      title: 'Ordering has ended',
+      todayBanner: 'Ordering resumes today at {time}',
+      tomorrowBanner: 'Ordering resumes tomorrow at {time}',
+      later: 'Ordering resumes on {day} at {time}',
     },
     schedule: {
       notSet: 'Schedule not specified',

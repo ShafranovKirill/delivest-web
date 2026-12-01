@@ -255,12 +255,12 @@ function pickPayment(method: OrderFormValues['payment_method']) {
   paymentOpen.value = false
 }
 
-const { isOpen, isPaused, opensAt, now } = useBranchOpening()
+const { isOrderIntakeOpen, isPaused, orderIntakeOpensAt, now } = useBranchOpening()
 
 const closedNotice = computed(() => {
-  if (isOpen.value || isPaused.value) return null
+  if (isOrderIntakeOpen.value || isPaused.value) return null
 
-  const date = opensAt.value
+  const date = orderIntakeOpensAt.value
   if (!date) return null
 
   const time = formatClock(date, intlLocale(), { hour: '2-digit', minute: '2-digit' })

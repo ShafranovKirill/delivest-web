@@ -1,49 +1,75 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import { storeToRefs } from 'pinia'
 import { useI18n } from 'vue-i18n'
 import { intlLocale } from '@/i18n'
+import SvgArtwork from '@/modules/shared/components/ui/SvgArtwork.vue'
+import maintenanceArtwork from '@/assets/illustrations/maintenance-cafe.svg?raw'
 import { useBranchOpening } from '../composables/useBranchOpening'
+import { useBranchStore } from '../stores/branch.store'
+import { formatPausedUntil } from '../utils/pausedUntil'
 import { addDays } from '../utils/workWindow'
 import { formatClock, sameDay } from '../utils/zonedTime'
 import ClosedCafeIllustration from './ClosedCafeIllustration.vue'
 
 const { t } = useI18n()
-const { isOpen, isPaused, opensAt, now } = useBranchOpening()
+const { activeBranch } = storeToRefs(useBranchStore())
+const { isScheduleOpen, isPaused, opensAt, isOrderIntakeOpen, orderIntakeOpensAt, now } =
+  useBranchOpening()
 
-const opening = computed(() => {
-  if (isPaused.value) return t('branch.closed.noOpening')
+const state = computed(() => {
+  if (!isScheduleOpen.value) return 'closed'
+  if (isPaused.value) return 'paused'
+  if (!isOrderIntakeOpen.value) return 'cutoff'
+  return null
+})
 
-  const date = opensAt.value
-  if (!date) return t('branch.closed.noOpening')
+const description = computed(() => {
+  if (state.value === 'closed' && isPaused.value) return t('branch.closed.noOpening')
+  if (state.value === 'paused') {
+    const info = activeBranch.value?.branch_info
+    const until = info?.intake?.until
+    const time = until && formatPausedUntil(until, intlLocale(), info.timezone)
+    return time ? t('branch.paused.until', { time }) : null
+  }
+  const isCutoff = state.value === 'cutoff'
+  const date = isCutoff ? orderIntakeOpensAt.value : opensAt.value
+  if (!date) return null
 
+  const message = isCutoff ? 'branch.cutoff' : 'branch.closed'
   const time = formatClock(date, intlLocale(), { hour: '2-digit', minute: '2-digit' })
-  if (sameDay(date, now.value)) return t('branch.closed.todayBanner', { time })
-  if (sameDay(date, addDays(now.value, 1))) return t('branch.closed.tomorrowBanner', { time })
+  if (sameDay(date, now.value)) return t(`${message}.todayBanner`, { time })
+  if (sameDay(date, addDays(now.value, 1))) return t(`${message}.tomorrowBanner`, { time })
 
   const day = formatClock(date, intlLocale(), {
     weekday: 'short',
     day: 'numeric',
     month: 'long',
   })
-  return t('branch.closed.later', { day, time })
+  return t(`${message}.later`, { day, time })
 })
+
+const reason = computed(() =>
+  state.value === 'paused' ? activeBranch.value?.branch_info?.intake?.reason : null,
+)
 </script>
 
 <template>
-  <div v-if="!isOpen" class="w-full max-w-7xl mx-auto px-4 pb-4">
+  <div v-if="state" class="w-full max-w-7xl mx-auto px-4 pb-4">
     <div
       class="closed-banner relative isolate flex min-h-32 items-center overflow-hidden rounded-3xl p-4 sm:min-h-36 sm:p-5"
     >
-      <div class="relative z-10 min-w-0 pr-[clamp(5rem,24vw,7.1875rem)]">
+      <div class="relative z-10 min-w-0 pe-[clamp(5.5rem,28vw,10rem)] sm:pe-52">
         <p class="closed-banner__title text-xl font-semibold leading-tight sm:text-2xl">
-          {{ t('branch.closed.title') }}
+          {{ t(`branch.${state}.title`) }}
         </p>
-        <p class="mt-2 text-base leading-snug text-gray-700">{{ opening }}</p>
+        <p v-if="description" class="mt-2 text-base leading-snug text-gray-700">
+          {{ description }}
+        </p>
+        <p v-if="reason" class="mt-1 text-sm leading-snug text-gray-700">{{ reason }}</p>
       </div>
-      <ClosedCafeIllustration
-        class="pointer-events-none absolute right-3 top-1/2 z-0 h-[clamp(4.5rem,24vw,7.1875rem)] w-auto -translate-y-1/2 text-primary-strong sm:right-4"
-        aria-hidden="true"
-      />
+      <ClosedCafeIllustration v-if="state !== 'paused'" class="banner-artwork" aria-hidden="true" />
+      <SvgArtwork v-else :source="maintenanceArtwork" class="banner-artwork" aria-hidden="true" />
     </div>
   </div>
 </template>
@@ -56,5 +82,23 @@ const opening = computed(() => {
 
 .closed-banner__title {
   color: color-mix(in srgb, var(--color-primary) 55%, var(--color-gray-600));
+}
+
+.banner-artwork {
+  position: absolute;
+  top: 50%;
+  inset-inline-end: clamp(0.75rem, 3vw, 1rem);
+  z-index: 0;
+  width: clamp(5.5rem, 28vw, 10rem);
+  height: auto;
+  transform: translateY(-50%);
+  color: var(--color-primary-strong);
+  pointer-events: none;
+}
+
+@media (min-width: 40rem) {
+  .banner-artwork {
+    width: 13rem;
+  }
 }
 </style>

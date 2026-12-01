@@ -371,7 +371,13 @@ export const ru = {
     },
     paused: {
       title: 'Временно не принимаем заказы',
-      until: 'до {time}',
+      until: 'До {time}',
+    },
+    cutoff: {
+      title: 'Приём заказов завершён',
+      todayBanner: 'Сегодня начнём принимать заказы в {time}',
+      tomorrowBanner: 'Завтра начнём принимать заказы в {time}',
+      later: 'Начнём принимать заказы {day} в {time}',
     },
     schedule: {
       notSet: 'Расписание не указано',
