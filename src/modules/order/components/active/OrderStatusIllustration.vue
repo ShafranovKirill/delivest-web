@@ -42,10 +42,7 @@ const iconSource = computed(() => {
   )
     .split(/\s+/)
     .map(Number)
-  const scalePadding =
-    !props.awaitingPayment && (props.status === 'created' || props.status === 'accepted')
-      ? 1.25 / 0.85
-      : 1.25
+  const scalePadding = 1.25
   const frameWidth = Math.max(width, (height * 4) / 3) * scalePadding
   const frameHeight = Math.max(height, (width * 3) / 4) * scalePadding
   const viewBox = [

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 300"
+     preserveAspectRatio="xMinYMid meet" fill="currentColor"
+     aria-hidden="true" focusable="false">
+  <path opacity=".15" d="M-20 36 C58 33 130 71 146 137
+    C164 212 129 265 76 312 H53 C105 264 145 208 130 145
+    C116 88 58 61 -20 65 Z"/>
+  <path opacity=".27" d="M-20 93 C39 90 89 114 103 162
+    C121 222 81 274 34 312 H-2 C53 263 93 216 80 171
+    C68 130 24 116 -20 120 Z"/>
+  <path opacity=".46" d="M128 43 C129 40 133 40 134 43
+    C136 52 140 56 149 58 C152 59 152 63 149 64
+    C140 66 136 70 134 79 C133 82 129 82 128 79
+    C126 70 122 66 113 64 C110 63 110 59 113 58
+    C122 56 126 52 128 43 Z"/>
+</svg>
