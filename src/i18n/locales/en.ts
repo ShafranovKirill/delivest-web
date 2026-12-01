@@ -706,6 +706,7 @@ export const en: typeof ru = {
       stages: 'Order stages',
       loadFailed: 'Could not open the order',
       loadFailedHint: 'Contact the branch to check your order.',
+      signInToOpen: 'Sign in with the phone number you used to place the order.',
       number: 'Order number',
       operatorCall: 'The operator will call to confirm',
       hint: 'It usually takes up to {time}. If there is no call, please call us.',

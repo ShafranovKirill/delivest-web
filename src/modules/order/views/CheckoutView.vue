@@ -17,6 +17,7 @@ import { useI18n } from 'vue-i18n'
 import { useFunnelAnalytics } from '@/modules/analytics/useFunnelAnalytics'
 import { pendingPrivateSession } from '@/api/storefront'
 import { useAuthStore } from '@/modules/auth/stores/auth.store'
+import AuthRequired from '@/modules/auth/components/AuthRequired.vue'
 
 const router = useRouter()
 const route = useRoute()
@@ -47,10 +48,7 @@ function jumpToTop() {
 
 onMounted(async () => {
   jumpToTop()
-  if (route.params.orderId) {
-    await orderStore.loadOrder(String(route.params.orderId))
-    return
-  }
+  if (route.params.orderId) return
   orderStore.resetOrderState()
   try {
     const pending = pendingPrivateSession(branchStore.activeBranch?.id ?? '', authStore.sessionEpoch)
@@ -62,12 +60,17 @@ onMounted(async () => {
 })
 
 watch(
-  () => [route.params.slug, route.params.orderId],
-  async ([slug, id], [oldSlug]) => {
-    if (slug !== oldSlug) orderStore.resetOrderState()
-    if (id) await orderStore.loadOrder(String(id))
-    else orderStore.resetOrderState()
+  [
+    () => route.params.slug,
+    () => route.params.orderId,
+    () => route.params.orderId ? authStore.sessionEpoch : null,
+    () => Boolean(route.params.orderId && authStore.sessionChanging),
+  ],
+  ([slug, id, , sessionChanging], [previousSlug]) => {
+    if (previousSlug && (!id || slug !== previousSlug)) orderStore.resetOrderState()
+    if (id && !sessionChanging) void orderStore.loadOrder(String(id))
   },
+  { immediate: true },
 )
 onUnmounted(() => orderStore.resetOrderState())
 
@@ -102,7 +105,7 @@ watch(
 <template>
   <PageShell>
     <Message
-      v-if="orderStore.errorMessage"
+      v-if="orderStore.errorMessage && !route.params.orderId"
       severity="error"
       class="mb-4 rounded-2xl!"
       :closable="false"
@@ -113,10 +116,15 @@ watch(
     <SkeletonList
       v-if="
         (cartStore.isLoading && !cartStore.isInitialized && !route.params.orderId) ||
-        (route.params.orderId && orderStore.isLoading)
+        (route.params.orderId && (orderStore.isLoading || authStore.sessionChanging))
       "
       class="flex flex-col gap-3 sm:gap-4"
       item-class="h-40 rounded-3xl!"
+    />
+
+    <AuthRequired
+      v-else-if="route.params.orderId && step !== 3 && authStore.isEnabled && !authStore.isAuthenticated"
+      :text="t('order.success.signInToOpen')"
     />
 
     <EmptyState
@@ -125,11 +133,19 @@ watch(
       :title="t('order.success.loadFailed')"
       :text="t('order.success.loadFailedHint')"
     >
-      <Button
-        :label="t('common.callUs')"
-        rounded
-        @click="router.push({ name: 'contacts', params: { slug: route.params.slug } })"
-      />
+      <div class="flex flex-wrap justify-center gap-3">
+        <Button
+          :label="t('order.success.backToMenu')"
+          rounded
+          @click="router.push({ name: 'menu', params: { slug: route.params.slug } })"
+        />
+        <Button
+          :label="t('common.callUs')"
+          severity="secondary"
+          rounded
+          @click="router.push({ name: 'contacts', params: { slug: route.params.slug } })"
+        />
+      </div>
     </EmptyState>
 
     <EmptyState
