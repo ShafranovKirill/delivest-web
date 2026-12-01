@@ -55,7 +55,7 @@ const reason = computed(() =>
 </script>
 
 <template>
-  <div v-if="state" class="w-full max-w-7xl mx-auto px-4 pb-4">
+  <div v-if="state" class="w-full max-w-7xl mx-auto px-4 py-4 has-[+.story-strip]:pt-6">
     <div
       class="closed-banner relative isolate flex min-h-32 items-center overflow-hidden rounded-3xl p-4 sm:min-h-36 sm:p-5"
     >
