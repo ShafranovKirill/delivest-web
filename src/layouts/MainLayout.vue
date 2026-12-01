@@ -6,6 +6,7 @@ import { useTopMailAnalytics } from '@/modules/analytics/useTopMailAnalytics'
 import { useBranchStore } from '@/modules/branch/stores/branch.store'
 import { useAuthStore } from '@/modules/auth/stores/auth.store'
 import { useFunnelAnalytics } from '@/modules/analytics/useFunnelAnalytics'
+import { useMobileCampaign } from '@/modules/analytics/useMobileCampaign'
 import { useSourceClaim } from '@/modules/analytics/useSourceClaim'
 import BranchSelectModal from '@/modules/branch/components/BranchSelectModal.vue'
 import { useViewportStore } from '@/modules/shared/stores/viewport.store'
@@ -32,6 +33,7 @@ metrika.start()
 useTopMailAnalytics()
 watch(() => route.fullPath, () => metrika.page(), { immediate: true })
 useSourceClaim()
+useMobileCampaign()
 watch(
   () => [branchStore.activeBranch?.id, branchStore.activeBranch?.branch_info?.analytics_funnel_enabled, authStore.client?.id, authStore.sessionEpoch],
   ([branchId]) => { if (branchId) analytics.track('visit') },
