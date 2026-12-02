@@ -267,7 +267,7 @@ export interface paths {
     }
     /**
      * Токен для подключения к сокету
-     * @description Подключение: `/socket/websocket?token=...`. Каналы `orders` (событие `order`) и `auth:<confirmation_id>` (событие `confirmed`, после него токены забираются через `/client/auth/call/{id}/complete`).
+     * @description Подключение: `/socket/websocket?token=...`. Для Android требуется действующая сессия устройства. Мобильный токен действует 60 секунд для подключения к каналу `orders` (событие `order`). Браузерные клиенты также могут подключаться к каналам витрины и `auth:<confirmation_id>` (событие `confirmed`, после него токены забираются через `/client/auth/call/{id}/complete`).
      */
     get: operations['DelivestWeb.Client.Socket.SocketController.token']
     put?: never
@@ -1251,7 +1251,7 @@ export interface paths {
     }
     /**
      * Активные заказы
-     * @description Заказы текущей сессии, которые ещё не завершены и созданы не раньше нескольких часов назад. Статус берётся из CRM, если заказ обрабатывается в ней.
+     * @description Без scope сохраняется прежняя выборка недавних заказов. scope=all возвращает страницу всех незавершённых заказов владельца.
      */
     get: operations['DelivestWeb.Client.Order.OrderController.active']
     put?: never
@@ -1394,6 +1394,180 @@ export interface paths {
     patch?: never
     trace?: never
   }
+  '/client/mobile/account-deletion': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Read the guest's account deletion request */
+    get: operations['DelivestWeb.Client.Auth.AuthController.account_deletion_status']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/client/mobile/account-deletion/call': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    /** Confirm the current phone to request account deletion */
+    post: operations['DelivestWeb.Client.Auth.AuthController.start_account_deletion']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/client/mobile/account-deletion/call/{id}/complete': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    /** Submit an account deletion request after confirming the phone */
+    post: operations['DelivestWeb.Client.Auth.AuthController.complete_account_deletion']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/client/mobile/account-deletion/call/{id}/confirm': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    /** Verify a flash-call code for an account deletion request */
+    post: operations['DelivestWeb.Client.Auth.AuthController.confirm_account_deletion']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/client/mobile/auth/call/{id}/complete': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    /** Complete Android sign-in */
+    post: operations['DelivestWeb.Client.Auth.AuthController.mobile_complete']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/client/mobile/auth/logout': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    /** Revoke an Android device session */
+    post: operations['DelivestWeb.Client.Auth.AuthController.mobile_logout']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/client/mobile/auth/refresh': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    /** Rotate an Android refresh token */
+    post: operations['DelivestWeb.Client.Auth.AuthController.mobile_refresh']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/client/mobile/campaigns/{id}/open': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    /** Record one Android campaign opening for the authenticated guest */
+    post: operations['DelivestWeb.Client.MobileCampaignController.open']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/client/mobile/devices/{installation_id}': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    /** Register or rotate a RuStore address for this installation */
+    put: operations['DelivestWeb.Client.MobileDevicesController.upsert']
+    post?: never
+    /** Remove the RuStore address for this installation */
+    delete: operations['DelivestWeb.Client.MobileDevicesController.delete']
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/client/orders/recovery': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /**
+     * Найти результат оформления в Android
+     * @description Возвращает ID заказа по исходному ключу оформления и филиалу в действующей Android-сессии владельца. Заказ и оплата не меняются.
+     */
+    get: operations['DelivestWeb.Client.Order.OrderController.recovery']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
 }
 export type webhooks = Record<string, never>
 export interface components {
@@ -1401,6 +1575,7 @@ export interface components {
     /** ActiveOrdersResponse */
     ActiveOrdersResponse: {
       data: components['schemas']['ActiveOrder'][]
+      next_cursor?: string | null
     }
     /** LegalDocumentResponse */
     LegalDocumentResponse: {
@@ -1460,7 +1635,7 @@ export interface components {
       cash_given?: number | null
       /** @example Без лука */
       comment?: string | null
-      /** @description Подтверждённая итоговая сумма онлайн-оплаты, в копейках */
+      /** @description Подтверждённая итоговая сумма с доставкой, в копейках. Проверяется при заказе из Android и при оплате сохранённым способом */
       confirmed_payment_total?: number | null
       /**
        * Format: date_time
@@ -1719,6 +1894,15 @@ export interface components {
       saved_payment_methods_enabled: boolean
       /** @enum {string} */
       timestamp_format: 'RFC3339'
+      android?: {
+        /** Format: uuid */
+        app_id: string
+        /** @enum {integer} */
+        contract_version: 1
+        device_sessions: boolean
+        rustore_push: boolean
+        update_url?: string | null
+      }
     }
     /** ItemModifier */
     ItemModifier: {
@@ -1735,6 +1919,11 @@ export interface components {
       price: number
       /** @example 1 */
       quantity: number
+      /**
+       * Format: uuid
+       * @description Идентификатор модификатора в каталоге для позиции заказа
+       */
+      modifier_id?: string | null
     }
     /** GeoAddress */
     GeoAddress: {
@@ -2054,6 +2243,7 @@ export interface components {
         subtotal_amount: number
         /** @example 118000 */
         total_amount: number
+        payment_retry_available?: boolean
       }
     }
     /** ModifierChoice */
@@ -2674,6 +2864,7 @@ export interface components {
       subtotal_amount: number
       /** @example 118000 */
       total_amount: number
+      payment_retry_available?: boolean
     }
     /** FunnelBatchRequest */
     FunnelBatchRequest: {
@@ -2881,6 +3072,24 @@ export interface components {
     /** StocksListResponse */
     StocksListResponse: {
       data?: components['schemas']['StockResponse'][]
+    }
+    /** MobileInstallationRequest */
+    MobileInstallationRequest: {
+      /** Format: uuid */
+      installation_id: string
+    }
+    /** MobileRefreshRequest */
+    MobileRefreshRequest: {
+      refresh_token: string
+      /** Format: uuid */
+      rotation_id: string
+    }
+    /** OrderRecoveryResponse */
+    OrderRecoveryResponse: {
+      data: {
+        /** Format: uuid */
+        id: string
+      }
     }
   }
   responses: never
@@ -3293,7 +3502,7 @@ export interface operations {
               /** @example 3 */
               total_quantity: number
             } | null
-            socket_token: string
+            socket_token: string | null
           }
         }
       }
@@ -5228,6 +5437,7 @@ export interface operations {
       content: {
         'application/json': {
           fallback_to_new_method?: boolean
+          retry_payment?: boolean
         }
       }
     }
@@ -7069,7 +7279,14 @@ export interface operations {
   }
   'DelivestWeb.Client.Order.OrderController.active': {
     parameters: {
-      query?: never
+      query?: {
+        /** @description all включает выборку по состоянию */
+        scope?: string
+        /** @description Размер страницы 1–100, по умолчанию 25 */
+        limit?: number
+        /** @description next_cursor предыдущей страницы */
+        cursor?: string
+      }
       header?: never
       path?: never
       cookie?: never
@@ -7512,6 +7729,486 @@ export interface operations {
             code: number
             description: string
           }[]
+        }
+      }
+    }
+  }
+  'DelivestWeb.Client.Auth.AuthController.account_deletion_status': {
+    parameters: {
+      query?: never
+      header: {
+        'x-delivest-app-id': string
+      }
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Current request or null */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            data: {
+              /** Format: uuid */
+              id: string
+              /** @enum {string} */
+              status: 'submitted'
+              /** Format: date-time */
+              submitted_at: string
+            } | null
+          }
+        }
+      }
+      /** @description Invalid Android session */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
+        }
+      }
+    }
+  }
+  'DelivestWeb.Client.Auth.AuthController.start_account_deletion': {
+    parameters: {
+      query?: never
+      header: {
+        'x-delivest-app-id': string
+      }
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Phone challenge or an existing request */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json':
+            | components['schemas']['StartCallResponse']
+            | {
+                data: {
+                  /** Format: uuid */
+                  id: string
+                  /** @enum {string} */
+                  status: 'submitted'
+                  /** Format: date-time */
+                  submitted_at: string
+                } | null
+              }
+        }
+      }
+      /** @description Invalid Android session */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
+        }
+      }
+      /** @description Rate limited */
+      429: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
+        }
+      }
+      /** @description Call unavailable */
+      503: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
+        }
+      }
+    }
+  }
+  'DelivestWeb.Client.Auth.AuthController.complete_account_deletion': {
+    parameters: {
+      query?: never
+      header: {
+        'x-delivest-app-id': string
+      }
+      path: {
+        id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Submitted */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            data: {
+              /** Format: uuid */
+              id: string
+              /** @enum {string} */
+              status: 'submitted'
+              /** Format: date-time */
+              submitted_at: string
+            } | null
+          }
+        }
+      }
+      /** @description Pending call */
+      202: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ClientSessionResponse']
+        }
+      }
+      /** @description Invalid Android session */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
+        }
+      }
+      /** @description Challenge unavailable */
+      404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
+        }
+      }
+    }
+  }
+  'DelivestWeb.Client.Auth.AuthController.confirm_account_deletion': {
+    parameters: {
+      query?: never
+      header: {
+        'x-delivest-app-id': string
+      }
+      path: {
+        id: string
+      }
+      cookie?: never
+    }
+    /** @description Code */
+    requestBody?: {
+      content: {
+        'application/json': components['schemas']['ConfirmCodeRequest']
+      }
+    }
+    responses: {
+      /** @description Confirmed */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ClientSessionResponse']
+        }
+      }
+      /** @description Invalid Android session */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
+        }
+      }
+      /** @description Challenge unavailable */
+      404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
+        }
+      }
+      /** @description Invalid code */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
+        }
+      }
+      /** @description Rate limited */
+      429: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
+        }
+      }
+    }
+  }
+  'DelivestWeb.Client.Auth.AuthController.mobile_complete': {
+    parameters: {
+      query?: never
+      header?: {
+        'x-delivest-app-id'?: string
+      }
+      path: {
+        id: string
+      }
+      cookie?: never
+    }
+    /** @description Installation */
+    requestBody?: {
+      content: {
+        'application/json': components['schemas']['MobileInstallationRequest']
+      }
+    }
+    responses: {
+      /** @description Device session */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ClientSessionResponse']
+        }
+      }
+      /** @description Pending call */
+      202: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ClientSessionResponse']
+        }
+      }
+      /** @description Unknown app or installation */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
+        }
+      }
+    }
+  }
+  'DelivestWeb.Client.Auth.AuthController.mobile_logout': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** @description Device refresh token */
+    requestBody?: {
+      content: {
+        'application/json': components['schemas']['RefreshRequest']
+      }
+    }
+    responses: {
+      /** @description Session revoked */
+      204: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Invalid token */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
+        }
+      }
+    }
+  }
+  'DelivestWeb.Client.Auth.AuthController.mobile_refresh': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** @description Rotation */
+    requestBody?: {
+      content: {
+        'application/json': components['schemas']['MobileRefreshRequest']
+      }
+    }
+    responses: {
+      /** @description Device session */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ClientSessionResponse']
+        }
+      }
+      /** @description Invalid token */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
+        }
+      }
+    }
+  }
+  'DelivestWeb.Client.MobileCampaignController.open': {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Campaign action */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            data?: Record<string, never> | null
+          }
+        }
+      }
+      /** @description Invalid or expired link */
+      404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
+        }
+      }
+    }
+  }
+  'DelivestWeb.Client.MobileDevicesController.upsert': {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        installation_id: string
+      }
+      cookie?: never
+    }
+    /** @description Device */
+    requestBody?: {
+      content: {
+        'application/json': {
+          allowed: boolean
+          push_token: string
+        }
+      }
+    }
+    responses: {
+      /** @description Registered */
+      204: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Invalid device */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
+        }
+      }
+    }
+  }
+  'DelivestWeb.Client.MobileDevicesController.delete': {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        installation_id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Removed */
+      204: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Invalid session */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
+        }
+      }
+    }
+  }
+  'DelivestWeb.Client.Order.OrderController.recovery': {
+    parameters: {
+      query: {
+        branch_id: string
+      }
+      header: {
+        'x-delivest-app-id': string
+        'Idempotency-Key': string
+      }
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Найден исходный заказ */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['OrderRecoveryResponse']
+        }
+      }
+      /** @description Недействительная сессия устройства */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
+        }
+      }
+      /** @description Заказ не найден */
+      404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
         }
       }
     }
