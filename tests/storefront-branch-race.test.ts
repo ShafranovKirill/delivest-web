@@ -107,3 +107,21 @@ it('rejects direct routes for disabled optional customer pages while keeping the
   }
   expect(await branchMiddleware({ name: 'menu', params: { slug: 'pilot' }, fullPath: '/pilot' } as Parameters<typeof branchMiddleware>[0])).toBe(true)
 })
+
+it('opens an exact mobile fallback order and ignores malformed or repeated IDs', async () => {
+  const orderId = '12345678-1234-4333-8234-123456789abc'
+  const branch = { ...payload('pilot'), selected_branch: pilot, branches: [pilot] }
+  loadStorefront.mockResolvedValue(branch)
+  const navigate = (order: string | string[]) =>
+    branchMiddleware({
+      name: 'menu', params: { slug: 'pilot' }, query: { order }, fullPath: '/pilot',
+    } as Parameters<typeof branchMiddleware>[0])
+
+  await expect(navigate(orderId)).resolves.toEqual({
+    name: 'order-confirmation',
+    params: { slug: 'pilot', orderId },
+    replace: true,
+  })
+  await expect(navigate('https://outside.invalid')).resolves.toBe(true)
+  await expect(navigate([orderId, orderId])).resolves.toBe(true)
+})

@@ -1,0 +1,35 @@
+<svg
+    viewBox="0 0 220 100"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    focusable="false"
+   style="--summary-bg:#eee2e4;color:#48010c">
+    <path d="M28 34h164v57H28z" fill="var(--summary-bg)" stroke="currentColor" stroke-width="2.5" />
+    <path d="M22 33 38 9h144l16 24H22Z" fill="currentColor" />
+    <path
+      d="m43 9-9 24h20l8-24H43Zm39 0-4 24h20l3-24H82Zm39 0 3 24h20l-4-24h-19Zm38 0 8 24h20L178 9h-19Z"
+      fill="var(--summary-bg)"
+    />
+    <path
+      d="M22 33c0 10 16 10 16 0 0 10 16 10 16 0 0 10 16 10 16 0 0 10 16 10 16 0 0 10 16 10 16 0 0 10 16 10 16 0 0 10 16 10 16 0 0 10 16 10 16 0 0 10 16 10 16 0 0 10 16 10 16 0 0 10 16 10 16 0"
+      stroke="currentColor"
+      stroke-width="2"
+    />
+    <path d="M48 91V47h39v44m7 0V51h25v40" stroke="currentColor" stroke-width="3" />
+    <path d="M97 54h19v19H97z" fill="currentColor" />
+    <path d="M128 49h46v27h-46zM126 78h50" stroke="currentColor" stroke-width="2.5" />
+    <path
+      d="m140 68 11-11m2 13 11-11"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+    />
+    <path
+      d="m87 91 5-19h15l5 19H87Z"
+      fill="var(--summary-bg)"
+      stroke="currentColor"
+      stroke-width="2.5"
+    />
+    <path d="M95 74v-4a5 5 0 0 1 10 0v4" stroke="currentColor" stroke-width="2.5" />
+    <path d="M9 92h202" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+  </svg>

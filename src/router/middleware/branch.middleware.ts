@@ -3,11 +3,18 @@ import type { RouteLocationNormalized } from 'vue-router'
 import { publicLandingTarget } from '../publicLanding'
 import { primeSession } from '../primeSession'
 
+const ORDER_ID = /^[a-f\d]{8}(?:-[a-f\d]{4}){3}-[a-f\d]{12}$/i
+
 export async function branchMiddleware(to: RouteLocationNormalized) {
   const branchStore = useBranchStore()
   const urlSlug = to.params.slug as string | undefined
 
   if (urlSlug) {
+    const orderId = to.query?.order
+    if (to.name === 'menu' && typeof orderId === 'string' && ORDER_ID.test(orderId)) {
+      return { name: 'order-confirmation', params: { slug: urlSlug, orderId }, replace: true }
+    }
+
     try {
       if (branchStore.activeBranch?.slug !== urlSlug) await branchStore.selectBranchBySlug(urlSlug)
       primeSession()

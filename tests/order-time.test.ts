@@ -2,7 +2,12 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { reactive, ref } from 'vue'
 import { useOrderTime } from '@/modules/order/composables/useOrderTime'
 
-type Schedule = { enabled: boolean; open: string | null; close: string | null }
+type Schedule = {
+  enabled: boolean
+  open: string | null
+  close: string | null
+  order_until?: string
+}
 const branch = reactive<{
   activeBranch: {
     branch_info: {
@@ -120,6 +125,30 @@ describe('useOrderTime', () => {
     expect(result.asapAvailable.value).toBe(false)
     expect(result.fallback()).toBe('2026-11-16T11:30:00')
     expect(result.isAvailable('2026-11-16T12:00:00')).toBe(false)
+  })
+
+  it('accepts an ASAP order after closing and keeps the delivery estimate when the cutoff is later', () => {
+    branch.activeBranch.branch_info.working_hours = {
+      monday: { ...open('09:00', '10:00'), order_until: '10:25' },
+    }
+
+    const result = useOrderTime(ref('delivery'))
+
+    expect(result.asapAvailable.value).toBe(true)
+    expect(result.asapLabel.value).toBe('≈ 10:50')
+    expect(result.fallback()).toBeNull()
+  })
+
+  it('stops immediately at the explicit cutoff even when the branch is still open', () => {
+    vi.setSystemTime(new Date('2026-11-16T07:15:00Z'))
+    branch.activeBranch.branch_info.working_hours = {
+      monday: { ...open('09:00', '20:00'), order_until: '10:15' },
+    }
+
+    const result = useOrderTime(ref('delivery'))
+
+    expect(result.asapAvailable.value).toBe(false)
+    expect(result.days.value[0]?.ranges).toEqual([])
   })
 
   it('keeps an ASAP estimate already on a ten-minute boundary', () => {

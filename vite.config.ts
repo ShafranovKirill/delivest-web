@@ -1,5 +1,6 @@
 import { fileURLToPath, URL } from 'node:url'
 import path from 'node:path'
+import { readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { pathToFileURL } from 'node:url'
 
@@ -15,6 +16,7 @@ import IconsResolver from 'unplugin-icons/resolver'
 import { customCollectionsList, customIconCollections } from './src/utils/icons.js'
 
 const __dirname = fileURLToPath(new URL('.', import.meta.url))
+const bootLoaderSvg = readFileSync(new URL('./src/assets/boot/basket-loader.svg', import.meta.url), 'utf8')
 
 export default defineConfig(async ({ mode }) => {
   const rootDir = path.resolve(__dirname, './')
@@ -50,6 +52,13 @@ export default defineConfig(async ({ mode }) => {
     },
     build: { manifest: analyze },
     plugins: [
+      {
+        name: 'inline-boot-loader',
+        transformIndexHtml: {
+          order: 'pre',
+          handler: (html: string) => html.replace('<!-- BOOT_LOADER_SVG -->', bootLoaderSvg),
+        },
+      },
       vue(),
       loadedEnv.VITE_DEVTOOLS !== 'false' && vueDevTools(),
       tailwindcss(),

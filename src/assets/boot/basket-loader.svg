@@ -1,0 +1,184 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 -25 160 141" fill="currentColor" role="img" aria-label="Загрузка"><style>
+.db-item,.db-shell,.db-l,.db-r{animation-duration:2.88s;animation-iteration-count:infinite;animation-timing-function:linear}
+.db-f0{animation-name:db-flight0;transform:translate(65.30px,56.00px);opacity:1}
+@keyframes db-flight0{0.000%{transform:translate(41.08px,-1.66px) rotate(-21.4deg) scale(1,1);opacity:0.97}0.694%{transform:translate(41.92px,-2.30px) rotate(-21.22deg) scale(1,1);opacity:1}1.389%{transform:translate(42.76px,-2.83px) rotate(-21.03deg) scale(1,1);opacity:1}2.083%{transform:translate(43.60px,-3.24px) rotate(-20.81deg) scale(1,1);opacity:1}2.778%{transform:translate(44.44px,-3.53px) rotate(-20.58deg) scale(1,1);opacity:1}3.472%{transform:translate(45.28px,-3.72px) rotate(-20.34deg) scale(1,1);opacity:1}4.167%{transform:translate(46.12px,-3.80px) rotate(-20.07deg) scale(1,1);opacity:1}4.861%{transform:translate(46.96px,-3.77px) rotate(-19.79deg) scale(1,1);opacity:1}5.556%{transform:translate(47.80px,-3.62px) rotate(-19.5deg) scale(1,1);opacity:1}6.250%{transform:translate(48.64px,-3.36px) rotate(-19.19deg) scale(1,1);opacity:1}6.944%{transform:translate(49.48px,-3.01px) rotate(-18.87deg) scale(1,1);opacity:1}7.639%{transform:translate(50.32px,-2.52px) rotate(-18.54deg) scale(1,1);opacity:1}8.333%{transform:translate(51.16px,-1.94px) rotate(-18.2deg) scale(1,1);opacity:1}9.028%{transform:translate(52.00px,-1.24px) rotate(-17.85deg) scale(1,1);opacity:1}9.722%{transform:translate(52.84px,-0.42px) rotate(-17.49deg) scale(1,1);opacity:1}10.417%{transform:translate(53.68px,0.49px) rotate(-17.12deg) scale(1,1);opacity:1}11.111%{transform:translate(54.52px,1.54px) rotate(-16.75deg) scale(1,1);opacity:1}11.806%{transform:translate(55.36px,2.67px) rotate(-16.37deg) scale(1,1);opacity:1}12.500%{transform:translate(56.20px,3.31px) rotate(-15.98deg) scale(1,1);opacity:1}13.194%{transform:translate(57.04px,3.92px) rotate(-15.59deg) scale(1,1);opacity:1}13.889%{transform:translate(57.88px,4.65px) rotate(-15.2deg) scale(1,1);opacity:1}14.583%{transform:translate(58.72px,5.49px) rotate(-14.8deg) scale(1,1);opacity:1}15.278%{transform:translate(59.56px,6.44px) rotate(-14.4deg) scale(1,1);opacity:1}15.972%{transform:translate(60.40px,7.50px) rotate(-14deg) scale(1,1);opacity:1}16.667%{transform:translate(61.24px,8.67px) rotate(-13.6deg) scale(1,1);opacity:1}17.361%{transform:translate(62.08px,9.96px) rotate(-13.2deg) scale(1,1);opacity:1}18.056%{transform:translate(62.92px,11.35px) rotate(-12.8deg) scale(1,1);opacity:1}18.750%{transform:translate(63.76px,12.86px) rotate(-12.41deg) scale(1,1);opacity:1}19.444%{transform:translate(64.60px,14.47px) rotate(-12.02deg) scale(1,1);opacity:1}20.139%{transform:translate(65.44px,16.20px) rotate(-11.63deg) scale(1,1);opacity:1}20.833%{transform:translate(66.28px,18.04px) rotate(-11.25deg) scale(1,1);opacity:1}21.528%{transform:translate(67.12px,19.99px) rotate(-10.88deg) scale(1,1);opacity:1}22.222%{transform:translate(67.96px,22.05px) rotate(-10.51deg) scale(1,1);opacity:1}22.917%{transform:translate(68.80px,24.22px) rotate(-10.15deg) scale(1,1);opacity:1}23.611%{transform:translate(69.64px,26.51px) rotate(-9.8deg) scale(1,1);opacity:1}24.306%{transform:translate(70.48px,28.90px) rotate(-9.46deg) scale(1,1);opacity:1}25.000%{transform:translate(71.32px,31.41px) rotate(-9.13deg) scale(1,1);opacity:1}25.694%{transform:translate(72.16px,34.02px) rotate(-8.81deg) scale(1,1);opacity:1}26.389%{transform:translate(73.00px,36.75px) rotate(-8.5deg) scale(1,1);opacity:1}27.083%{transform:translate(73.84px,39.59px) rotate(-8.21deg) scale(1,1);opacity:1}27.778%{transform:translate(74.68px,42.54px) rotate(-7.93deg) scale(1,1);opacity:1}28.472%{transform:translate(75.52px,45.60px) rotate(-7.66deg) scale(1,1);opacity:1}29.167%{transform:translate(76.36px,48.77px) rotate(-7.42deg) scale(1,1);opacity:1}29.861%{transform:translate(77.20px,52.06px) rotate(-7.19deg) scale(1,1);opacity:1}30.556%{transform:translate(78.04px,55.45px) rotate(-6.97deg) scale(1,1);opacity:1}31.250%{transform:translate(78.88px,58.96px) rotate(-6.78deg) scale(1,1);opacity:1}31.944%{transform:translate(79.72px,62.57px) rotate(-6.6deg) scale(1,1);opacity:1}32.639%{transform:translate(80.56px,66.30px) rotate(-6.45deg) scale(1,1);opacity:1}33.333%{transform:translate(81.40px,70.14px) rotate(-6.31deg) scale(1,1);opacity:1}34.028%{transform:translate(82.24px,74.09px) rotate(-6.2deg) scale(1,1);opacity:1}34.722%{transform:translate(83.08px,78.15px) rotate(-6.12deg) scale(1,1);opacity:1}35.417%{transform:translate(83.92px,82.32px) rotate(-6.05deg) scale(1,1);opacity:1}36.111%{transform:translate(84.76px,86.61px) rotate(-6.01deg) scale(1,1);opacity:1}36.806%{transform:translate(85.60px,91.00px) rotate(-6deg) scale(1,1);opacity:1}37.500%{transform:translate(80.00px,94.00px) rotate(0deg) scale(1,1);opacity:0}94.444%{transform:translate(80.00px,94.00px) rotate(0deg) scale(1,1);opacity:0}95.139%{transform:translate(35.20px,9.00px) rotate(-22deg) scale(1,1);opacity:0}95.833%{transform:translate(36.04px,6.84px) rotate(-21.99deg) scale(1,1);opacity:0.05}96.528%{transform:translate(36.88px,4.79px) rotate(-21.95deg) scale(1,1);opacity:0.16}97.222%{transform:translate(37.72px,2.85px) rotate(-21.88deg) scale(1,1);opacity:0.33}97.917%{transform:translate(38.56px,1.02px) rotate(-21.8deg) scale(1,1);opacity:0.52}98.611%{transform:translate(39.40px,-0.06px) rotate(-21.69deg) scale(1,1);opacity:0.71}99.306%{transform:translate(40.24px,-0.92px) rotate(-21.55deg) scale(1,1);opacity:0.86}100.000%{transform:translate(41.08px,-1.66px) rotate(-21.4deg) scale(1,1);opacity:0.97}}
+.db-f1{animation-name:db-flight1;transform:translate(80.00px,56.00px);opacity:1}
+@keyframes db-flight1{0.000%{transform:translate(80.00px,94.00px) rotate(0deg) scale(1,1);opacity:0}27.778%{transform:translate(80.00px,94.00px) rotate(0deg) scale(1,1);opacity:0}28.472%{transform:translate(122.70px,12.00px) rotate(19deg) scale(1,1);opacity:0}29.167%{transform:translate(121.92px,10.18px) rotate(18.99deg) scale(1,1);opacity:0.05}29.861%{transform:translate(121.14px,8.60px) rotate(18.94deg) scale(1,1);opacity:0.16}30.556%{transform:translate(120.36px,7.68px) rotate(18.88deg) scale(1,1);opacity:0.33}31.250%{transform:translate(119.57px,6.86px) rotate(18.78deg) scale(1,1);opacity:0.52}31.944%{transform:translate(118.79px,6.13px) rotate(18.67deg) scale(1,1);opacity:0.71}32.639%{transform:translate(118.01px,5.50px) rotate(18.52deg) scale(1,1);opacity:0.86}33.333%{transform:translate(117.23px,4.97px) rotate(18.36deg) scale(1,1);opacity:0.97}34.028%{transform:translate(116.45px,4.53px) rotate(18.17deg) scale(1,1);opacity:1}34.722%{transform:translate(115.66px,4.19px) rotate(17.97deg) scale(1,1);opacity:1}35.417%{transform:translate(114.88px,3.95px) rotate(17.74deg) scale(1,1);opacity:1}36.111%{transform:translate(114.10px,3.81px) rotate(17.5deg) scale(1,1);opacity:1}36.806%{transform:translate(113.32px,3.77px) rotate(17.23deg) scale(1,1);opacity:1}37.500%{transform:translate(112.54px,3.82px) rotate(16.95deg) scale(1,1);opacity:1}38.194%{transform:translate(111.76px,3.97px) rotate(16.66deg) scale(1,1);opacity:1}38.889%{transform:translate(110.97px,4.22px) rotate(16.34deg) scale(1,1);opacity:1}39.583%{transform:translate(110.19px,4.57px) rotate(16.02deg) scale(1,1);opacity:1}40.278%{transform:translate(109.41px,5.01px) rotate(15.68deg) scale(1,1);opacity:1}40.972%{transform:translate(108.63px,5.55px) rotate(15.33deg) scale(1,1);opacity:1}41.667%{transform:translate(107.85px,6.19px) rotate(14.97deg) scale(1,1);opacity:1}42.361%{transform:translate(107.07px,6.93px) rotate(14.59deg) scale(1,1);opacity:1}43.056%{transform:translate(106.28px,7.77px) rotate(14.21deg) scale(1,1);opacity:1}43.750%{transform:translate(105.50px,8.71px) rotate(13.82deg) scale(1,1);opacity:1}44.444%{transform:translate(104.72px,9.73px) rotate(13.42deg) scale(1,1);opacity:1}45.139%{transform:translate(103.94px,10.36px) rotate(13.02deg) scale(1,1);opacity:1}45.833%{transform:translate(103.16px,10.89px) rotate(12.61deg) scale(1,1);opacity:1}46.528%{transform:translate(102.38px,11.52px) rotate(12.19deg) scale(1,1);opacity:1}47.222%{transform:translate(101.59px,12.24px) rotate(11.77deg) scale(1,1);opacity:1}47.917%{transform:translate(100.81px,13.06px) rotate(11.35deg) scale(1,1);opacity:1}48.611%{transform:translate(100.03px,13.98px) rotate(10.92deg) scale(1,1);opacity:1}49.306%{transform:translate(99.25px,15.00px) rotate(10.5deg) scale(1,1);opacity:1}50.000%{transform:translate(98.47px,16.12px) rotate(10.08deg) scale(1,1);opacity:1}50.694%{transform:translate(97.69px,17.33px) rotate(9.65deg) scale(1,1);opacity:1}51.389%{transform:translate(96.91px,18.64px) rotate(9.23deg) scale(1,1);opacity:1}52.083%{transform:translate(96.12px,20.05px) rotate(8.81deg) scale(1,1);opacity:1}52.778%{transform:translate(95.34px,21.56px) rotate(8.39deg) scale(1,1);opacity:1}53.472%{transform:translate(94.56px,23.16px) rotate(7.98deg) scale(1,1);opacity:1}54.167%{transform:translate(93.78px,24.86px) rotate(7.58deg) scale(1,1);opacity:1}54.861%{transform:translate(93.00px,26.66px) rotate(7.18deg) scale(1,1);opacity:1}55.556%{transform:translate(92.22px,28.56px) rotate(6.79deg) scale(1,1);opacity:1}56.250%{transform:translate(91.43px,30.56px) rotate(6.41deg) scale(1,1);opacity:1}56.944%{transform:translate(90.65px,32.65px) rotate(6.03deg) scale(1,1);opacity:1}57.639%{transform:translate(89.87px,34.84px) rotate(5.67deg) scale(1,1);opacity:1}58.333%{transform:translate(89.09px,37.13px) rotate(5.32deg) scale(1,1);opacity:1}59.028%{transform:translate(88.31px,39.52px) rotate(4.98deg) scale(1,1);opacity:1}59.722%{transform:translate(87.53px,42.00px) rotate(4.66deg) scale(1,1);opacity:1}60.417%{transform:translate(86.74px,44.58px) rotate(4.34deg) scale(1,1);opacity:1}61.111%{transform:translate(85.96px,47.26px) rotate(4.05deg) scale(1,1);opacity:1}61.806%{transform:translate(85.18px,50.04px) rotate(3.77deg) scale(1,1);opacity:1}62.500%{transform:translate(84.40px,52.92px) rotate(3.5deg) scale(1,1);opacity:1}63.194%{transform:translate(83.62px,55.89px) rotate(3.26deg) scale(1,1);opacity:1}63.889%{transform:translate(82.83px,58.96px) rotate(3.03deg) scale(1,1);opacity:1}64.583%{transform:translate(82.05px,62.13px) rotate(2.83deg) scale(1,1);opacity:1}65.278%{transform:translate(81.27px,65.40px) rotate(2.64deg) scale(1,1);opacity:1}65.972%{transform:translate(80.49px,68.76px) rotate(2.48deg) scale(1,1);opacity:1}66.667%{transform:translate(79.71px,72.22px) rotate(2.33deg) scale(1,1);opacity:1}67.361%{transform:translate(78.93px,75.78px) rotate(2.22deg) scale(1,1);opacity:1}68.056%{transform:translate(78.14px,79.44px) rotate(2.12deg) scale(1,1);opacity:1}68.750%{transform:translate(77.36px,83.20px) rotate(2.06deg) scale(1,1);opacity:1}69.444%{transform:translate(76.58px,87.05px) rotate(2.01deg) scale(1,1);opacity:1}70.139%{transform:translate(80.00px,94.00px) rotate(0deg) scale(1,1);opacity:0}100.000%{transform:translate(80.00px,94.00px) rotate(0deg) scale(1,1);opacity:0}}
+.db-f2{animation-name:db-flight2;transform:translate(94.70px,56.00px);opacity:1}
+@keyframes db-flight2{0.000%{transform:translate(79.81px,69.44px) rotate(5.39deg) scale(1,1);opacity:1}0.694%{transform:translate(78.98px,73.52px) rotate(5.25deg) scale(1,1);opacity:1}1.389%{transform:translate(78.15px,77.72px) rotate(5.14deg) scale(1,1);opacity:1}2.083%{transform:translate(77.32px,82.03px) rotate(5.07deg) scale(1,1);opacity:1}2.778%{transform:translate(76.49px,86.46px) rotate(5.02deg) scale(1,1);opacity:1}3.472%{transform:translate(80.00px,94.00px) rotate(0deg) scale(1,1);opacity:0}61.111%{transform:translate(80.00px,94.00px) rotate(0deg) scale(1,1);opacity:0}61.806%{transform:translate(125.50px,8.00px) rotate(25deg) scale(1,1);opacity:0}62.500%{transform:translate(124.67px,5.72px) rotate(24.98deg) scale(1,1);opacity:0.05}63.194%{transform:translate(123.84px,3.56px) rotate(24.93deg) scale(1,1);opacity:0.16}63.889%{transform:translate(123.01px,1.52px) rotate(24.86deg) scale(1,1);opacity:0.33}64.583%{transform:translate(122.17px,-0.41px) rotate(24.75deg) scale(1,1);opacity:0.52}65.278%{transform:translate(121.35px,-2.22px) rotate(24.61deg) scale(1,1);opacity:0.71}65.972%{transform:translate(120.52px,-3.22px) rotate(24.44deg) scale(1,1);opacity:0.86}66.667%{transform:translate(119.68px,-4.06px) rotate(24.25deg) scale(1,1);opacity:0.97}67.361%{transform:translate(118.86px,-4.79px) rotate(24.03deg) scale(1,1);opacity:1}68.056%{transform:translate(118.02px,-5.39px) rotate(23.79deg) scale(1,1);opacity:1}68.750%{transform:translate(117.19px,-5.89px) rotate(23.52deg) scale(1,1);opacity:1}69.444%{transform:translate(116.36px,-6.27px) rotate(23.23deg) scale(1,1);opacity:1}70.139%{transform:translate(115.53px,-6.53px) rotate(22.92deg) scale(1,1);opacity:1}70.833%{transform:translate(114.70px,-6.68px) rotate(22.59deg) scale(1,1);opacity:1}71.528%{transform:translate(113.87px,-6.71px) rotate(22.24deg) scale(1,1);opacity:1}72.222%{transform:translate(113.04px,-6.63px) rotate(21.87deg) scale(1,1);opacity:1}72.917%{transform:translate(112.21px,-6.42px) rotate(21.49deg) scale(1,1);opacity:1}73.611%{transform:translate(111.38px,-6.11px) rotate(21.09deg) scale(1,1);opacity:1}74.306%{transform:translate(110.55px,-5.68px) rotate(20.68deg) scale(1,1);opacity:1}75.000%{transform:translate(109.72px,-5.14px) rotate(20.25deg) scale(1,1);opacity:1}75.694%{transform:translate(108.89px,-4.48px) rotate(19.81deg) scale(1,1);opacity:1}76.389%{transform:translate(108.06px,-3.69px) rotate(19.36deg) scale(1,1);opacity:1}77.083%{transform:translate(107.22px,-2.80px) rotate(18.91deg) scale(1,1);opacity:1}77.778%{transform:translate(106.40px,-1.79px) rotate(18.44deg) scale(1,1);opacity:1}78.472%{transform:translate(105.56px,-0.67px) rotate(17.96deg) scale(1,1);opacity:1}79.167%{transform:translate(104.73px,0.57px) rotate(17.48deg) scale(1,1);opacity:1}79.861%{transform:translate(103.91px,1.39px) rotate(16.99deg) scale(1,1);opacity:1}80.556%{transform:translate(103.07px,2.12px) rotate(16.5deg) scale(1,1);opacity:1}81.250%{transform:translate(102.24px,2.96px) rotate(16deg) scale(1,1);opacity:1}81.944%{transform:translate(101.41px,3.92px) rotate(15.5deg) scale(1,1);opacity:1}82.639%{transform:translate(100.58px,5.00px) rotate(15deg) scale(1,1);opacity:1}83.333%{transform:translate(99.75px,6.19px) rotate(14.5deg) scale(1,1);opacity:1}84.028%{transform:translate(98.92px,7.50px) rotate(14deg) scale(1,1);opacity:1}84.722%{transform:translate(98.09px,8.92px) rotate(13.5deg) scale(1,1);opacity:1}85.417%{transform:translate(97.25px,10.46px) rotate(13.01deg) scale(1,1);opacity:1}86.111%{transform:translate(96.43px,12.11px) rotate(12.52deg) scale(1,1);opacity:1}86.806%{transform:translate(95.60px,13.88px) rotate(12.04deg) scale(1,1);opacity:1}87.500%{transform:translate(94.76px,15.76px) rotate(11.56deg) scale(1,1);opacity:1}88.194%{transform:translate(93.94px,17.76px) rotate(11.09deg) scale(1,1);opacity:1}88.889%{transform:translate(93.10px,19.88px) rotate(10.63deg) scale(1,1);opacity:1}89.583%{transform:translate(92.27px,22.11px) rotate(10.19deg) scale(1,1);opacity:1}90.278%{transform:translate(91.44px,24.46px) rotate(9.75deg) scale(1,1);opacity:1}90.972%{transform:translate(90.61px,26.92px) rotate(9.32deg) scale(1,1);opacity:1}91.667%{transform:translate(89.78px,29.50px) rotate(8.91deg) scale(1,1);opacity:1}92.361%{transform:translate(88.95px,32.19px) rotate(8.51deg) scale(1,1);opacity:1}93.056%{transform:translate(88.12px,35.00px) rotate(8.12deg) scale(1,1);opacity:1}93.750%{transform:translate(87.29px,37.92px) rotate(7.76deg) scale(1,1);opacity:1}94.444%{transform:translate(86.46px,40.96px) rotate(7.41deg) scale(1,1);opacity:1}95.139%{transform:translate(85.63px,44.12px) rotate(7.08deg) scale(1,1);opacity:1}95.833%{transform:translate(84.80px,47.39px) rotate(6.77deg) scale(1,1);opacity:1}96.528%{transform:translate(83.97px,50.78px) rotate(6.48deg) scale(1,1);opacity:1}97.222%{transform:translate(83.14px,54.28px) rotate(6.21deg) scale(1,1);opacity:1}97.917%{transform:translate(82.30px,57.90px) rotate(5.97deg) scale(1,1);opacity:1}98.611%{transform:translate(81.48px,61.63px) rotate(5.75deg) scale(1,1);opacity:1}99.306%{transform:translate(80.64px,65.48px) rotate(5.56deg) scale(1,1);opacity:1}100.000%{transform:translate(79.81px,69.44px) rotate(5.39deg) scale(1,1);opacity:1}}
+.db-shell{transform-origin:80px 105px;animation-name:db-shell}
+@keyframes db-shell{0.000%{transform:scale(1,1)}0.694%{transform:scale(1.01,0.98)}1.389%{transform:scale(1.02,0.97)}2.778%{transform:scale(1.02,0.97)}3.472%{transform:scale(1.01,0.98)}4.167%{transform:scale(1.01,0.99)}4.861%{transform:scale(1,1)}5.556%{transform:scale(1,1)}6.250%{transform:scale(1,1.01)}8.333%{transform:scale(1,1.01)}9.028%{transform:scale(1,1)}33.333%{transform:scale(1,1)}34.028%{transform:scale(1.01,0.98)}34.722%{transform:scale(1.02,0.97)}36.111%{transform:scale(1.02,0.97)}36.806%{transform:scale(1.01,0.98)}37.500%{transform:scale(1.01,0.99)}38.194%{transform:scale(1,1)}38.889%{transform:scale(1,1)}39.583%{transform:scale(1,1.01)}41.667%{transform:scale(1,1.01)}42.361%{transform:scale(1,1)}66.667%{transform:scale(1,1)}67.361%{transform:scale(1.01,0.98)}68.056%{transform:scale(1.02,0.97)}69.444%{transform:scale(1.02,0.97)}70.139%{transform:scale(1.01,0.98)}70.833%{transform:scale(1.01,0.99)}71.528%{transform:scale(1,1)}72.222%{transform:scale(1,1)}72.917%{transform:scale(1,1.01)}75.000%{transform:scale(1,1.01)}75.694%{transform:scale(1,1)}100.000%{transform:scale(1,1)}}
+.db-l{transform-origin:54px 67px;animation-name:db-l}
+@keyframes db-l{0.000%{transform:rotate(-0deg)}0.694%{transform:rotate(-2.67deg)}1.389%{transform:rotate(-3.99deg)}2.083%{transform:rotate(-4.18deg)}2.778%{transform:rotate(-3.57deg)}3.472%{transform:rotate(-2.54deg)}4.167%{transform:rotate(-1.4deg)}4.861%{transform:rotate(-0.4deg)}5.556%{transform:rotate(0.35deg)}6.250%{transform:rotate(0.79deg)}6.944%{transform:rotate(0.94deg)}7.639%{transform:rotate(0.88deg)}8.333%{transform:rotate(0.69deg)}9.028%{transform:rotate(0.44deg)}9.722%{transform:rotate(0.19deg)}10.417%{transform:rotate(-0.01deg)}11.111%{transform:rotate(-0.14deg)}11.806%{transform:rotate(-0.2deg)}12.500%{transform:rotate(-0.21deg)}13.194%{transform:rotate(-0.18deg)}13.889%{transform:rotate(-0.13deg)}14.583%{transform:rotate(-0.07deg)}15.278%{transform:rotate(-0.02deg)}15.972%{transform:rotate(0.02deg)}16.667%{transform:rotate(0deg)}32.639%{transform:rotate(0deg)}33.333%{transform:rotate(-0deg)}34.028%{transform:rotate(-2.67deg)}34.722%{transform:rotate(-3.99deg)}35.417%{transform:rotate(-4.18deg)}36.111%{transform:rotate(-3.57deg)}36.806%{transform:rotate(-2.54deg)}37.500%{transform:rotate(-1.4deg)}38.194%{transform:rotate(-0.4deg)}38.889%{transform:rotate(0.35deg)}39.583%{transform:rotate(0.79deg)}40.278%{transform:rotate(0.94deg)}40.972%{transform:rotate(0.88deg)}41.667%{transform:rotate(0.69deg)}42.361%{transform:rotate(0.44deg)}43.056%{transform:rotate(0.19deg)}43.750%{transform:rotate(-0.01deg)}44.444%{transform:rotate(-0.14deg)}45.139%{transform:rotate(-0.2deg)}45.833%{transform:rotate(-0.21deg)}46.528%{transform:rotate(-0.18deg)}47.222%{transform:rotate(-0.13deg)}47.917%{transform:rotate(-0.07deg)}48.611%{transform:rotate(-0.02deg)}49.306%{transform:rotate(0.02deg)}50.000%{transform:rotate(0deg)}65.972%{transform:rotate(0deg)}66.667%{transform:rotate(-0deg)}67.361%{transform:rotate(-2.67deg)}68.056%{transform:rotate(-3.99deg)}68.750%{transform:rotate(-4.18deg)}69.444%{transform:rotate(-3.57deg)}70.139%{transform:rotate(-2.54deg)}70.833%{transform:rotate(-1.4deg)}71.528%{transform:rotate(-0.4deg)}72.222%{transform:rotate(0.35deg)}72.917%{transform:rotate(0.79deg)}73.611%{transform:rotate(0.94deg)}74.306%{transform:rotate(0.88deg)}75.000%{transform:rotate(0.69deg)}75.694%{transform:rotate(0.44deg)}76.389%{transform:rotate(0.19deg)}77.083%{transform:rotate(-0.01deg)}77.778%{transform:rotate(-0.14deg)}78.472%{transform:rotate(-0.2deg)}79.167%{transform:rotate(-0.21deg)}79.861%{transform:rotate(-0.18deg)}80.556%{transform:rotate(-0.13deg)}81.250%{transform:rotate(-0.07deg)}81.944%{transform:rotate(-0.02deg)}82.639%{transform:rotate(0.02deg)}83.333%{transform:rotate(0deg)}99.306%{transform:rotate(0deg)}100.000%{transform:rotate(-0deg)}}
+.db-r{transform-origin:107px 67px;animation-name:db-r}
+@keyframes db-r{0.000%{transform:rotate(0deg)}0.694%{transform:rotate(3deg)}1.389%{transform:rotate(4.49deg)}2.083%{transform:rotate(4.7deg)}2.778%{transform:rotate(4.02deg)}3.472%{transform:rotate(2.86deg)}4.167%{transform:rotate(1.58deg)}4.861%{transform:rotate(0.44deg)}5.556%{transform:rotate(-0.39deg)}6.250%{transform:rotate(-0.89deg)}6.944%{transform:rotate(-1.06deg)}7.639%{transform:rotate(-0.99deg)}8.333%{transform:rotate(-0.77deg)}9.028%{transform:rotate(-0.49deg)}9.722%{transform:rotate(-0.21deg)}10.417%{transform:rotate(0.01deg)}11.111%{transform:rotate(0.16deg)}11.806%{transform:rotate(0.23deg)}12.500%{transform:rotate(0.24deg)}13.194%{transform:rotate(0.2deg)}13.889%{transform:rotate(0.14deg)}14.583%{transform:rotate(0.08deg)}15.278%{transform:rotate(0.02deg)}15.972%{transform:rotate(-0.02deg)}16.667%{transform:rotate(0deg)}33.333%{transform:rotate(0deg)}34.028%{transform:rotate(3deg)}34.722%{transform:rotate(4.49deg)}35.417%{transform:rotate(4.7deg)}36.111%{transform:rotate(4.02deg)}36.806%{transform:rotate(2.86deg)}37.500%{transform:rotate(1.58deg)}38.194%{transform:rotate(0.44deg)}38.889%{transform:rotate(-0.39deg)}39.583%{transform:rotate(-0.89deg)}40.278%{transform:rotate(-1.06deg)}40.972%{transform:rotate(-0.99deg)}41.667%{transform:rotate(-0.77deg)}42.361%{transform:rotate(-0.49deg)}43.056%{transform:rotate(-0.21deg)}43.750%{transform:rotate(0.01deg)}44.444%{transform:rotate(0.16deg)}45.139%{transform:rotate(0.23deg)}45.833%{transform:rotate(0.24deg)}46.528%{transform:rotate(0.2deg)}47.222%{transform:rotate(0.14deg)}47.917%{transform:rotate(0.08deg)}48.611%{transform:rotate(0.02deg)}49.306%{transform:rotate(-0.02deg)}50.000%{transform:rotate(0deg)}66.667%{transform:rotate(0deg)}67.361%{transform:rotate(3deg)}68.056%{transform:rotate(4.49deg)}68.750%{transform:rotate(4.7deg)}69.444%{transform:rotate(4.02deg)}70.139%{transform:rotate(2.86deg)}70.833%{transform:rotate(1.58deg)}71.528%{transform:rotate(0.44deg)}72.222%{transform:rotate(-0.39deg)}72.917%{transform:rotate(-0.89deg)}73.611%{transform:rotate(-1.06deg)}74.306%{transform:rotate(-0.99deg)}75.000%{transform:rotate(-0.77deg)}75.694%{transform:rotate(-0.49deg)}76.389%{transform:rotate(-0.21deg)}77.083%{transform:rotate(0.01deg)}77.778%{transform:rotate(0.16deg)}78.472%{transform:rotate(0.23deg)}79.167%{transform:rotate(0.24deg)}79.861%{transform:rotate(0.2deg)}80.556%{transform:rotate(0.14deg)}81.250%{transform:rotate(0.08deg)}81.944%{transform:rotate(0.02deg)}82.639%{transform:rotate(-0.02deg)}83.333%{transform:rotate(0deg)}100.000%{transform:rotate(0deg)}}
+@media(prefers-reduced-motion:reduce){.db-item,.db-shell,.db-l,.db-r{animation:none}}
+</style>
+<g class="db-shell"><g transform="translate(23.86 35.25) scale(.628 .6225)"><defs>
+    <linearGradient id="dv-basket-well" x1="0" y1="0" x2=".12" y2="1">
+      <stop offset="0" stop-color="white" stop-opacity="0.05" />
+      <stop offset="0.58" stop-color="black" stop-opacity="0.28" />
+      <stop offset="1" stop-color="black" stop-opacity="0.42" />
+    </linearGradient>
+    <radialGradient id="dv-basket-face" cx=".24" cy=".27" r=".86">
+      <stop offset="0" stop-color="white" stop-opacity="0.27" />
+      <stop offset="0.53" stop-color="white" stop-opacity="0.11" />
+      <stop offset="0.82" stop-color="white" stop-opacity="0" />
+      <stop offset="1" stop-color="black" stop-opacity="0.2" />
+    </radialGradient>
+    <linearGradient id="dv-basket-lip" x1="0" y1="0" x2=".04" y2="1">
+      <stop offset="0" stop-color="white" stop-opacity="0.46" />
+      <stop offset="0.18" stop-color="white" stop-opacity="0.32" />
+      <stop offset="0.56" stop-color="white" stop-opacity="0.1" />
+      <stop offset="1" stop-color="black" stop-opacity="0.2" />
+    </linearGradient>
+    <linearGradient id="dv-basket-handle" x1="0" y1="0" x2=".9" y2=".6">
+      <stop offset="0" stop-color="white" stop-opacity="0.4" />
+      <stop offset="0.42" stop-color="white" stop-opacity="0.19" />
+      <stop offset="0.77" stop-color="white" stop-opacity="0.04" />
+      <stop offset="1" stop-color="black" stop-opacity="0.13" />
+    </linearGradient>
+    <clipPath id="dv-basket-entry" clipPathUnits="userSpaceOnUse">
+      <rect x="-2000" y="-2000" width="4180" height="2050" />
+    </clipPath>
+  <clipPath id="entry-screen"><rect x="-80" y="-100" width="320" height="161" /></clipPath></defs>
+  <g id="basket-back">
+    <path id="dv-basket-interior" d="M8 49C10 42 17 38 29 38H151Q167 38 172 49L170 55H10Z" />
+    <use xlink:href="#dv-basket-interior" fill="url(#dv-basket-well)" />
+    <path d="M14 43.5Q20 37 31 37.6H149Q157 37.6 162 40.1Q154 39.3 144 39.5H33Q22 39.5 14 43.5Z" fill="white" opacity="0.28" />
+  </g>
+  </g><g id="basket-contents" clip-path="url(#entry-screen)"><g class="db-item db-f0"><g transform="translate(1.8 0)"><g transform="scale(0.4) translate(-60 -45)"><defs>
+    <radialGradient id="dv-burger-crown" cx=".32" cy=".22" r=".86">
+      <stop offset="0" stop-color="white" stop-opacity="0.56" />
+      <stop offset="0.46" stop-color="white" stop-opacity="0.39" />
+      <stop offset="0.78" stop-color="white" stop-opacity="0.16" />
+      <stop offset="1" stop-color="black" stop-opacity="0.1" />
+    </radialGradient>
+    <linearGradient id="dv-burger-heel" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="black" stop-opacity="0.06" />
+      <stop offset="0.3" stop-color="white" stop-opacity="0.22" />
+      <stop offset="0.72" stop-color="white" stop-opacity="0.12" />
+      <stop offset="1" stop-color="black" stop-opacity="0.16" />
+    </linearGradient>
+    <linearGradient id="dv-burger-patty" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="black" stop-opacity="0.13" />
+      <stop offset="0.38" stop-color="black" stop-opacity="0.3" />
+      <stop offset="1" stop-color="black" stop-opacity="0.46" />
+    </linearGradient>
+    <linearGradient id="dv-burger-cheese" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="white" stop-opacity="0.78" />
+      <stop offset="0.75" stop-color="white" stop-opacity="0.57" />
+      <stop offset="1" stop-color="white" stop-opacity="0.36" />
+    </linearGradient>
+  </defs>
+  <g>
+    <path id="dv-burger-lower-bun" d="M8.2 62Q9 58.8 16 59.4L106.6 58.6Q113.5 58.6 112 65.2C109.5 76.6 99.3 81 83.8 81.7Q50 83.2 29.7 80.5C17.9 79 9 73.2 8.2 65.1Q7.9 63.4 8.2 62Z" />
+    <use xlink:href="#dv-burger-lower-bun" fill="url(#dv-burger-heel)" />
+    <path id="dv-burger-filling" d="M7 54.5C9.4 48 16.4 47.5 23 48.4Q44 51 59 47.5Q85 43.7 105.5 47.5C114 48.8 117.3 53.8 115 59.6Q113.3 65 105.6 65.6Q100.4 65.6 97 66.8C88.4 69.7 82.4 65.3 74.4 66.6C64.4 68.7 60 69.8 50.4 67.4C41.3 65 36.2 68.4 28 67.1Q23.8 66 20.5 66.2C9.8 67.1 3.9 61.5 7 54.5Z" />
+    <use xlink:href="#dv-burger-filling" fill="url(#dv-burger-patty)" />
+    <path id="dv-burger-fold" d="M8 45.6Q46 42 107 42.8L112.8 49.5Q110.8 51.6 104.2 52.3L95.4 53.4L77.5 62.7Q75.2 64.1 72.8 62.5L54.7 53.7Q52.4 52.5 47 52.7L13.5 54Q8 54.3 6.7 51.5Z" />
+    <use xlink:href="#dv-burger-fold" fill="url(#dv-burger-cheese)" />
+    <path id="dv-burger-dome" d="M4.6 44.6C6.5 24.3 24.7 6.4 50.2 4.1C77.9 1.4 99.8 12.8 109.9 29.7Q115.1 38.7 115.1 44C115.1 47.9 111.5 49.7 106.4 50.2C83.2 53.3 63.9 50 41.8 50.5C27.3 50.7 17.1 52.7 9.2 50.7Q4.2 49.6 4.6 44.6Z" />
+    <use xlink:href="#dv-burger-dome" fill="url(#dv-burger-crown)" />
+    <g fill="white" opacity=".78">
+      <ellipse cx="34" cy="27.3" rx="5.6" ry="2.1" transform="rotate(-32 34 27.3)" />
+      <ellipse cx="57" cy="17.5" rx="5.3" ry="2.1" transform="rotate(13 57 17.5)" />
+      <ellipse cx="82.8" cy="25.2" rx="5.4" ry="2.1" transform="rotate(32 82.8 25.2)" />
+    </g>
+  </g>
+</g></g></g><g class="db-item db-f1"><g transform="translate(0 0)"><g transform="scale(0.39) translate(-43 -51)"><defs>
+    <linearGradient id="dv-drink-paper" x1="0" y1="0" x2="1" y2=".12">
+      <stop offset="0" stop-color="white" stop-opacity="0.27" />
+      <stop offset="0.25" stop-color="white" stop-opacity="0.52" />
+      <stop offset="0.68" stop-color="white" stop-opacity="0.29" />
+      <stop offset="1" stop-color="white" stop-opacity="0.08" />
+    </linearGradient>
+    <linearGradient id="dv-drink-sleeve" x1="0" y1="0" x2="1" y2=".10">
+      <stop offset="0" stop-color="white" stop-opacity="0.06" />
+      <stop offset="0.25" stop-color="white" stop-opacity="0.15" />
+      <stop offset="0.74" stop-color="black" stop-opacity="0.03" />
+      <stop offset="1" stop-color="black" stop-opacity="0.16" />
+    </linearGradient>
+    <linearGradient id="dv-drink-lid" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="white" stop-opacity="0.34" />
+      <stop offset="0.49" stop-color="white" stop-opacity="0.18" />
+      <stop offset="1" stop-color="black" stop-opacity="0.23" />
+    </linearGradient>
+    <linearGradient id="dv-drink-top" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="white" stop-opacity="0.58" />
+      <stop offset="0.72" stop-color="white" stop-opacity="0.31" />
+      <stop offset="1" stop-color="white" stop-opacity="0.18" />
+    </linearGradient>
+  </defs>
+  <g>
+    <path id="dv-drink-body" d="M12 21H74L66.8 98.5Q66.6 103 61.5 104.3C50.6 107.3 33.2 106.8 23.8 104.1Q19.4 102.9 19 98.3Z" />
+    <use xlink:href="#dv-drink-body" fill="url(#dv-drink-paper)" />
+    <path id="dv-drink-band" d="M13.5 44.2Q41.3 49.9 72.2 44.1L69.5 75.6Q43.4 81.8 16.4 75.8Z" />
+    <use xlink:href="#dv-drink-band" fill="url(#dv-drink-sleeve)" />
+    <path d="M12.5 24Q41 29 73.7 24.1L73.3 28.7Q37.6 31.7 12.8 27.2Z" fill="black" opacity="0.13" />
+    <path id="dv-drink-closure" d="M4 20.1Q4 17.9 6.7 16.6L10.6 15L14.2 7.8Q15.3 5.4 19.3 4.9C31 2.8 54.7 2.4 68.7 5.2Q71.5 5.8 72.3 8.1L75 14.9L79.5 17Q82 18.1 82 20.1V23Q82 24.8 79.6 25.2C62 28.8 23 28.9 6.2 25.2Q4 24.7 4 22.8Z" />
+    <use xlink:href="#dv-drink-closure" fill="url(#dv-drink-lid)" />
+    <path id="dv-drink-lid-top" d="M15.2 7.4C16.2 4 33.8 3.3 43.6 3.3C57.6 3.3 69.7 4.7 70.7 7.3C72 10.1 57.8 11.6 43.6 11.6C31.1 11.6 13.9 10.9 15.2 7.4Z" />
+    <use xlink:href="#dv-drink-lid-top" fill="url(#dv-drink-top)" />
+    <path d="M7.5 18.9C23.8 20.9 48.4 21.3 70.5 19.7C51.2 22.5 22.7 22.4 7.5 19.7Z" fill="white" opacity="0.26" />
+  </g>
+</g></g></g><g class="db-item db-f2"><g transform="translate(2 0)"><g transform="scale(0.39) translate(-51 -41)"><defs>
+    <linearGradient id="dv-pizza-cheese" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="white" stop-opacity="0.47" />
+      <stop offset="0.38" stop-color="white" stop-opacity="0.63" />
+      <stop offset="0.82" stop-color="white" stop-opacity="0.41" />
+      <stop offset="1" stop-color="white" stop-opacity="0.22" />
+    </linearGradient>
+    <linearGradient id="dv-pizza-edge" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="white" stop-opacity="0.12" />
+      <stop offset="1" stop-color="black" stop-opacity="0.16" />
+    </linearGradient>
+    <radialGradient id="dv-pizza-crust" cx=".33" cy=".31" r=".80">
+      <stop offset="0" stop-color="white" stop-opacity="0.59" />
+      <stop offset="0.54" stop-color="white" stop-opacity="0.34" />
+      <stop offset="0.82" stop-color="white" stop-opacity="0.13" />
+      <stop offset="1" stop-color="black" stop-opacity="0.17" />
+    </radialGradient>
+    <linearGradient id="dv-pizza-topping" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="white" stop-opacity="0.04" />
+      <stop offset="0.7" stop-color="black" stop-opacity="0.09" />
+      <stop offset="1" stop-color="black" stop-opacity="0.21" />
+    </linearGradient>
+  </defs>
+  <g>
+    <path id="dv-pizza-slice" d="M8.9 28Q45.8 4 92.4 24.2Q93 27.6 90.5 33.2L62 89.2C59.1 94.7 55.8 99.6 50.3 100.6Q47.4 101.2 47.3 98.7Q47.4 94.6 45.4 91.2L10 34.7Z" />
+    <use xlink:href="#dv-pizza-slice" fill="url(#dv-pizza-edge)" />
+    <path id="dv-pizza-surface" d="M8.8 28Q42.7 3.6 91.7 23.4L59.5 87.6C56.2 94.1 53.1 97.7 49.6 98.6Q49.6 94.2 47.1 89.5L11.8 36.3Z" />
+    <use xlink:href="#dv-pizza-surface" fill="url(#dv-pizza-cheese)" />
+    <path d="M10.3 32.2Q45.1 6.6 89.5 26.4L87.2 32.5C64.7 21.7 36.5 22.4 14 37.8Z" fill="black" opacity="0.18" />
+    <path id="dv-pizza-round-large" d="M24.6 45.4C23.8 39.6 28.7 34.5 35 33.9C41 33.2 46.7 37.1 47.3 42.7C48.2 49.3 43.1 54.3 36.9 54.9C30.7 55.6 25.4 51.8 24.6 45.4Z" />
+    <use xlink:href="#dv-pizza-round-large" fill="url(#dv-pizza-topping)" />
+    <path id="dv-pizza-round-small" d="M51.3 58.6C50.5 54.4 54.1 50.3 58.5 49.6C63.7 48.9 67.8 52.3 68.2 56.4C68.9 61.3 65.3 65.5 60.5 66C55.9 66.5 52 63.2 51.3 58.6Z" />
+    <use xlink:href="#dv-pizza-round-small" fill="url(#dv-pizza-topping)" />
+    <path id="dv-pizza-bread" d="M6.2 20.9C24.8 5.7 48.4 1.6 68.7 5.3C79.8 7.2 88.4 10.6 94.3 14.8C98.9 18 99.2 23.6 96.2 27.5C93.7 31.4 89.1 31.7 85.1 29.8C76.4 25.3 68.1 22.1 57.8 21.5C40.7 20.4 28 25.1 16.5 33.5C12.2 36.6 7.4 35.6 4.6 31.6C2.3 28.1 2.7 24 6.2 20.9Z" />
+    <use xlink:href="#dv-pizza-bread" fill="url(#dv-pizza-crust)" />
+    <path d="M14.4 21.7C22.5 14 36.1 9.1 46.9 8.7Q49.4 8.8 47.9 10.1C35.6 12 23.8 17.5 15.4 22.9Q12.7 24.3 14.4 21.7Z" fill="white" opacity="0.33" />
+  </g>
+</g></g></g></g><g transform="translate(23.86 35.25) scale(.628 .6225)"><g id="basket-front" fill-rule="evenodd">
+    <path id="dv-basket-shell" d="M12 54H168L155.5 104Q151.8 122.5 133 123H47Q28 122.8 24.5 104Z M55 71a6.6 6.6 0 0 1 6.6 6.6v21a6.6 6.6 0 0 1 -13.2 0v-21A6.6 6.6 0 0 1 55 71Z M90 71a6.6 6.6 0 0 1 6.6 6.6v21a6.6 6.6 0 0 1 -13.2 0v-21A6.6 6.6 0 0 1 90 71Z M125 71a6.6 6.6 0 0 1 6.6 6.6v21a6.6 6.6 0 0 1 -13.2 0v-21A6.6 6.6 0 0 1 125 71Z" />
+    <use xlink:href="#dv-basket-shell" fill="url(#dv-basket-face)" />
+    <path d="M13.2 58H166.8L165.4 63Q150 60.8 136 61H27Q18 61 14.2 62Z" fill="black" opacity="0.11" />
+    <path id="dv-basket-rim" d="M5 51.3Q5 45 12.2 45H167.8Q175 45 175 51.3V54.6Q175 60.1 168.2 60.1H11.8Q5 60.1 5 54.6Z" />
+    <use xlink:href="#dv-basket-rim" fill="url(#dv-basket-lip)" />
+    <path d="M9.3 47.6Q10.4 45.6 15.8 45.6H111Q80 47.1 48 47.1H17Q12 47.1 9.3 47.6Z" fill="white" opacity="0.27" />
+  </g>
+  </g><g class="db-l"><g transform="translate(23.86 35.25) scale(.628 .6225)"><g id="handle-left">
+    <path d="M48 51L14 12" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" />
+    <path d="M48 51L14 12" fill="none" stroke="url(#dv-basket-handle)" stroke-width="14" stroke-linecap="round" />
+    <circle cx="48" cy="51.6" r="3.9" fill="white" opacity=".24" />
+    <circle cx="48" cy="51" r="3.7" />
+    <circle cx="48" cy="51" r="3.7" fill="black" opacity=".29" />
+  </g>
+  </g></g><g class="db-r"><g transform="translate(23.86 35.25) scale(.628 .6225)"><g id="handle-right">
+    <path d="M132 51L166 12" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" />
+    <path d="M132 51L166 12" fill="none" stroke="url(#dv-basket-handle)" stroke-width="14" stroke-linecap="round" />
+    <circle cx="132" cy="51.6" r="3.9" fill="white" opacity=".24" />
+    <circle cx="132" cy="51" r="3.7" />
+    <circle cx="132" cy="51" r="3.7" fill="black" opacity=".29" />
+  </g>
+</g></g></g></svg>

@@ -4,6 +4,8 @@ import { useProximityImageSource } from '@/modules/shared/composables/useProximi
 import { productImageSrcset, type PhotoVariant } from '../../utils/productImageSources'
 import { useProductImageState } from '../../composables/useProductImageState'
 import { productPhotoQueueKey, type ProductPhotoHandle } from '../../utils/productPhotoQueue'
+import SvgArtwork from '@/modules/shared/components/ui/SvgArtwork.vue'
+import placeholderArtwork from '@/assets/illustrations/product-placeholder.svg?raw'
 
 const props = withDefaults(
   defineProps<{
@@ -103,12 +105,11 @@ function imageFailed(event: Event) {
 
 <template>
   <span ref="element" class="relative block overflow-hidden">
-    <img
+    <SvgArtwork
       v-if="state !== 'loaded'"
-      src="/placeholder/product-placeholder.svg"
-      alt=""
-      aria-hidden="true"
-      class="absolute inset-0 size-full object-contain"
+      :source="placeholderArtwork"
+      data-testid="product-placeholder"
+      class="text-primary absolute inset-0 size-full object-contain"
       :class="{ 'opacity-70 motion-safe:animate-[spin_8s_linear_infinite]': hasPhoto }"
     />
     <img

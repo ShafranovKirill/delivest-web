@@ -1,7 +1,12 @@
 import { ref, computed, onMounted, onUnmounted, watch, type Ref } from 'vue'
 import { useBranchStore } from '@/modules/branch/stores/branch.store'
 import type { WorkingHoursMap } from '@/modules/branch/composables/useBranchSchedule'
-import { addDays, isOpenAt, workWindow } from '@/modules/branch/utils/workWindow'
+import {
+  addDays,
+  hasExplicitIntakeAt,
+  isOpenAt,
+  workWindow,
+} from '@/modules/branch/utils/workWindow'
 import {
   atMinutes,
   clockMinutes,
@@ -114,7 +119,7 @@ export function useOrderTime(
     // hours carried over from the previous night.
     for (let offset = -1; offset <= 2; offset++) {
       const day = addDays(now.value, offset)
-      const window = workWindow(workingHours.value, day, DAY_MINUTES, specialHours.value)
+      const window = workWindow(workingHours.value, day, DAY_MINUTES, specialHours.value, 'intake')
       if (!window) continue
       // A default 24/7 day is a continuation, not a fresh opening.
       const opensToday = workingHours.value || specialHours.value?.[isoDate(day)]
@@ -170,20 +175,26 @@ export function useOrderTime(
   })
 
   const openNow = computed(
-    () => !isPaused.value && isOpenAt(workingHours.value, now.value, specialHours.value),
+    () => !isPaused.value && isOpenAt(workingHours.value, now.value, specialHours.value, 'intake'),
+  )
+  const explicitIntakeOpen = computed(() =>
+    hasExplicitIntakeAt(workingHours.value, now.value, specialHours.value),
   )
   const etaMinute = computed(() => minuteCeiling(now.value) + leadMinutes.value)
   const asapAvailable = computed(
     () =>
       openNow.value &&
-      intervals.value.some(({ start, end }) => start <= etaMinute.value && etaMinute.value < end),
+      (explicitIntakeOpen.value ||
+        intervals.value.some(
+          ({ start, end }) => start <= etaMinute.value && etaMinute.value < end,
+        )),
   )
   const asapLabel = computed(() => {
     const eta = etaMinute.value
     const rounded = Math.ceil(eta / 10) * 10
     const inSameWindow = intervals.value.some(({ start, end }) => start <= eta && rounded < end)
     return t('order.timeSelect.asapEta', {
-      time: time(fromClockMinutes(inSameWindow ? rounded : eta)),
+      time: time(fromClockMinutes(explicitIntakeOpen.value || inSameWindow ? rounded : eta)),
     })
   })
 

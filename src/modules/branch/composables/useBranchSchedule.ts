@@ -9,6 +9,7 @@ export interface DaySchedule {
   enabled: boolean
   open: string | null
   close: string | null
+  order_until?: string | null
 }
 
 export type WorkingHoursMap = Record<string, DaySchedule>

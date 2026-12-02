@@ -1,0 +1,31 @@
+<svg
+      viewBox="0 0 100 72"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+      focusable="false"
+     style="--section-art-paper:#fff;color:#48010c">
+      <path d="m8 25 27-10 28 10 29-10v46L63 71 35 61 8 71V25Z" fill="currentColor" opacity=".16" />
+      <path
+        d="m8 25 27-10 28 10 29-10v46L63 71 35 61 8 71V25Z"
+        stroke="currentColor"
+        stroke-width="2.5"
+        stroke-linejoin="round"
+      />
+      <path d="M35 15v46m28-36v46" stroke="currentColor" stroke-width="2.5" opacity=".5" />
+      <path
+        d="M57 36c0 7-10 18-10 18S37 43 37 36a10 10 0 0 1 20 0Z"
+        fill="var(--section-art-paper)"
+        stroke="currentColor"
+        stroke-width="2.5"
+        stroke-linejoin="round"
+      />
+      <circle cx="47" cy="36" r="3" fill="currentColor" />
+      <path
+        d="m15 40 12-4m43 5 13-5M17 57l11-4m43 5 12-4"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        opacity=".4"
+      />
+    </svg>

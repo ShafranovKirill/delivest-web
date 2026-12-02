@@ -4,7 +4,8 @@
     "schemas": {
       "ActiveOrdersResponse": {
         "properties": {
-          "data": { "items": { "$ref": "#/components/schemas/ActiveOrder" }, "type": "array" }
+          "data": { "items": { "$ref": "#/components/schemas/ActiveOrder" }, "type": "array" },
+          "next_cursor": { "nullable": true, "type": "string" }
         },
         "required": ["data"],
         "title": "ActiveOrdersResponse",
@@ -95,6 +96,11 @@
             "type": "integer"
           },
           "comment": { "example": "Без лука", "nullable": true, "type": "string" },
+          "confirmed_payment_total": {
+            "description": "Подтверждённая итоговая сумма с доставкой, в копейках. Проверяется при заказе из Android и при оплате сохранённым способом",
+            "nullable": true,
+            "type": "integer"
+          },
           "cook_by": {
             "description": "Желаемое время приготовления. Если пусто — как можно скорее. Не более 30 дней от текущей даты",
             "example": "2026-10-05T18:30:00",
@@ -140,6 +146,8 @@
             "nullable": true,
             "type": "integer"
           },
+          "save_payment_method": { "nullable": true, "type": "boolean" },
+          "saved_payment_method_id": { "format": "uuid", "nullable": true, "type": "string" },
           "spend_points": {
             "description": "Сколько звёзд списать с суммы заказа (1 звезда = 1 ₽). Только для вошедшего клиента в филиале с включённым списанием",
             "example": 100,
@@ -260,6 +268,7 @@
             "type": "string"
           },
           "is_active": { "example": true, "type": "boolean" },
+          "is_combo": { "description": "Комбо с выбором компонентов", "type": "boolean" },
           "measure_unit": {
             "description": "Единица измерения веса: граммы или миллилитры",
             "enum": ["g", "ml"],
@@ -277,6 +286,11 @@
                 "modifiers": {
                   "items": {
                     "properties": {
+                      "component_product_id": {
+                        "format": "uuid",
+                        "nullable": true,
+                        "type": "string"
+                      },
                       "id": { "format": "uuid", "type": "string" },
                       "is_default": { "type": "boolean" },
                       "max_quantity": { "example": 1, "type": "integer" },
@@ -325,15 +339,15 @@
           },
           "photo_variants": {
             "description": "Доступные WebP варианты изображения с фактической шириной в пикселях; для старых файлов может быть пустым",
-            "type": "array",
             "items": {
-              "type": "object",
-              "required": ["url", "width"],
               "properties": {
-                "url": { "type": "string", "format": "uri" },
-                "width": { "type": "integer", "minimum": 1 }
-              }
-            }
+                "url": { "format": "uri", "type": "string" },
+                "width": { "minimum": 1, "type": "integer" }
+              },
+              "required": ["url", "width"],
+              "type": "object"
+            },
+            "type": "array"
           },
           "popular": {
             "description": "Хит продаж филиала: попадает в блок «Популярное» по настройке режима популярных товаров",
@@ -413,7 +427,19 @@
             "required": ["web_push", "apns_fcm"],
             "type": "object"
           },
-          "timestamp_format": { "enum": ["RFC3339"], "type": "string" }
+          "saved_payment_methods_enabled": { "type": "boolean" },
+          "timestamp_format": { "enum": ["RFC3339"], "type": "string" },
+          "android": {
+            "properties": {
+              "app_id": { "format": "uuid", "type": "string" },
+              "contract_version": { "enum": [1], "type": "integer" },
+              "device_sessions": { "type": "boolean" },
+              "rustore_push": { "type": "boolean" },
+              "update_url": { "nullable": true, "type": "string" }
+            },
+            "required": ["app_id", "contract_version", "device_sessions", "rustore_push"],
+            "type": "object"
+          }
         },
         "required": [
           "api_version",
@@ -421,6 +447,7 @@
           "money_unit",
           "timestamp_format",
           "features",
+          "saved_payment_methods_enabled",
           "push",
           "deprecation"
         ],
@@ -437,7 +464,13 @@
             "example": 20000,
             "type": "integer"
           },
-          "quantity": { "example": 1, "type": "integer" }
+          "quantity": { "example": 1, "type": "integer" },
+          "modifier_id": {
+            "description": "Идентификатор модификатора в каталоге для позиции заказа",
+            "format": "uuid",
+            "nullable": true,
+            "type": "string"
+          }
         },
         "required": ["name", "price", "quantity"],
         "title": "ItemModifier",
@@ -813,6 +846,7 @@
                 "items": { "$ref": "#/components/schemas/OrderPromotion" },
                 "type": "array"
               },
+              "saved_payment_fallback_available": { "type": "boolean" },
               "short_number": { "example": "42", "type": "string" },
               "status": {
                 "enum": [
@@ -832,7 +866,8 @@
                 "example": 133000,
                 "type": "integer"
               },
-              "total_amount": { "example": 118000, "type": "integer" }
+              "total_amount": { "example": 118000, "type": "integer" },
+              "payment_retry_available": { "type": "boolean" }
             },
             "required": [
               "id",
@@ -1459,6 +1494,7 @@
               "payment_unavailable",
               "cart_branch_mismatch",
               "product_unavailable",
+              "combo_requires_delivest",
               "client_blocked",
               "quantity_limit_exceeded",
               "item_not_found",
@@ -1609,6 +1645,7 @@
             "items": { "$ref": "#/components/schemas/OrderPromotion" },
             "type": "array"
           },
+          "saved_payment_fallback_available": { "type": "boolean" },
           "short_number": { "example": "42", "type": "string" },
           "status": {
             "enum": [
@@ -1628,7 +1665,8 @@
             "example": 133000,
             "type": "integer"
           },
-          "total_amount": { "example": 118000, "type": "integer" }
+          "total_amount": { "example": 118000, "type": "integer" },
+          "payment_retry_available": { "type": "boolean" }
         },
         "required": [
           "id",
@@ -1915,6 +1953,33 @@
           "data": { "items": { "$ref": "#/components/schemas/StockResponse" }, "type": "array" }
         },
         "title": "StocksListResponse",
+        "type": "object"
+      },
+      "MobileInstallationRequest": {
+        "properties": { "installation_id": { "format": "uuid", "type": "string" } },
+        "required": ["installation_id"],
+        "title": "MobileInstallationRequest",
+        "type": "object"
+      },
+      "MobileRefreshRequest": {
+        "properties": {
+          "refresh_token": { "type": "string" },
+          "rotation_id": { "format": "uuid", "type": "string" }
+        },
+        "required": ["refresh_token", "rotation_id"],
+        "title": "MobileRefreshRequest",
+        "type": "object"
+      },
+      "OrderRecoveryResponse": {
+        "properties": {
+          "data": {
+            "properties": { "id": { "format": "uuid", "type": "string" } },
+            "required": ["id"],
+            "type": "object"
+          }
+        },
+        "required": ["data"],
+        "title": "OrderRecoveryResponse",
         "type": "object"
       }
     },
@@ -2553,7 +2618,7 @@
                       ],
                       "type": "object"
                     },
-                    "socket_token": { "type": "string" }
+                    "socket_token": { "type": "string", "nullable": true }
                   },
                   "required": ["cart", "active_orders", "socket_token"],
                   "type": "object"
@@ -3687,7 +3752,7 @@
     "/client/socket_token": {
       "get": {
         "callbacks": {},
-        "description": "Подключение: `/socket/websocket?token=...`. Каналы `orders` (событие `order`) и `auth:<confirmation_id>` (событие `confirmed`, после него токены забираются через `/client/auth/call/{id}/complete`).",
+        "description": "Подключение: `/socket/websocket?token=...`. Для Android требуется действующая сессия устройства. Мобильный токен действует 60 секунд для подключения к каналу `orders` (событие `order`). Браузерные клиенты также могут подключаться к каналам витрины и `auth:<confirmation_id>` (событие `confirmed`, после него токены забираются через `/client/auth/call/{id}/complete`).",
         "operationId": "DelivestWeb.Client.Socket.SocketController.token",
         "parameters": [],
         "responses": {
@@ -5207,6 +5272,21 @@
             "schema": { "type": "string" }
           }
         ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "fallback_to_new_method": { "type": "boolean" },
+                  "retry_payment": { "type": "boolean" }
+                },
+                "type": "object"
+              }
+            }
+          },
+          "description": "Опциональный переход на обычную оплату после отменённой сохранённой попытки",
+          "required": false
+        },
         "responses": {
           "200": {
             "content": {
@@ -5216,6 +5296,7 @@
             },
             "description": "Страница оплаты"
           },
+          "204": { "description": "Ссылка на оплату не требуется" },
           "404": {
             "content": {
               "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } }
@@ -5345,6 +5426,27 @@
         "tags": ["Health"]
       }
     },
+    "/client/payment-methods/{id}": {
+      "delete": {
+        "callbacks": {},
+        "operationId": "DelivestWeb.Client.PaymentMethodController.delete",
+        "parameters": [
+          {
+            "description": "Локальный UUID способа оплаты",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "204": { "description": "Способ удалён" },
+          "404": { "description": "Способ не найден" }
+        },
+        "summary": "Локально удалить сохранённый способ оплаты",
+        "tags": ["Payments"]
+      }
+    },
     "/client/{branch_id}/stocks": {
       "get": {
         "callbacks": {},
@@ -5472,6 +5574,43 @@
         },
         "summary": "Получить меню филиала",
         "tags": ["Menu"]
+      }
+    },
+    "/client/payment-methods": {
+      "get": {
+        "callbacks": {},
+        "operationId": "DelivestWeb.Client.PaymentMethodController.index",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "items": {
+                        "properties": {
+                          "id": { "format": "uuid", "type": "string" },
+                          "last4": { "nullable": true, "type": "string" },
+                          "title": { "type": "string" },
+                          "type": { "nullable": true, "type": "string" }
+                        },
+                        "required": ["id", "title"],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "required": ["data"],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Способы оплаты"
+          }
+        },
+        "summary": "Сохранённые способы оплаты текущего клиента",
+        "tags": ["Payments"]
       }
     },
     "/client/cart/{cart_id}/repeat/{order_id}": {
@@ -7354,9 +7493,31 @@
     "/client/orders/active": {
       "get": {
         "callbacks": {},
-        "description": "Заказы текущей сессии, которые ещё не завершены и созданы не раньше нескольких часов назад. Статус берётся из CRM, если заказ обрабатывается в ней.",
+        "description": "Без scope сохраняется прежняя выборка недавних заказов. scope=all возвращает страницу всех незавершённых заказов владельца.",
         "operationId": "DelivestWeb.Client.Order.OrderController.active",
-        "parameters": [],
+        "parameters": [
+          {
+            "description": "all включает выборку по состоянию",
+            "in": "query",
+            "name": "scope",
+            "required": false,
+            "schema": { "type": "string" }
+          },
+          {
+            "description": "Размер страницы 1–100, по умолчанию 25",
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": { "type": "integer" }
+          },
+          {
+            "description": "next_cursor предыдущей страницы",
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": { "type": "string" }
+          }
+        ],
         "responses": {
           "200": {
             "content": {
@@ -7845,6 +8006,533 @@
         "security": [{ "yandexEdaBearer": [] }],
         "summary": "Сохранить данные курьера",
         "tags": ["Integrations: yandex-eda"]
+      }
+    },
+    "/client/mobile/account-deletion": {
+      "get": {
+        "callbacks": {},
+        "operationId": "DelivestWeb.Client.Auth.AuthController.account_deletion_status",
+        "parameters": [
+          {
+            "description": "",
+            "in": "header",
+            "name": "x-delivest-app-id",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "nullable": true,
+                      "properties": {
+                        "id": { "format": "uuid", "type": "string" },
+                        "status": { "enum": ["submitted"], "type": "string" },
+                        "submitted_at": { "format": "date-time", "type": "string" }
+                      },
+                      "required": ["id", "status", "submitted_at"],
+                      "type": "object"
+                    }
+                  },
+                  "required": ["data"],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Current request or null"
+          },
+          "401": {
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } }
+            },
+            "description": "Invalid Android session"
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "summary": "Read the guest's account deletion request",
+        "tags": ["Android"]
+      }
+    },
+    "/client/mobile/account-deletion/call": {
+      "post": {
+        "callbacks": {},
+        "operationId": "DelivestWeb.Client.Auth.AuthController.start_account_deletion",
+        "parameters": [
+          {
+            "description": "",
+            "in": "header",
+            "name": "x-delivest-app-id",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    { "$ref": "#/components/schemas/StartCallResponse" },
+                    {
+                      "properties": {
+                        "data": {
+                          "nullable": true,
+                          "properties": {
+                            "id": { "format": "uuid", "type": "string" },
+                            "status": { "enum": ["submitted"], "type": "string" },
+                            "submitted_at": { "format": "date-time", "type": "string" }
+                          },
+                          "required": ["id", "status", "submitted_at"],
+                          "type": "object"
+                        }
+                      },
+                      "required": ["data"],
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "Phone challenge or an existing request"
+          },
+          "401": {
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } }
+            },
+            "description": "Invalid Android session"
+          },
+          "429": {
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } }
+            },
+            "description": "Rate limited"
+          },
+          "503": {
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } }
+            },
+            "description": "Call unavailable"
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "summary": "Confirm the current phone to request account deletion",
+        "tags": ["Android"]
+      }
+    },
+    "/client/mobile/account-deletion/call/{id}/complete": {
+      "post": {
+        "callbacks": {},
+        "operationId": "DelivestWeb.Client.Auth.AuthController.complete_account_deletion",
+        "parameters": [
+          {
+            "description": "",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "description": "",
+            "in": "header",
+            "name": "x-delivest-app-id",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "nullable": true,
+                      "properties": {
+                        "id": { "format": "uuid", "type": "string" },
+                        "status": { "enum": ["submitted"], "type": "string" },
+                        "submitted_at": { "format": "date-time", "type": "string" }
+                      },
+                      "required": ["id", "status", "submitted_at"],
+                      "type": "object"
+                    }
+                  },
+                  "required": ["data"],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Submitted"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ClientSessionResponse" }
+              }
+            },
+            "description": "Pending call"
+          },
+          "401": {
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } }
+            },
+            "description": "Invalid Android session"
+          },
+          "404": {
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } }
+            },
+            "description": "Challenge unavailable"
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "summary": "Submit an account deletion request after confirming the phone",
+        "tags": ["Android"]
+      }
+    },
+    "/client/mobile/account-deletion/call/{id}/confirm": {
+      "post": {
+        "callbacks": {},
+        "operationId": "DelivestWeb.Client.Auth.AuthController.confirm_account_deletion",
+        "parameters": [
+          {
+            "description": "",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "description": "",
+            "in": "header",
+            "name": "x-delivest-app-id",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": { "schema": { "$ref": "#/components/schemas/ConfirmCodeRequest" } }
+          },
+          "description": "Code",
+          "required": false
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ClientSessionResponse" }
+              }
+            },
+            "description": "Confirmed"
+          },
+          "401": {
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } }
+            },
+            "description": "Invalid Android session"
+          },
+          "404": {
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } }
+            },
+            "description": "Challenge unavailable"
+          },
+          "422": {
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } }
+            },
+            "description": "Invalid code"
+          },
+          "429": {
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } }
+            },
+            "description": "Rate limited"
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "summary": "Verify a flash-call code for an account deletion request",
+        "tags": ["Android"]
+      }
+    },
+    "/client/mobile/auth/call/{id}/complete": {
+      "post": {
+        "callbacks": {},
+        "operationId": "DelivestWeb.Client.Auth.AuthController.mobile_complete",
+        "parameters": [
+          {
+            "description": "",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "description": "",
+            "in": "header",
+            "name": "x-delivest-app-id",
+            "required": false,
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/MobileInstallationRequest" }
+            }
+          },
+          "description": "Installation",
+          "required": false
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ClientSessionResponse" }
+              }
+            },
+            "description": "Device session"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ClientSessionResponse" }
+              }
+            },
+            "description": "Pending call"
+          },
+          "401": {
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } }
+            },
+            "description": "Unknown app or installation"
+          }
+        },
+        "summary": "Complete Android sign-in",
+        "tags": ["Android"]
+      }
+    },
+    "/client/mobile/auth/logout": {
+      "post": {
+        "callbacks": {},
+        "operationId": "DelivestWeb.Client.Auth.AuthController.mobile_logout",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": { "schema": { "$ref": "#/components/schemas/RefreshRequest" } }
+          },
+          "description": "Device refresh token",
+          "required": false
+        },
+        "responses": {
+          "204": { "description": "Session revoked" },
+          "401": {
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } }
+            },
+            "description": "Invalid token"
+          }
+        },
+        "summary": "Revoke an Android device session",
+        "tags": ["Android"]
+      }
+    },
+    "/client/mobile/auth/refresh": {
+      "post": {
+        "callbacks": {},
+        "operationId": "DelivestWeb.Client.Auth.AuthController.mobile_refresh",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/MobileRefreshRequest" }
+            }
+          },
+          "description": "Rotation",
+          "required": false
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ClientSessionResponse" }
+              }
+            },
+            "description": "Device session"
+          },
+          "401": {
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } }
+            },
+            "description": "Invalid token"
+          }
+        },
+        "summary": "Rotate an Android refresh token",
+        "tags": ["Android"]
+      }
+    },
+    "/client/mobile/campaigns/{id}/open": {
+      "post": {
+        "callbacks": {},
+        "operationId": "DelivestWeb.Client.MobileCampaignController.open",
+        "parameters": [
+          {
+            "description": "",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": { "data": { "nullable": true, "type": "object" } },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Campaign action"
+          },
+          "404": {
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } }
+            },
+            "description": "Invalid or expired link"
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "summary": "Record one Android campaign opening for the authenticated guest",
+        "tags": ["Android"]
+      }
+    },
+    "/client/mobile/devices/{installation_id}": {
+      "delete": {
+        "callbacks": {},
+        "operationId": "DelivestWeb.Client.MobileDevicesController.delete",
+        "parameters": [
+          {
+            "description": "",
+            "in": "path",
+            "name": "installation_id",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "204": { "description": "Removed" },
+          "401": {
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } }
+            },
+            "description": "Invalid session"
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "summary": "Remove the RuStore address for this installation",
+        "tags": ["Android"]
+      },
+      "put": {
+        "callbacks": {},
+        "operationId": "DelivestWeb.Client.MobileDevicesController.upsert",
+        "parameters": [
+          {
+            "description": "",
+            "in": "path",
+            "name": "installation_id",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "allowed": { "type": "boolean" },
+                  "push_token": { "type": "string" }
+                },
+                "required": ["push_token", "allowed"],
+                "type": "object"
+              }
+            }
+          },
+          "description": "Device",
+          "required": false
+        },
+        "responses": {
+          "204": { "description": "Registered" },
+          "422": {
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } }
+            },
+            "description": "Invalid device"
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "summary": "Register or rotate a RuStore address for this installation",
+        "tags": ["Android"]
+      }
+    },
+    "/client/orders/recovery": {
+      "get": {
+        "callbacks": {},
+        "description": "Возвращает ID заказа по исходному ключу оформления и филиалу в действующей Android-сессии владельца. Заказ и оплата не меняются.",
+        "operationId": "DelivestWeb.Client.Order.OrderController.recovery",
+        "parameters": [
+          {
+            "description": "",
+            "in": "query",
+            "name": "branch_id",
+            "required": true,
+            "schema": { "format": "uuid", "type": "string" }
+          },
+          {
+            "description": "",
+            "in": "header",
+            "name": "x-delivest-app-id",
+            "required": true,
+            "schema": { "format": "uuid", "type": "string" }
+          },
+          {
+            "description": "",
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": { "format": "uuid", "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/OrderRecoveryResponse" }
+              }
+            },
+            "description": "Найден исходный заказ"
+          },
+          "401": {
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } }
+            },
+            "description": "Недействительная сессия устройства"
+          },
+          "404": {
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } }
+            },
+            "description": "Заказ не найден"
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "summary": "Найти результат оформления в Android",
+        "tags": ["Orders"]
       }
     }
   },
