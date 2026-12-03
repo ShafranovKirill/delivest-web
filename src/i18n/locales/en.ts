@@ -655,6 +655,7 @@ export const en: typeof ru = {
         zero: '{count} items',
         two: '{count} items',
       },
+      fulfillmentSyncFailed: 'Could not update the cart for the selected fulfillment method.',
       headlineDelivery: 'Delivery order',
       headlinePickup: 'Pickup order',
       headlineDineIn: 'Dine-in order',
