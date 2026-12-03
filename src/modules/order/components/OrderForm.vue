@@ -196,10 +196,27 @@ watch(
   },
 )
 
+const fulfillmentSync = ref<'ready' | 'pending' | 'failed'>('ready')
+const fulfillmentRetry = ref(0)
+const cartUpdating = computed(() => cartStore.isLoading || fulfillmentSync.value !== 'ready')
+
 watch(
-  [fulfillmentType, () => branchStore.activeBranch?.id, hasFulfillmentChoice],
-  ([type, , hasChoice]) => {
-    if (hasChoice) cartStore.setFulfillment(type).catch(console.error)
+  [fulfillmentType, () => branchStore.activeBranch?.id, hasFulfillmentChoice, fulfillmentRetry],
+  async ([type, , hasChoice], _previous, onCleanup) => {
+    if (!hasChoice) {
+      fulfillmentSync.value = 'ready'
+      return
+    }
+
+    let current = true
+    onCleanup(() => { current = false })
+    fulfillmentSync.value = 'pending'
+    try {
+      await cartStore.setFulfillment(type)
+      if (current) fulfillmentSync.value = 'ready'
+    } catch {
+      if (current) fulfillmentSync.value = 'failed'
+    }
   },
   { immediate: true },
 )
@@ -473,7 +490,7 @@ function updateInlineAddress(address: DeliveryAddress) {
 }
 
 function handleSubmit() {
-  if (props.cartBlocked) return
+  if (props.isLoading || props.cartBlocked || cartUpdating.value) return
 
   if (authStore.isRequired && !authStore.isAuthenticated) {
     if (authStore.isEnabled) {
@@ -893,6 +910,10 @@ function handleSubmit() {
       <p v-if="deliveryBlocked" class="text-center text-sm font-medium text-red-500">
         {{ delivery.hint.value }}
       </p>
+      <div v-if="fulfillmentSync === 'failed'" role="alert" class="text-center text-sm">
+        <p>{{ t('order.form.fulfillmentSyncFailed') }}</p>
+        <Button type="button" variant="text" :label="t('common.retry')" @click="fulfillmentRetry++" />
+      </div>
       <div class="flex items-center gap-3">
         <div class="hidden shrink-0 md:block">
           <Button
@@ -914,6 +935,7 @@ function handleSubmit() {
           "
           :disabled="
             cartBlocked ||
+            cartUpdating ||
             deliveryBlocked ||
             !fulfillmentStore.canOrder ||
             !orderTime.isAvailable(form.cook_by)

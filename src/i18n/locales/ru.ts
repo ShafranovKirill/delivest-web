@@ -655,6 +655,7 @@ export const ru = {
         zero: '{count} товаров',
         two: '{count} товара',
       },
+      fulfillmentSyncFailed: 'Не удалось обновить корзину для выбранного способа получения.',
       headlineDelivery: 'Заказ на доставку',
       headlinePickup: 'Заказ на самовывоз',
       headlineDineIn: 'Заказ в зале',
