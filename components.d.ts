@@ -17,7 +17,6 @@ declare module 'vue' {
     ITablerBell: typeof import('~icons/tabler/bell')['default']
     ITablerBellRinging: typeof import('~icons/tabler/bell-ringing')['default']
     ITablerCheck: typeof import('~icons/tabler/check')['default']
-    ITablerClockPause: typeof import('~icons/tabler/clock-pause')['default']
     ITablerMapPinFilled: typeof import('~icons/tabler/map-pin-filled')['default']
     ITablerPlus: typeof import('~icons/tabler/plus')['default']
     ITablerRepeat: typeof import('~icons/tabler/repeat')['default']
