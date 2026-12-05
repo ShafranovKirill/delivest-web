@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 import Button from 'primevue/button'
-import PhoneInput from '@/modules/order/components/PhoneInput.vue'
+import PhoneInput from '@/modules/shared/components/PhoneInput.vue'
 import AuthConsent from './AuthConsent.vue'
 import { PHONE_MASK, formatDisplayPhone } from '@/modules/shared/utils/phoneFormat'
 import { useAuthStore } from '../stores/auth.store'

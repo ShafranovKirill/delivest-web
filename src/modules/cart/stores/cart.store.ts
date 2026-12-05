@@ -80,13 +80,13 @@ export const useCartStore = defineStore('cart', () => {
   let fetchController: AbortController | null = null
   let mutationQueue: Promise<unknown> = Promise.resolve()
   let mutationActiveContext: string | null = null
-  let contextGeneration = 0
+  const contextGeneration = ref(0)
   const context = () => `${branchStore.activeBranch?.id ?? ''}:${authStore.sessionEpoch}`
 
   watch(
     context,
     (_next, previous) => {
-      contextGeneration++
+      contextGeneration.value++
       requestVersion++
       mutationVersion++
       revision.value++
@@ -119,7 +119,7 @@ export const useCartStore = defineStore('cart', () => {
 
   async function fetchCart(branchId?: string, force: boolean = false): Promise<Cart> {
     const requestedContext = context()
-    const requestedGeneration = contextGeneration
+    const requestedGeneration = contextGeneration.value
     const requestedBranch = branchId ?? branchStore.activeBranch?.id
     const version = ++requestVersion
     const mutationAtStart = mutationVersion
@@ -131,7 +131,7 @@ export const useCartStore = defineStore('cart', () => {
       const data = await CartService.getCart(requestedBranch, force, controller.signal)
       if (
         version === requestVersion &&
-        requestedGeneration === contextGeneration &&
+        requestedGeneration === contextGeneration.value &&
         requestedContext === context() &&
         requestedBranch === branchStore.activeBranch?.id &&
         mutationAtStart === mutationVersion &&
@@ -188,8 +188,8 @@ export const useCartStore = defineStore('cart', () => {
     // Fence a private bootstrap response as soon as a mutation is requested.
     revision.value++
     const queuedContext = context()
-    const queuedGeneration = contextGeneration
-    const isCurrent = () => queuedGeneration === contextGeneration && queuedContext === context()
+    const queuedGeneration = contextGeneration.value
+    const isCurrent = () => queuedGeneration === contextGeneration.value && queuedContext === context()
     const run = async () => {
       if (!isCurrent()) throw new Error('Cart context changed')
       isLoading.value = true
@@ -339,6 +339,7 @@ export const useCartStore = defineStore('cart', () => {
     isLoading,
     isInitialized,
     revision,
+    contextGeneration,
     hasFreshCart,
 
     fetchCart,
