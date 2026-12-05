@@ -1,19 +1,18 @@
 // order.store.ts
 import { defineStore } from 'pinia'
 import { ref, watch } from 'vue'
-import { OrderService, type Order, type CreateOrderPayload } from '../api/order.service'
+import { OrderService, type Order } from '../api/order.service'
 import { useBranchStore } from '@/modules/branch/stores/branch.store'
 import { useFranchiseStore } from '@/modules/franchise/stores/franchise.store'
 import { useCartStore } from '@/modules/cart/stores/cart.store'
 import { getApiErrorCode, getApiErrorMessage } from '@/api/errors'
 import { queryClient } from '@/api/client'
-import type { OrderFormValues } from '../components/OrderForm.vue'
+import { buildCreateOrderPayload, type OrderFormValues } from '../utils/checkoutPayload'
 import { ACTIVE_ORDERS_KEY } from '../composables/useActiveOrdersQuery'
 import { MY_ORDERS_KEY } from '@/modules/account/composables/useMyOrdersQuery'
 import { ADDRESSES_KEY } from '@/modules/account/composables/useAddressesQuery'
 import { t } from '@/i18n'
 import { useAuthStore } from '@/modules/auth/stores/auth.store'
-import { emptyDeliveryAddress, toAddressPayload } from '@/modules/fulfillment/utils/deliveryAddress'
 import { useMetrikaAnalytics } from '@/modules/analytics/useMetrikaAnalytics'
 
 const PRICE_ERRORS = [
@@ -127,40 +126,14 @@ export const useOrderStore = defineStore('order', () => {
     const version = ++submitVersion
     const requestedContext = context()
 
-    const byOperator = form.fulfillment_type === 'delivery' && form.call_operator_for_address
-    const shouldSendAddress = form.fulfillment_type === 'delivery' && !byOperator && form.address
-
-    const comment = form.comment?.trim() || null
-
-    const payload: CreateOrderPayload = {
-      customer_name: form.customer_name || null,
-      customer_phone: form.customer_phone.length === 12 ? form.customer_phone : null,
-      fulfillment_type: form.fulfillment_type,
-      payment_method: form.payment_method,
-      cash_given: form.cash_given,
-      spend_points: form.spend_points > 0 ? form.spend_points : null,
-      comment,
-      cook_by: form.cook_by || null,
-      address: toAddressPayload(
-        shouldSendAddress && form.address ? form.address : emptyDeliveryAddress(),
-      ),
-      address_by_operator: byOperator,
-      branch_id: branchId,
-      cart_id: cartId,
-      cart_revision: cartStore.cart?.revision ?? undefined,
-      expected_total: cartStore.totalAmount,
-      ...(form.payment_method === 'online' && authStore.isAuthenticated
-        ? form.saved_payment_method_id && form.confirmed_payment_total !== undefined
-          ? {
-              saved_payment_method_id: form.saved_payment_method_id,
-              confirmed_payment_total: form.confirmed_payment_total,
-            }
-          : form.save_payment_method === true
-            ? { save_payment_method: true }
-            : {}
-        : {}),
-      ...(useFranchiseStore().cutleryEnabled ? { persons: cartStore.cutleryCount } : {}),
-    }
+    const payload = buildCreateOrderPayload(form, {
+      branchId,
+      cartId,
+      cartRevision: cartStore.cart?.revision ?? undefined,
+      expectedTotal: cartStore.totalAmount,
+      authenticated: authStore.isAuthenticated,
+      persons: useFranchiseStore().cutleryEnabled ? cartStore.cutleryCount : undefined,
+    })
 
     try {
       await metrika.flushIdentity()
