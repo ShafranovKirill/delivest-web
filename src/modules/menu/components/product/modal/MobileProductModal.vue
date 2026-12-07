@@ -27,7 +27,7 @@ const selected = ref<string[]>([])
 <template>
   <ResponsiveSheet
     v-model:visible="menuStore.isProductModalOpen"
-    :aria-label="activeProduct?.name"
+    focus-close
     sheet-class="product-sheet h-[94dvh]!"
     :sheet-pt="{
       content: { class: 'min-h-0! flex-1 overflow-y-auto! overscroll-contain p-4! pt-2!' },

@@ -93,7 +93,7 @@ async function add(id: string) {
       <p class="mt-3 max-w-md text-sm text-gray-500">{{ t('loyalty.shopHint') }}</p>
     </header>
     <AuthRequired :text="t('loyalty.signInHint')">
-      <main class="mx-auto max-w-5xl space-y-6">
+      <section :aria-label="t('loyalty.shop')" class="mx-auto max-w-5xl space-y-6">
         <div v-if="isLoading" role="status" class="grid gap-4 grid-cols-2 sm:grid-cols-3">
           <div v-for="n in 3" :key="n" class="h-64 animate-pulse rounded-3xl bg-gray-100" />
         </div>
@@ -180,7 +180,7 @@ async function add(id: string) {
             </ul>
           </details>
         </template>
-      </main>
+      </section>
     </AuthRequired>
   </div>
 </template>

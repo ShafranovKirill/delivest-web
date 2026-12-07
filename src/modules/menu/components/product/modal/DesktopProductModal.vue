@@ -39,6 +39,8 @@ const weightKey = computed(() =>
           rounded
           class="absolute! right-4 top-4 z-10 w-10 h-10 bg-gray-100! hover:bg-gray-200! text-gray-600! transition-colors"
           icon="pi pi-times"
+          :aria-label="t('common.close')"
+          autofocus
         />
 
         <ProductLoadState v-if="menuStore.productLoadState !== 'idle'" />

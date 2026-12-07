@@ -4,7 +4,7 @@ import { useI18n } from 'vue-i18n'
 import PhoneInput from '@/modules/shared/components/PhoneInput.vue'
 import { captionClass, sectionClass } from '../utils/formLayout'
 
-defineProps<{ phone: string; phoneError: boolean }>()
+defineProps<{ phone: string; phoneError?: string }>()
 const emit = defineEmits<{ 'update:phone': [phone: string] }>()
 const { t } = useI18n()
 const phoneSection = ref<HTMLElement | null>(null)
@@ -39,7 +39,8 @@ defineExpose({ focusInvalidField })
         required
         class="w-full rounded-2xl! border-0! bg-gray-100! py-3.5! ps-[58px]! pe-4! text-base! tabular-nums text-gray-900! hover:bg-gray-200/70! focus:ring-2! focus:ring-inset!"
         :class="phoneError ? 'ring-2! ring-inset! ring-red-500!' : 'focus:ring-primary!'"
-        :invalid="phoneError"
+        :invalid="Boolean(phoneError)"
+        :aria-invalid="Boolean(phoneError) || undefined"
         :aria-describedby="phoneError ? 'checkout-phone-error' : undefined"
       />
     </div>
@@ -49,7 +50,7 @@ defineExpose({ focusInvalidField })
       class="text-sm font-medium text-red-600"
       role="alert"
     >
-      {{ t('order.form.phoneError') }}
+      {{ phoneError }}
     </p>
   </div>
 </template>

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import axios from 'axios'
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import Message from 'primevue/message'
@@ -30,6 +31,7 @@ const orderStore = useOrderStore()
 const { t } = useI18n()
 const analytics = useFunnelAnalytics()
 const resetSavedPaymentKey = ref(0)
+const orderForm = ref<InstanceType<typeof OrderForm> | null>(null)
 watch(
   () => [
     route.name,
@@ -99,6 +101,15 @@ async function completeCheckout(request: () => ReturnType<typeof orderStore.crea
   try {
     order = await request()
   } catch (error) {
+    if (route.fullPath !== checkoutPath) return
+    if (
+      axios.isAxiosError(error) &&
+      error.response?.status === 422 &&
+      getApiErrorCode(error) === 'validation_failed' &&
+      orderForm.value?.showValidationErrors(error.response.data.details)
+    ) {
+      orderStore.errorMessage = null
+    }
     if (
       [
         'saved_payment_methods_disabled',
@@ -254,6 +265,7 @@ watch(
       class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_320px] lg:grid-rows-[auto_auto] gap-3 sm:gap-4 lg:gap-y-6 items-start"
     >
       <OrderForm
+        ref="orderForm"
         :is-loading="orderStore.isLoading"
         :cart-blocked="unavailableCombos.length > 0"
         :reset-saved-payment-key="resetSavedPaymentKey"

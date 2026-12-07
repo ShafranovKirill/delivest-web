@@ -13,6 +13,7 @@ const props = withDefaults(
     sheetPt?: Record<string, { class?: string }>
     sheetWhen?: boolean
     dismissableMask?: boolean
+    focusClose?: boolean
   }>(),
   {
     desktopClass: 'w-[min(92vw,420px)]',
@@ -142,6 +143,7 @@ function onHandleClick(event: MouseEvent) {
       v-if="mobile"
       type="button"
       :aria-label="t('common.close')"
+      :autofocus="focusClose"
       class="absolute top-0 left-1/2 z-20 h-8 w-24 -translate-x-1/2 cursor-grab touch-none rounded-full before:absolute before:top-3.5 before:left-1/2 before:h-1 before:w-10 before:-translate-x-1/2 before:rounded-full before:bg-gray-400"
       @pointerdown="onPointerDown"
       @pointermove="onPointerMove"

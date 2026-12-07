@@ -25,7 +25,7 @@ const branchStore = useBranchStore()
 const franchiseStore = useFranchiseStore()
 const hasMap = computed(() => franchiseStore.addressMap && branchStore.mapAddress)
 const toast = useToast()
-const { data: addresses, isLoading } = useAddressesQuery()
+const { data: addresses, isLoading, isError, isFetching, refetch } = useAddressesQuery()
 const { remove } = useAddressMutations()
 
 const isDialogOpen = ref(false)
@@ -57,7 +57,19 @@ function removeAddress(address: ClientAddress) {
     <AuthRequired :text="t('account.addresses.authText')">
       <SkeletonList v-if="isLoading" class="flex flex-col gap-2" />
 
-      <div v-else-if="addresses?.length" class="flex flex-col gap-2">
+      <div v-if="isError" class="flex flex-col items-center gap-3 py-8">
+        <p role="alert" class="text-sm text-red-700">{{ t('account.addresses.loadError') }}</p>
+        <button
+          type="button"
+          class="text-sm font-semibold text-primary"
+          :disabled="isFetching"
+          @click="refetch()"
+        >
+          {{ t('common.retry') }}
+        </button>
+      </div>
+
+      <div v-if="addresses?.length" class="flex flex-col gap-2">
         <AddressCard
           v-for="address in addresses"
           :key="address.id"
@@ -68,7 +80,7 @@ function removeAddress(address: ClientAddress) {
       </div>
 
       <EmptyState
-        v-else
+        v-else-if="addresses && !isError"
         icon="pi-map-marker"
         :title="t('account.addresses.emptyTitle')"
         :text="t('account.addresses.emptyText')"

@@ -179,6 +179,25 @@ watch(
 )
 useEventListener(window, 'scroll', () => photoQueue.viewportChanged(), { passive: true })
 useEventListener(window, 'resize', () => photoQueue.viewportChanged())
+// The opener belongs to the whole interaction, including the async placeholder.
+let productDialogOpener: HTMLElement | null = null
+watch(
+  () => menuStore.isProductModalOpen,
+  async (open) => {
+    if (open) {
+      const focusedElement = document.activeElement
+      productDialogOpener = focusedElement instanceof HTMLElement ? focusedElement : null
+      return
+    }
+
+    const opener = productDialogOpener
+    productDialogOpener = null
+    if (menuStore.returnToCart) return
+    await nextTick()
+    if (!menuStore.isProductModalOpen && opener?.isConnected) opener.focus({ preventScroll: true })
+  },
+  { flush: 'sync' },
+)
 watch(
   () => menuStore.isProductModalOpen,
   async (open, wasOpen) => {
