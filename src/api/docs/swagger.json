@@ -103,10 +103,17 @@
           },
           "cook_by": {
             "description": "Желаемое время приготовления. Если пусто — как можно скорее. Не более 30 дней от текущей даты",
-            "example": "2026-10-05T18:30:00",
-            "format": "date_time",
+            "example": "2026-10-05T18:30:00+03:00",
             "nullable": true,
-            "type": "string"
+            "type": "string",
+            "anyOf": [
+              { "format": "date-time", "nullable": true, "type": "string" },
+              {
+                "description": "Местное время филиала без смещения для совместимости со старыми клиентами",
+                "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}[T ][0-9]{2}:[0-9]{2}(?::[0-9]{2}(?:[.,][0-9]+)?)?$",
+                "type": "string"
+              }
+            ]
           },
           "customer_name": {
             "description": "Имя клиента",
@@ -792,8 +799,8 @@
               },
               "comment": { "example": "Без лука", "nullable": true, "type": "string" },
               "cook_by": {
-                "example": "2026-10-05T18:30:00",
-                "format": "date_time",
+                "example": "2026-10-05T18:30:00+03:00",
+                "format": "date-time",
                 "nullable": true,
                 "type": "string"
               },
@@ -807,18 +814,18 @@
               },
               "discount_amount": { "example": 15000, "type": "integer" },
               "estimated_delivery_at": {
-                "format": "date_time",
+                "format": "date-time",
                 "nullable": true,
                 "type": "string"
               },
-              "estimated_ready_at": { "format": "date_time", "nullable": true, "type": "string" },
+              "estimated_ready_at": { "format": "date-time", "nullable": true, "type": "string" },
               "fulfillment_type": { "enum": ["dine_in", "delivery", "pickup"], "type": "string" },
               "id": {
                 "example": "8f3b2c10-91ab-4cd2-81e2-123456789abc",
                 "format": "uuid",
                 "type": "string"
               },
-              "inserted_at": { "format": "date_time", "type": "string" },
+              "inserted_at": { "format": "date-time", "type": "string" },
               "items": {
                 "items": { "$ref": "#/components/schemas/OrderItemResponse" },
                 "type": "array"
@@ -838,7 +845,7 @@
               },
               "promised_delivery_at": {
                 "description": "Подтверждённый крайний срок вручения (UTC), не желаемое cook_by",
-                "format": "date_time",
+                "format": "date-time",
                 "nullable": true,
                 "type": "string"
               },
@@ -1474,7 +1481,7 @@
         "properties": {
           "details": {
             "additionalProperties": true,
-            "description": "Ошибки валидации по полям: {поле: [сообщения]}",
+            "description": "Дополнительные данные. Структура зависит от кода ошибки.",
             "example": { "customer_phone": ["must be in format +7XXXXXXXXXX"] },
             "nullable": true,
             "type": "object"
@@ -1538,7 +1545,23 @@
               "promo_client_limit",
               "promo_not_owner",
               "promo_code_used",
-              "promo_code_required"
+              "promo_code_required",
+              "address_by_operator_unavailable",
+              "address_suggestions_disabled",
+              "address_suggestions_failed",
+              "attempts_exhausted",
+              "auth_disabled",
+              "expected_total_required",
+              "invalid_coordinates",
+              "invalid_pagination",
+              "invalid_subscription",
+              "order_not_awaiting_payment",
+              "payment_amount_changed",
+              "payment_method_disabled",
+              "payment_retry_unavailable",
+              "saved_payment_method_conflict",
+              "saved_payment_method_not_found",
+              "saved_payment_methods_disabled"
             ],
             "example": "validation_failed",
             "type": "string"
@@ -1612,7 +1635,7 @@
           "branch_id": { "format": "uuid", "type": "string" },
           "can_cancel": { "description": "Клиент ещё может отменить заказ сам", "type": "boolean" },
           "comment": { "nullable": true, "type": "string" },
-          "cook_by": { "format": "date_time", "nullable": true, "type": "string" },
+          "cook_by": { "format": "date-time", "nullable": true, "type": "string" },
           "courier": { "$ref": "#/components/schemas/OrderCourier" },
           "delivery_amount": {
             "description": "Стоимость доставки, входит в total_amount",
@@ -1620,11 +1643,11 @@
             "type": "integer"
           },
           "discount_amount": { "example": 15000, "type": "integer" },
-          "estimated_delivery_at": { "format": "date_time", "nullable": true, "type": "string" },
-          "estimated_ready_at": { "format": "date_time", "nullable": true, "type": "string" },
+          "estimated_delivery_at": { "format": "date-time", "nullable": true, "type": "string" },
+          "estimated_ready_at": { "format": "date-time", "nullable": true, "type": "string" },
           "fulfillment_type": { "enum": ["dine_in", "delivery", "pickup"], "type": "string" },
           "id": { "format": "uuid", "type": "string" },
-          "inserted_at": { "format": "date_time", "type": "string" },
+          "inserted_at": { "format": "date-time", "type": "string" },
           "items": {
             "items": { "$ref": "#/components/schemas/OrderItemResponse" },
             "type": "array"
@@ -1637,7 +1660,7 @@
           },
           "promised_delivery_at": {
             "description": "Подтверждённый крайний срок вручения (UTC)",
-            "format": "date_time",
+            "format": "date-time",
             "nullable": true,
             "type": "string"
           },
@@ -1980,6 +2003,32 @@
         },
         "required": ["data"],
         "title": "OrderRecoveryResponse",
+        "type": "object"
+      },
+      "CheckoutValidationDetails": {
+        "additionalProperties": {
+          "anyOf": [
+            { "items": { "type": "string" }, "type": "array" },
+            { "$ref": "#/components/schemas/CheckoutValidationDetails" },
+            {
+              "items": { "$ref": "#/components/schemas/CheckoutValidationDetails" },
+              "type": "array"
+            }
+          ]
+        },
+        "description": "Ключи — имена полей. Ошибка поля содержит массив строк. Вложенный объект или список объектов содержит ошибки по своим полям.",
+        "example": { "customer_phone": ["must be in format +7XXXXXXXXXX"] },
+        "title": "CheckoutValidationDetails",
+        "type": "object"
+      },
+      "CheckoutValidationErrorResponse": {
+        "properties": {
+          "details": { "$ref": "#/components/schemas/CheckoutValidationDetails" },
+          "error": { "enum": ["validation_failed"], "type": "string" },
+          "message": { "type": "string" }
+        },
+        "required": ["error", "message", "details"],
+        "title": "CheckoutValidationErrorResponse",
         "type": "object"
       }
     },
@@ -3055,7 +3104,7 @@
             "content": {
               "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } }
             },
-            "description": "Клиент заблокирован"
+            "description": "Вход отключён или клиент заблокирован"
           }
         },
         "summary": "Обновить токены",
@@ -4380,6 +4429,12 @@
               "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } }
             },
             "description": "Неверная подписка"
+          },
+          "401": {
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } }
+            },
+            "description": "Недействительный токен"
           }
         },
         "summary": "Подписаться на статус заказа",
@@ -4898,13 +4953,19 @@
             "content": {
               "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } }
             },
-            "description": "Клиент заблокирован"
+            "description": "Вход отключён или клиент заблокирован"
           },
           "404": {
             "content": {
               "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } }
             },
             "description": "Подтверждение не найдено или истекло"
+          },
+          "503": {
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } }
+            },
+            "description": "Не удалось завершить вход"
           }
         },
         "summary": "Проверить подтверждение и войти",
@@ -5308,6 +5369,18 @@
               "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } }
             },
             "description": "Заказ не ждёт оплаты"
+          },
+          "401": {
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } }
+            },
+            "description": "Недействительный токен"
+          },
+          "502": {
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } }
+            },
+            "description": "Сервис оплаты недоступен"
           }
         },
         "summary": "Ссылка на оплату",
@@ -5441,7 +5514,18 @@
         ],
         "responses": {
           "204": { "description": "Способ удалён" },
-          "404": { "description": "Способ не найден" }
+          "404": {
+            "description": "Способ не найден",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } }
+            },
+            "description": "Нужна авторизация"
+          }
         },
         "summary": "Локально удалить сохранённый способ оплаты",
         "tags": ["Payments"]
@@ -5607,6 +5691,12 @@
               }
             },
             "description": "Способы оплаты"
+          },
+          "401": {
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } }
+            },
+            "description": "Нужна авторизация"
           }
         },
         "summary": "Сохранённые способы оплаты текущего клиента",
@@ -5969,7 +6059,107 @@
           },
           "422": {
             "content": {
-              "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } }
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    { "$ref": "#/components/schemas/CheckoutValidationErrorResponse" },
+                    {
+                      "description": "Ошибка API. `error` — стабильный машиночитаемый код, по нему клиент выбирает текст для пользователя.",
+                      "properties": {
+                        "details": {
+                          "additionalProperties": true,
+                          "description": "Дополнительные данные. Структура зависит от кода ошибки.",
+                          "example": { "customer_phone": ["must be in format +7XXXXXXXXXX"] },
+                          "nullable": true,
+                          "type": "object"
+                        },
+                        "error": {
+                          "enum": [
+                            "bad_request",
+                            "branch_id_required",
+                            "branch_not_found",
+                            "document_not_found",
+                            "cart_not_found",
+                            "cart_is_empty",
+                            "cart_already_ordered",
+                            "cart_changed",
+                            "idempotency_conflict",
+                            "invalid_idempotency_key",
+                            "payment_unavailable",
+                            "cart_branch_mismatch",
+                            "product_unavailable",
+                            "combo_requires_delivest",
+                            "client_blocked",
+                            "quantity_limit_exceeded",
+                            "item_not_found",
+                            "order_failed",
+                            "order_not_found",
+                            "order_not_cancellable",
+                            "too_many_requests",
+                            "unauthorized",
+                            "client_auth_required",
+                            "invalid_phone",
+                            "call_failed",
+                            "confirmation_not_found",
+                            "invalid_code",
+                            "invalid_refresh_token",
+                            "address_not_found",
+                            "internal_error",
+                            "price_changed",
+                            "delivery_below_minimum",
+                            "delivery_outside_zones",
+                            "branch_paused",
+                            "storefront_maintenance",
+                            "branch_closed",
+                            "cook_by_in_past",
+                            "cook_by_outside_hours",
+                            "fulfillment_unavailable",
+                            "delivery_no_coordinates",
+                            "incomplete_delivery_address",
+                            "promo_unavailable",
+                            "promo_gift_not_available",
+                            "promo_gift_invalid",
+                            "points_unavailable",
+                            "insufficient_points",
+                            "points_over_limit",
+                            "promo_not_found",
+                            "promo_inactive",
+                            "promo_not_started",
+                            "promo_expired",
+                            "promo_exhausted",
+                            "promo_requires_client",
+                            "promo_client_limit",
+                            "promo_not_owner",
+                            "promo_code_used",
+                            "promo_code_required",
+                            "address_by_operator_unavailable",
+                            "address_suggestions_disabled",
+                            "address_suggestions_failed",
+                            "attempts_exhausted",
+                            "auth_disabled",
+                            "expected_total_required",
+                            "invalid_coordinates",
+                            "invalid_pagination",
+                            "invalid_subscription",
+                            "order_not_awaiting_payment",
+                            "payment_amount_changed",
+                            "payment_method_disabled",
+                            "payment_retry_unavailable",
+                            "saved_payment_method_conflict",
+                            "saved_payment_method_not_found",
+                            "saved_payment_methods_disabled"
+                          ],
+                          "example": "validation_failed",
+                          "type": "string"
+                        },
+                        "message": { "example": "Validation failed", "type": "string" }
+                      },
+                      "required": ["error", "message"],
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
             },
             "description": "Ошибка создания заказа"
           },
@@ -6142,6 +6332,12 @@
               "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } }
             },
             "description": "Неверная подписка"
+          },
+          "401": {
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } }
+            },
+            "description": "Нужна авторизация"
           }
         },
         "security": [{ "bearer": [] }],
@@ -6428,6 +6624,18 @@
               "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } }
             },
             "description": "Подсказки выключены"
+          },
+          "429": {
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } }
+            },
+            "description": "Слишком много запросов"
+          },
+          "502": {
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } }
+            },
+            "description": "Ошибка сервиса подсказок"
           }
         },
         "summary": "Подсказки адресов",
@@ -6952,6 +7160,18 @@
               "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } }
             },
             "description": "Подсказки выключены"
+          },
+          "429": {
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } }
+            },
+            "description": "Слишком много запросов"
+          },
+          "502": {
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } }
+            },
+            "description": "Ошибка сервиса подсказок"
           }
         },
         "summary": "Адрес по координатам",
@@ -7569,6 +7789,12 @@
               "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } }
             },
             "description": "Сервис звонков недоступен"
+          },
+          "403": {
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } }
+            },
+            "description": "Вход отключён"
           }
         },
         "summary": "Запросить подтверждение номера звонком",
@@ -7622,6 +7848,12 @@
               "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } }
             },
             "description": "Попытки закончились"
+          },
+          "403": {
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } }
+            },
+            "description": "Вход отключён"
           }
         },
         "summary": "Подтвердить номер кодом флеш-звонка",
@@ -8310,6 +8542,24 @@
               "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } }
             },
             "description": "Unknown app or installation"
+          },
+          "403": {
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } }
+            },
+            "description": "Sign-in disabled or client blocked"
+          },
+          "404": {
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } }
+            },
+            "description": "Confirmation unavailable"
+          },
+          "429": {
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } }
+            },
+            "description": "Rate limited"
           }
         },
         "summary": "Complete Android sign-in",

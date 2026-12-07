@@ -1638,11 +1638,10 @@ export interface components {
       /** @description Подтверждённая итоговая сумма с доставкой, в копейках. Проверяется при заказе из Android и при оплате сохранённым способом */
       confirmed_payment_total?: number | null
       /**
-       * Format: date_time
        * @description Желаемое время приготовления. Если пусто — как можно скорее. Не более 30 дней от текущей даты
-       * @example 2026-10-05T18:30:00
+       * @example 2026-10-05T18:30:00+03:00
        */
-      cook_by?: string | null
+      cook_by?: (string | (string | null)) | null
       /**
        * @description Имя клиента
        * @example Иван
@@ -2177,8 +2176,8 @@ export interface components {
         /** @example Без лука */
         comment?: string | null
         /**
-         * Format: date_time
-         * @example 2026-10-05T18:30:00
+         * Format: date-time
+         * @example 2026-10-05T18:30:00+03:00
          */
         cook_by?: string | null
         /** @example Иван */
@@ -2194,9 +2193,9 @@ export interface components {
         delivery_amount: number
         /** @example 15000 */
         discount_amount: number
-        /** Format: date_time */
+        /** Format: date-time */
         estimated_delivery_at?: string | null
-        /** Format: date_time */
+        /** Format: date-time */
         estimated_ready_at?: string | null
         /** @enum {string} */
         fulfillment_type: 'dine_in' | 'delivery' | 'pickup'
@@ -2205,7 +2204,7 @@ export interface components {
          * @example 8f3b2c10-91ab-4cd2-81e2-123456789abc
          */
         id: string
-        /** Format: date_time */
+        /** Format: date-time */
         inserted_at: string
         items: components['schemas']['OrderItemResponse'][]
         /** @example 261029-MSK1-042 */
@@ -2222,7 +2221,7 @@ export interface components {
         /** @description Звёзды после выполнения заказа, включая бонусы за товары */
         points_earned?: number
         /**
-         * Format: date_time
+         * Format: date-time
          * @description Подтверждённый крайний срок вручения (UTC), не желаемое cook_by
          */
         promised_delivery_at?: string | null
@@ -2690,7 +2689,7 @@ export interface components {
      */
     ErrorResponse: {
       /**
-       * @description Ошибки валидации по полям: {поле: [сообщения]}
+       * @description Дополнительные данные. Структура зависит от кода ошибки.
        * @example {
        *       "customer_phone": [
        *         "must be in format +7XXXXXXXXXX"
@@ -2763,6 +2762,22 @@ export interface components {
         | 'promo_not_owner'
         | 'promo_code_used'
         | 'promo_code_required'
+        | 'address_by_operator_unavailable'
+        | 'address_suggestions_disabled'
+        | 'address_suggestions_failed'
+        | 'attempts_exhausted'
+        | 'auth_disabled'
+        | 'expected_total_required'
+        | 'invalid_coordinates'
+        | 'invalid_pagination'
+        | 'invalid_subscription'
+        | 'order_not_awaiting_payment'
+        | 'payment_amount_changed'
+        | 'payment_method_disabled'
+        | 'payment_retry_unavailable'
+        | 'saved_payment_method_conflict'
+        | 'saved_payment_method_not_found'
+        | 'saved_payment_methods_disabled'
       /** @example Validation failed */
       message: string
     }
@@ -2815,7 +2830,7 @@ export interface components {
       /** @description Клиент ещё может отменить заказ сам */
       can_cancel?: boolean
       comment?: string | null
-      /** Format: date_time */
+      /** Format: date-time */
       cook_by?: string | null
       courier: components['schemas']['OrderCourier']
       /**
@@ -2825,15 +2840,15 @@ export interface components {
       delivery_amount: number
       /** @example 15000 */
       discount_amount: number
-      /** Format: date_time */
+      /** Format: date-time */
       estimated_delivery_at?: string | null
-      /** Format: date_time */
+      /** Format: date-time */
       estimated_ready_at?: string | null
       /** @enum {string} */
       fulfillment_type: 'dine_in' | 'delivery' | 'pickup'
       /** Format: uuid */
       id: string
-      /** Format: date_time */
+      /** Format: date-time */
       inserted_at: string
       items: components['schemas']['OrderItemResponse'][]
       /** @example 261029-MSK1-042 */
@@ -2843,7 +2858,7 @@ export interface components {
       /** @description Звёзды после выполнения заказа, включая бонусы за товары */
       points_earned?: number
       /**
-       * Format: date_time
+       * Format: date-time
        * @description Подтверждённый крайний срок вручения (UTC)
        */
       promised_delivery_at?: string | null
@@ -3090,6 +3105,28 @@ export interface components {
         /** Format: uuid */
         id: string
       }
+    }
+    /**
+     * CheckoutValidationDetails
+     * @description Ключи — имена полей. Ошибка поля содержит массив строк. Вложенный объект или список объектов содержит ошибки по своим полям.
+     * @example {
+     *       "customer_phone": [
+     *         "must be in format +7XXXXXXXXXX"
+     *       ]
+     *     }
+     */
+    CheckoutValidationDetails: {
+      [key: string]:
+        | string[]
+        | components['schemas']['CheckoutValidationDetails']
+        | components['schemas']['CheckoutValidationDetails'][]
+    }
+    /** CheckoutValidationErrorResponse */
+    CheckoutValidationErrorResponse: {
+      details: components['schemas']['CheckoutValidationDetails']
+      /** @enum {string} */
+      error: 'validation_failed'
+      message: string
     }
   }
   responses: never
@@ -3821,7 +3858,7 @@ export interface operations {
           'application/json': components['schemas']['ErrorResponse']
         }
       }
-      /** @description Клиент заблокирован */
+      /** @description Вход отключён или клиент заблокирован */
       403: {
         headers: {
           [name: string]: unknown
@@ -4734,6 +4771,15 @@ export interface operations {
         }
         content?: never
       }
+      /** @description Недействительный токен */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
+        }
+      }
       /** @description Заказ не найден */
       404: {
         headers: {
@@ -5181,7 +5227,7 @@ export interface operations {
           'application/json': components['schemas']['ClientSessionResponse']
         }
       }
-      /** @description Клиент заблокирован */
+      /** @description Вход отключён или клиент заблокирован */
       403: {
         headers: {
           [name: string]: unknown
@@ -5192,6 +5238,15 @@ export interface operations {
       }
       /** @description Подтверждение не найдено или истекло */
       404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
+        }
+      }
+      /** @description Не удалось завершить вход */
+      503: {
         headers: {
           [name: string]: unknown
         }
@@ -5458,6 +5513,15 @@ export interface operations {
         }
         content?: never
       }
+      /** @description Недействительный токен */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
+        }
+      }
       /** @description Заказ не найден */
       404: {
         headers: {
@@ -5469,6 +5533,15 @@ export interface operations {
       }
       /** @description Заказ не ждёт оплаты */
       422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
+        }
+      }
+      /** @description Сервис оплаты недоступен */
+      502: {
         headers: {
           [name: string]: unknown
         }
@@ -5596,12 +5669,23 @@ export interface operations {
         }
         content?: never
       }
+      /** @description Нужна авторизация */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
+        }
+      }
       /** @description Способ не найден */
       404: {
         headers: {
           [name: string]: unknown
         }
-        content?: never
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
+        }
       }
     }
   }
@@ -5753,6 +5837,15 @@ export interface operations {
               type?: string | null
             }[]
           }
+        }
+      }
+      /** @description Нужна авторизация */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
         }
       }
     }
@@ -6072,7 +6165,101 @@ export interface operations {
           [name: string]: unknown
         }
         content: {
-          'application/json': components['schemas']['ErrorResponse']
+          'application/json':
+            | components['schemas']['CheckoutValidationErrorResponse']
+            | {
+                /**
+                 * @description Дополнительные данные. Структура зависит от кода ошибки.
+                 * @example {
+                 *       "customer_phone": [
+                 *         "must be in format +7XXXXXXXXXX"
+                 *       ]
+                 *     }
+                 */
+                details?: {
+                  [key: string]: unknown
+                } | null
+                /**
+                 * @example validation_failed
+                 * @enum {string}
+                 */
+                error:
+                  | 'bad_request'
+                  | 'branch_id_required'
+                  | 'branch_not_found'
+                  | 'document_not_found'
+                  | 'cart_not_found'
+                  | 'cart_is_empty'
+                  | 'cart_already_ordered'
+                  | 'cart_changed'
+                  | 'idempotency_conflict'
+                  | 'invalid_idempotency_key'
+                  | 'payment_unavailable'
+                  | 'cart_branch_mismatch'
+                  | 'product_unavailable'
+                  | 'combo_requires_delivest'
+                  | 'client_blocked'
+                  | 'quantity_limit_exceeded'
+                  | 'item_not_found'
+                  | 'order_failed'
+                  | 'order_not_found'
+                  | 'order_not_cancellable'
+                  | 'too_many_requests'
+                  | 'unauthorized'
+                  | 'client_auth_required'
+                  | 'invalid_phone'
+                  | 'call_failed'
+                  | 'confirmation_not_found'
+                  | 'invalid_code'
+                  | 'invalid_refresh_token'
+                  | 'address_not_found'
+                  | 'internal_error'
+                  | 'price_changed'
+                  | 'delivery_below_minimum'
+                  | 'delivery_outside_zones'
+                  | 'branch_paused'
+                  | 'storefront_maintenance'
+                  | 'branch_closed'
+                  | 'cook_by_in_past'
+                  | 'cook_by_outside_hours'
+                  | 'fulfillment_unavailable'
+                  | 'delivery_no_coordinates'
+                  | 'incomplete_delivery_address'
+                  | 'promo_unavailable'
+                  | 'promo_gift_not_available'
+                  | 'promo_gift_invalid'
+                  | 'points_unavailable'
+                  | 'insufficient_points'
+                  | 'points_over_limit'
+                  | 'promo_not_found'
+                  | 'promo_inactive'
+                  | 'promo_not_started'
+                  | 'promo_expired'
+                  | 'promo_exhausted'
+                  | 'promo_requires_client'
+                  | 'promo_client_limit'
+                  | 'promo_not_owner'
+                  | 'promo_code_used'
+                  | 'promo_code_required'
+                  | 'address_by_operator_unavailable'
+                  | 'address_suggestions_disabled'
+                  | 'address_suggestions_failed'
+                  | 'attempts_exhausted'
+                  | 'auth_disabled'
+                  | 'expected_total_required'
+                  | 'invalid_coordinates'
+                  | 'invalid_pagination'
+                  | 'invalid_subscription'
+                  | 'order_not_awaiting_payment'
+                  | 'payment_amount_changed'
+                  | 'payment_method_disabled'
+                  | 'payment_retry_unavailable'
+                  | 'saved_payment_method_conflict'
+                  | 'saved_payment_method_not_found'
+                  | 'saved_payment_methods_disabled'
+                /** @example Validation failed */
+                message: string
+              }
         }
       }
       /** @description Слишком много запросов */
@@ -6226,6 +6413,15 @@ export interface operations {
           [name: string]: unknown
         }
         content?: never
+      }
+      /** @description Нужна авторизация */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
+        }
       }
       /** @description Неверная подписка */
       422: {
@@ -6493,6 +6689,24 @@ export interface operations {
         }
         content: {
           'application/json': components['schemas']['GeoAddressListResponse']
+        }
+      }
+      /** @description Слишком много запросов */
+      429: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
+        }
+      }
+      /** @description Ошибка сервиса подсказок */
+      502: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
         }
       }
       /** @description Подсказки выключены */
@@ -6821,6 +7035,24 @@ export interface operations {
       }
       /** @description Неверные координаты */
       422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
+        }
+      }
+      /** @description Слишком много запросов */
+      429: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
+        }
+      }
+      /** @description Ошибка сервиса подсказок */
+      502: {
         headers: {
           [name: string]: unknown
         }
@@ -7327,6 +7559,15 @@ export interface operations {
           'application/json': components['schemas']['StartCallResponse']
         }
       }
+      /** @description Вход отключён */
+      403: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
+        }
+      }
       /** @description Некорректный номер */
       422: {
         headers: {
@@ -7380,6 +7621,15 @@ export interface operations {
         }
         content: {
           'application/json': components['schemas']['ClientSessionResponse']
+        }
+      }
+      /** @description Вход отключён */
+      403: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
         }
       }
       /** @description Подтверждение не найдено или истекло */
@@ -7996,6 +8246,33 @@ export interface operations {
       }
       /** @description Unknown app or installation */
       401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
+        }
+      }
+      /** @description Sign-in disabled or client blocked */
+      403: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
+        }
+      }
+      /** @description Confirmation unavailable */
+      404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
+        }
+      }
+      /** @description Rate limited */
+      429: {
         headers: {
           [name: string]: unknown
         }
