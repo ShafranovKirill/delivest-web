@@ -1,7 +1,8 @@
 // order.store.ts
 import { defineStore } from 'pinia'
-import { ref, watch } from 'vue'
-import { OrderService, type Order } from '../api/order.service'
+import { computed, ref, shallowRef, watch } from 'vue'
+import axios from 'axios'
+import { OrderService, type CreateOrderPayload, type Order } from '../api/order.service'
 import { useBranchStore } from '@/modules/branch/stores/branch.store'
 import { useFranchiseStore } from '@/modules/franchise/stores/franchise.store'
 import { useCartStore } from '@/modules/cart/stores/cart.store'
@@ -24,6 +25,22 @@ const PRICE_ERRORS = [
   'payment_amount_changed',
 ]
 
+interface CheckoutAttempt {
+  branchId: string
+  key: string
+  payload: CreateOrderPayload
+}
+
+function isUncertainCheckoutError(error: unknown) {
+  if (!axios.isAxiosError(error)) return false
+  const status = error.response?.status
+  return (
+    !status ||
+    status === 408 ||
+    (status >= 500 && getApiErrorCode(error) !== 'storefront_maintenance')
+  )
+}
+
 export const useOrderStore = defineStore('order', () => {
   const branchStore = useBranchStore()
   const cartStore = useCartStore()
@@ -36,10 +53,23 @@ export const useOrderStore = defineStore('order', () => {
   const activeStep = ref<number>(1)
   const createdOrderId = ref<string | number | null>(null)
   const errorMessage = ref<string | null>(null)
+  const pendingAttempt = shallowRef<CheckoutAttempt | null>(null)
+  const sendingInitialRequest = ref(false)
+  const needsVerification = computed(
+    () => pendingAttempt.value !== null && !sendingInitialRequest.value,
+  )
   let loadVersion = 0
   let submitVersion = 0
-  const context = () => `${branchStore.activeBranch?.id ?? ''}:${authStore.sessionEpoch}`
-  watch(context, () => resetOrderState(), { flush: 'sync' })
+  const context = () =>
+    `${branchStore.activeBranch?.id ?? branchStore.getBranchIdFromCookie() ?? ''}:${authStore.sessionEpoch}`
+  watch(
+    context,
+    () => {
+      pendingAttempt.value = null
+      resetOrderState()
+    },
+    { flush: 'sync' },
+  )
 
   function handleStepChange(step: string | number) {
     const numericStep = Number(step)
@@ -58,6 +88,7 @@ export const useOrderStore = defineStore('order', () => {
     loadVersion++
     submitVersion++
     isLoading.value = false
+    sendingInitialRequest.value = false
     activeStep.value = 1
     createdOrderId.value = null
     lastCreatedOrder.value = null
@@ -65,13 +96,7 @@ export const useOrderStore = defineStore('order', () => {
   }
 
   function clearCreatedOrder() {
-    loadVersion++
-    submitVersion++
-    isLoading.value = false
-    createdOrderId.value = null
-    lastCreatedOrder.value = null
-    activeStep.value = 1
-    errorMessage.value = null
+    resetOrderState()
   }
 
   async function loadOrder(id: string) {
@@ -80,6 +105,7 @@ export const useOrderStore = defineStore('order', () => {
     const version = ++loadVersion
     const requestedContext = context()
     submitVersion++
+    sendingInitialRequest.value = false
     if (cached && !hadPendingRequest) return
     isLoading.value = true
     errorMessage.value = null
@@ -101,7 +127,13 @@ export const useOrderStore = defineStore('order', () => {
   }
 
   async function createOrder(form: OrderFormValues): Promise<Order | void> {
-    if (isLoading.value || createdOrderId.value) return
+    if (
+      isLoading.value ||
+      createdOrderId.value ||
+      pendingAttempt.value ||
+      authStore.sessionChanging
+    )
+      return
 
     errorMessage.value = null
 
@@ -122,10 +154,6 @@ export const useOrderStore = defineStore('order', () => {
       throw new Error('[OrderStore] cart_id is missing')
     }
 
-    isLoading.value = true
-    const version = ++submitVersion
-    const requestedContext = context()
-
     const payload = buildCreateOrderPayload(form, {
       branchId,
       cartId,
@@ -135,11 +163,51 @@ export const useOrderStore = defineStore('order', () => {
       persons: useFranchiseStore().cutleryEnabled ? cartStore.cutleryCount : undefined,
     })
 
+    return submitAttempt({ branchId, key: cartId, payload }, false)
+  }
+
+  async function verifyOrder(): Promise<Order | void> {
+    if (
+      isLoading.value ||
+      createdOrderId.value ||
+      !pendingAttempt.value ||
+      authStore.sessionChanging
+    )
+      return
+    return submitAttempt(pendingAttempt.value, true)
+  }
+
+  async function submitAttempt(
+    attempt: CheckoutAttempt,
+    verifying: boolean,
+  ): Promise<Order | void> {
+    const { branchId, key, payload } = attempt
+    isLoading.value = true
+    errorMessage.value = null
+    const version = ++submitVersion
+    const requestedContext = context()
+    const isCurrent = () => version === submitVersion && requestedContext === context()
+
     try {
-      await metrika.flushIdentity()
-      if (version !== submitVersion || requestedContext !== context()) return
-      const order = await OrderService.createOrder(payload, cartId)
-      if (version !== submitVersion || requestedContext !== context()) {
+      if (!verifying) {
+        await metrika.flushIdentity()
+        if (!isCurrent()) return
+        sendingInitialRequest.value = true
+        pendingAttempt.value = attempt
+      }
+
+      let order: Order
+      try {
+        order = await OrderService.createOrder(payload, key)
+      } catch (error) {
+        if (verifying || !isUncertainCheckoutError(error)) throw error
+        if (!isCurrent()) return
+        sendingInitialRequest.value = false
+        verifying = true
+        order = await OrderService.createOrder(payload, key)
+      }
+
+      if (!isCurrent()) {
         if (requestedContext === context() && branchStore.activeBranch?.id === branchId) {
           void cartStore.fetchCart(branchId, true).catch(console.error)
         }
@@ -147,6 +215,7 @@ export const useOrderStore = defineStore('order', () => {
         queryClient.invalidateQueries({ queryKey: MY_ORDERS_KEY })
         return
       }
+      pendingAttempt.value = null
       lastCreatedOrder.value = order
       createdOrderId.value = order.id
       activeStep.value = 3
@@ -161,8 +230,18 @@ export const useOrderStore = defineStore('order', () => {
 
       return order
     } catch (error: unknown) {
-      if (version !== submitVersion || requestedContext !== context()) return
+      if (!isCurrent()) return
       const errorCode = getApiErrorCode(error)
+      const status = axios.isAxiosError(error) ? error.response?.status : undefined
+      if (
+        verifying &&
+        (isUncertainCheckoutError(error) || !errorCode || [401, 403, 429].includes(status ?? 0))
+      ) {
+        queryClient.invalidateQueries({ queryKey: ACTIVE_ORDERS_KEY })
+        queryClient.invalidateQueries({ queryKey: MY_ORDERS_KEY })
+        return
+      }
+      pendingAttempt.value = null
       errorMessage.value = getApiErrorMessage(error, t('order.failed'))
       if (errorCode === 'client_auth_required' || errorCode === 'unauthorized') {
         authStore.openModal()
@@ -185,7 +264,10 @@ export const useOrderStore = defineStore('order', () => {
       }
       throw error
     } finally {
-      if (version === submitVersion && requestedContext === context()) isLoading.value = false
+      if (isCurrent()) {
+        sendingInitialRequest.value = false
+        isLoading.value = false
+      }
     }
   }
 
@@ -195,10 +277,12 @@ export const useOrderStore = defineStore('order', () => {
     activeStep,
     createdOrderId,
     errorMessage,
+    needsVerification,
     handleStepChange,
     resetOrderState,
     clearCreatedOrder,
     loadOrder,
     createOrder,
+    verifyOrder,
   }
 })

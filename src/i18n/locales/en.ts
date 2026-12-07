@@ -577,6 +577,11 @@ export const en: typeof ru = {
     active: 'Your orders',
     toCheckout: 'Proceed to checkout',
     failed: 'Failed to place the order',
+    recovery: {
+      checking: 'Checking whether your order was placed…',
+      pending: 'We couldn’t confirm the result yet. Check your order again.',
+      retry: 'Check order',
+    },
     number: 'Order {number}',
     placedAt: 'Placed at {time}',
     cookBy: 'By {time}',
