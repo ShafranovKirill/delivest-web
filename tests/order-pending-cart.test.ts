@@ -1,12 +1,19 @@
 import { AxiosError, AxiosHeaders } from 'axios'
 import { createPinia, setActivePinia } from 'pinia'
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { reactive } from 'vue'
 import type { OrderFormValues } from '@/modules/order/utils/checkoutPayload'
 
 const fetchCart = vi.fn().mockResolvedValue(undefined)
 const resetCutleryCount = vi.fn()
 const createOrder = vi.fn()
 const invalidateQueries = vi.fn()
+const auth = reactive({
+  client: { id: 'client-a' },
+  sessionEpoch: 1,
+  isAuthenticated: true,
+  openModal: vi.fn(),
+})
 const cart = {
   isEmpty: false,
   cart: { id: 'cart-a', revision: 'rev-a' },
@@ -44,7 +51,7 @@ vi.mock('@/modules/franchise/stores/franchise.store', () => ({
 }))
 vi.mock('@/modules/cart/stores/cart.store', () => ({ useCartStore: () => cart }))
 vi.mock('@/modules/auth/stores/auth.store', () => ({
-  useAuthStore: () => ({ sessionEpoch: 1, isAuthenticated: true, openModal: vi.fn() }),
+  useAuthStore: () => auth,
 }))
 vi.mock('@/modules/analytics/useMetrikaAnalytics', () => ({
   useMetrikaAnalytics: () => ({ flushIdentity: vi.fn().mockResolvedValue(undefined) }),
@@ -58,12 +65,51 @@ const { useOrderStore } = await import('@/modules/order/stores/order.store')
 beforeEach(() => {
   setActivePinia(createPinia())
   vi.clearAllMocks()
+  auth.client = { id: 'client-a' }
+  auth.sessionEpoch = 1
   cart.isEmpty = false
   cart.cart = { id: 'cart-a', revision: 'rev-a' }
   createOrder.mockResolvedValue({ id: 'order-a', awaiting_payment: true, branch_id: 'branch-a' })
 })
 
+afterEach(() => vi.unstubAllGlobals())
+
 describe('pending order cart lifecycle', () => {
+  it('resumes an online attempt after reload and clears it on a session change or success', async () => {
+    const storage = new Map<string, string>()
+    vi.stubGlobal('sessionStorage', {
+      getItem: (key: string) => storage.get(key) ?? null,
+      setItem: (key: string, value: string) => storage.set(key, value),
+      removeItem: (key: string) => storage.delete(key),
+    })
+    const timeout = new AxiosError('timed out', 'ECONNABORTED')
+    createOrder.mockRejectedValueOnce(timeout).mockRejectedValueOnce(timeout)
+    await useOrderStore().createOrder(form)
+
+    setActivePinia(createPinia())
+    const restored = useOrderStore()
+    expect(restored.needsVerification).toBe(true)
+    createOrder.mockResolvedValueOnce({
+      id: 'order-a',
+      awaiting_payment: true,
+      payment: { confirmation_url: 'https://example.test/confirm' },
+    })
+    await expect(restored.verifyOrder()).resolves.toMatchObject({
+      id: 'order-a',
+      payment: { confirmation_url: 'https://example.test/confirm' },
+    })
+    expect(createOrder.mock.calls[2]).toEqual(createOrder.mock.calls[0])
+    expect(storage.size).toBe(0)
+
+    restored.resetOrderState()
+    createOrder.mockRejectedValueOnce(timeout).mockRejectedValueOnce(timeout)
+    await restored.createOrder(form)
+    expect(restored.needsVerification).toBe(true)
+    auth.sessionEpoch++
+    expect(restored.needsVerification).toBe(false)
+    expect(storage.size).toBe(0)
+  })
+
   it('refreshes the consumed cart immediately while the payment is pending', async () => {
     const store = useOrderStore()
     const result = await store.createOrder(form)

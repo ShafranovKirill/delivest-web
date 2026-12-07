@@ -248,7 +248,11 @@ async function editComment() {
   commentInput.value?.focus()
 }
 
-function closeComment() {
+function closeComment(event: FocusEvent) {
+  // Keep the layout steady between pointer down and click on the submit button.
+  if (event.relatedTarget instanceof HTMLButtonElement && event.relatedTarget.type === 'submit') {
+    return
+  }
   if (!commentRejected.value) commentOpen.value = false
 }
 

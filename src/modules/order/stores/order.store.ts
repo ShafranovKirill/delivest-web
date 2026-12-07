@@ -31,6 +31,30 @@ interface CheckoutAttempt {
   payload: CreateOrderPayload
 }
 
+interface StoredCheckoutAttempt extends CheckoutAttempt {
+  owner: string
+}
+
+const checkoutAttemptKey = 'checkout-attempt-v1'
+
+function readCheckoutAttempt(): StoredCheckoutAttempt | null {
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(checkoutAttemptKey) ?? 'null')
+    if (
+      typeof saved?.owner === 'string' &&
+      typeof saved.branchId === 'string' &&
+      typeof saved.key === 'string' &&
+      saved.payload?.branch_id === saved.branchId &&
+      saved.payload?.cart_id === saved.key
+    ) {
+      return saved
+    }
+  } catch {
+    // Checkout can still retry within this page when storage is unavailable.
+  }
+  return null
+}
+
 function isUncertainCheckoutError(error: unknown) {
   if (!axios.isAxiosError(error)) return false
   const status = error.response?.status
@@ -53,23 +77,34 @@ export const useOrderStore = defineStore('order', () => {
   const activeStep = ref<number>(1)
   const createdOrderId = ref<string | number | null>(null)
   const errorMessage = ref<string | null>(null)
-  const pendingAttempt = shallowRef<CheckoutAttempt | null>(null)
+  const savedAttempt = shallowRef(readCheckoutAttempt())
+  const branchId = () => branchStore.activeBranch?.id ?? branchStore.getBranchIdFromCookie()
+  const owner = () => authStore.client?.id ?? 'guest'
+  const pendingAttempt = computed(() => {
+    const attempt = savedAttempt.value
+    if (attempt?.owner === owner() && attempt.branchId === branchId()) return attempt
+    return null
+  })
   const sendingInitialRequest = ref(false)
   const needsVerification = computed(
     () => pendingAttempt.value !== null && !sendingInitialRequest.value,
   )
   let loadVersion = 0
   let submitVersion = 0
-  const context = () =>
-    `${branchStore.activeBranch?.id ?? branchStore.getBranchIdFromCookie() ?? ''}:${authStore.sessionEpoch}`
-  watch(
-    context,
-    () => {
-      pendingAttempt.value = null
-      resetOrderState()
-    },
-    { flush: 'sync' },
-  )
+  const context = () => `${branchId() ?? ''}:${authStore.sessionEpoch}:${owner()}`
+  watch(context, resetOrderState, { flush: 'sync' })
+  watch([() => authStore.sessionEpoch, owner], () => saveAttempt(null), { flush: 'sync' })
+
+  function saveAttempt(attempt: CheckoutAttempt | null) {
+    const saved = attempt ? { ...attempt, owner: owner() } : null
+    savedAttempt.value = saved
+    try {
+      if (saved) sessionStorage.setItem(checkoutAttemptKey, JSON.stringify(saved))
+      else sessionStorage.removeItem(checkoutAttemptKey)
+    } catch {
+      // The in-memory attempt remains available when storage is disabled.
+    }
+  }
 
   function handleStepChange(step: string | number) {
     const numericStep = Number(step)
@@ -193,7 +228,7 @@ export const useOrderStore = defineStore('order', () => {
         await metrika.flushIdentity()
         if (!isCurrent()) return
         sendingInitialRequest.value = true
-        pendingAttempt.value = attempt
+        saveAttempt(attempt)
       }
 
       let order: Order
@@ -215,7 +250,7 @@ export const useOrderStore = defineStore('order', () => {
         queryClient.invalidateQueries({ queryKey: MY_ORDERS_KEY })
         return
       }
-      pendingAttempt.value = null
+      saveAttempt(null)
       lastCreatedOrder.value = order
       createdOrderId.value = order.id
       activeStep.value = 3
@@ -241,7 +276,7 @@ export const useOrderStore = defineStore('order', () => {
         queryClient.invalidateQueries({ queryKey: MY_ORDERS_KEY })
         return
       }
-      pendingAttempt.value = null
+      saveAttempt(null)
       errorMessage.value = getApiErrorMessage(error, t('order.failed'))
       if (errorCode === 'client_auth_required' || errorCode === 'unauthorized') {
         authStore.openModal()
