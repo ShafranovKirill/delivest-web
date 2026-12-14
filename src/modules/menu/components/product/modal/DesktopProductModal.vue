@@ -39,6 +39,8 @@ const weightKey = computed(() =>
           rounded
           class="absolute! right-4 top-4 z-10 w-10 h-10 bg-gray-100! hover:bg-gray-200! text-gray-600! transition-colors"
           icon="pi pi-times"
+          :aria-label="t('common.close')"
+          autofocus
         />
 
         <ProductLoadState v-if="menuStore.productLoadState !== 'idle'" />
@@ -48,6 +50,8 @@ const weightKey = computed(() =>
           >
             <ProductImage
               :src="activeProduct?.photo_url"
+              :variants="activeProduct?.photo_variants"
+              sizes="(min-width: 768px) 350px, 80vw"
               :alt="activeProduct?.name"
               fit="contain"
               class="w-full max-h-[35vh] aspect-square rounded-3xl"
@@ -59,7 +63,7 @@ const weightKey = computed(() =>
             <div class="space-y-3">
               <div>
                 <ProductTagPills :tags="activeProduct?.tags ?? []" class="mb-3" />
-                <h2 class="text-2xl sm:text-3xl font-bold text-gray-900 tracking-tight">
+                <h2 class="min-w-0 pr-12 text-2xl sm:text-3xl font-bold text-gray-900 tracking-tight [overflow-wrap:anywhere]">
                   {{ activeProduct?.name }}
                 </h2>
 

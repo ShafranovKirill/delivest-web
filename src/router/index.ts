@@ -1,4 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router'
+import { finishCheckoutChunkRecovery, recoverCheckoutChunk } from './checkoutChunkRecovery'
 import { branchMiddleware } from './middleware/branch.middleware'
 import MainLayout from '@/layouts/MainLayout.vue'
 import MenuView from '@/modules/menu/views/MenuView.vue'
@@ -87,5 +88,19 @@ const router = createRouter({
 })
 
 router.beforeEach(branchMiddleware)
+
+function isCheckoutRoute(name: unknown) {
+  return name === 'checkout' || name === 'order-confirmation'
+}
+
+router.onError((error, to) => {
+  if (isCheckoutRoute(to.name) && recoverCheckoutChunk(error, router.resolve(to.fullPath).href))
+    return
+  console.error(error)
+})
+
+router.afterEach((to, _from, failure) => {
+  if (!failure && isCheckoutRoute(to.name)) finishCheckoutChunkRecovery()
+})
 
 export default router

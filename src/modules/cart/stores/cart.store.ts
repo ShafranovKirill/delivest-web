@@ -12,13 +12,17 @@ import {
 import { useBranchStore } from '@/modules/branch/stores/branch.store'
 import { getApiErrorCode } from '@/api/errors'
 import { useAuthStore } from '@/modules/auth/stores/auth.store'
+import { useFranchiseStore } from '@/modules/franchise/stores/franchise.store'
 import { useFunnelAnalytics } from '@/modules/analytics/useFunnelAnalytics'
+import { pendingPrivateSession } from '@/api/storefront'
 
 export const useCartStore = defineStore('cart', () => {
   const cart = ref<Cart | null>(null)
   const isLoading = ref(false)
   const isInitialized = ref(false)
   const revision = ref(0)
+  const freshUntil = ref(0)
+  const hasFreshCart = () => Boolean(cart.value?.id) && freshUntil.value > Date.now()
 
   const items = computed<CartItem[]>(() => cart.value?.items ?? [])
   const totalQuantity = computed<number>(() => cart.value?.total_quantity ?? 0)
@@ -35,35 +39,87 @@ export const useCartStore = defineStore('cart', () => {
 
   const branchStore = useBranchStore()
   const authStore = useAuthStore()
+  const franchiseStore = useFranchiseStore()
+  const cutlerySelection = ref<{
+    cartId: string
+    branchId: string
+    ownerId: string
+    quantity: number
+  } | null>(null)
+  const cutleryEnabled = computed(() => franchiseStore.cutleryEnabled)
+  const cutleryCount = computed(() => {
+    if (!cutleryEnabled.value || isEmpty.value) return 0
+    const selection = cutlerySelection.value
+    if (
+      selection &&
+      selection.cartId === cart.value?.id &&
+      selection.branchId === branchStore.activeBranch?.id &&
+      selection.ownerId === (authStore.client?.id ?? 'guest')
+    )
+      return selection.quantity
+    return Math.min(99, Math.max(1, Math.ceil(totalAmount.value / 100_000)))
+  })
+
+  function setCutleryCount(quantity: number) {
+    if (!cutleryEnabled.value || isEmpty.value || !cart.value?.id || !Number.isFinite(quantity))
+      return
+    cutlerySelection.value = {
+      cartId: cart.value.id,
+      branchId: branchStore.activeBranch?.id ?? '',
+      ownerId: authStore.client?.id ?? 'guest',
+      quantity: Math.min(99, Math.max(0, Math.trunc(quantity))),
+    }
+  }
+
+  function resetCutleryCount() {
+    cutlerySelection.value = null
+  }
   const analytics = useFunnelAnalytics()
   let requestVersion = 0
   let mutationVersion = 0
   let fetchController: AbortController | null = null
   let mutationQueue: Promise<unknown> = Promise.resolve()
   let mutationActiveContext: string | null = null
-  let contextGeneration = 0
+  const contextGeneration = ref(0)
   const context = () => `${branchStore.activeBranch?.id ?? ''}:${authStore.sessionEpoch}`
 
   watch(
     context,
-    () => {
-      contextGeneration++
+    (_next, previous) => {
+      contextGeneration.value++
       requestVersion++
       mutationVersion++
       revision.value++
       fetchController?.abort()
       mutationQueue = Promise.resolve()
       mutationActiveContext = null
-      cart.value = null
+      if (previous.split(':')[0] || authStore.sessionEpoch !== Number(previous.split(':')[1])) {
+        resetCutleryCount()
+      }
       isInitialized.value = false
+      cart.value = null
+      freshUntil.value = 0
       isLoading.value = false
+    },
+    { flush: 'sync' },
+  )
+
+  watch(
+    [() => cart.value?.id, isEmpty, isInitialized],
+    () => {
+      if (
+        isInitialized.value &&
+        (!cart.value?.id || isEmpty.value || cutlerySelection.value?.cartId !== cart.value.id)
+      ) {
+        resetCutleryCount()
+      }
     },
     { flush: 'sync' },
   )
 
   async function fetchCart(branchId?: string, force: boolean = false): Promise<Cart> {
     const requestedContext = context()
-    const requestedGeneration = contextGeneration
+    const requestedGeneration = contextGeneration.value
     const requestedBranch = branchId ?? branchStore.activeBranch?.id
     const version = ++requestVersion
     const mutationAtStart = mutationVersion
@@ -75,13 +131,14 @@ export const useCartStore = defineStore('cart', () => {
       const data = await CartService.getCart(requestedBranch, force, controller.signal)
       if (
         version === requestVersion &&
-        requestedGeneration === contextGeneration &&
+        requestedGeneration === contextGeneration.value &&
         requestedContext === context() &&
         requestedBranch === branchStore.activeBranch?.id &&
         mutationAtStart === mutationVersion &&
         mutationActiveContext !== requestedContext
       ) {
         cart.value = data
+        freshUntil.value = Date.now() + 5_000
         revision.value++
         isInitialized.value = true
       }
@@ -97,6 +154,16 @@ export const useCartStore = defineStore('cart', () => {
     }
   }
 
+  function setSessionCart(value: Cart | null) {
+    requestVersion++
+    fetchController?.abort()
+    cart.value = value
+    freshUntil.value = value?.id ? Date.now() + 5_000 : 0
+    revision.value++
+    isInitialized.value = true
+    isLoading.value = false
+  }
+
   let stopBranchSync: WatchStopHandle | null = null
 
   function initBranchSync() {
@@ -105,6 +172,7 @@ export const useCartStore = defineStore('cart', () => {
     stopBranchSync = watch(context, async () => {
       const newBranchId = branchStore.activeBranch?.id
       if (newBranchId) {
+        if (pendingPrivateSession(newBranchId, authStore.sessionEpoch)) return
         try {
           await fetchCart(newBranchId, true)
         } catch (error) {
@@ -117,13 +185,21 @@ export const useCartStore = defineStore('cart', () => {
   }
 
   function withCart(mutate: (cartId: string) => Promise<Cart>): Promise<Cart> {
+    // Fence a private bootstrap response as soon as a mutation is requested.
+    revision.value++
     const queuedContext = context()
-    const queuedGeneration = contextGeneration
-    const isCurrent = () => queuedGeneration === contextGeneration && queuedContext === context()
+    const queuedGeneration = contextGeneration.value
+    const isCurrent = () => queuedGeneration === contextGeneration.value && queuedContext === context()
     const run = async () => {
       if (!isCurrent()) throw new Error('Cart context changed')
       isLoading.value = true
       try {
+        // A first add may race the session response. Let its cart seed settle
+        // before creating a cart; on bootstrap failure the legacy GET recovers.
+        const pending = pendingPrivateSession(branchStore.activeBranch?.id ?? '', authStore.sessionEpoch)
+        const session = pending ? await pending.catch(() => undefined) : undefined
+        if (!isCurrent()) throw new Error('Cart context changed')
+        if (!cart.value?.id && session?.cart) setSessionCart(session.cart)
         if (!cart.value?.id) await fetchCart()
         if (!isCurrent()) throw new Error('Cart context changed')
         const cartId = cart.value?.id
@@ -145,6 +221,7 @@ export const useCartStore = defineStore('cart', () => {
           requestVersion++
           fetchController?.abort()
           cart.value = data
+          freshUntil.value = Date.now() + 5_000
           analytics.cartChange?.(beforeItems, data.items ?? [])
         }
         return data
@@ -256,11 +333,17 @@ export const useCartStore = defineStore('cart', () => {
     promoCode,
     isEmpty,
     hasStopped,
+    cutleryEnabled,
+    cutleryCount,
+    cutlerySelection,
     isLoading,
     isInitialized,
     revision,
+    contextGeneration,
+    hasFreshCart,
 
     fetchCart,
+    setSessionCart,
     initBranchSync,
     addStarItem,
     addItem,
@@ -268,6 +351,8 @@ export const useCartStore = defineStore('cart', () => {
     removeItem,
     removeAllOfItem,
     clearCart,
+    setCutleryCount,
+    resetCutleryCount,
     getItemQuantity,
     repeatOrder,
     choosePromoGifts,
@@ -275,4 +360,4 @@ export const useCartStore = defineStore('cart', () => {
     removePromoCode,
     setFulfillment,
   }
-})
+}, { persist: { pick: ['cutlerySelection'] } })

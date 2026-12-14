@@ -4,7 +4,7 @@ import ResponsiveSheet from '@/modules/shared/components/ui/ResponsiveSheet.vue'
 import { captionClass, sectionClass } from '../utils/formLayout'
 import type { useOrderTime, Fulfillment } from '../composables/useOrderTime'
 import { useI18n } from 'vue-i18n'
-import clockIcon from '@/assets/icons/fulfillment/clock.png'
+import clockIcon from '@/assets/icons/fulfillment/clock.webp'
 
 const props = defineProps<{
   fulfillment: Fulfillment
@@ -13,9 +13,10 @@ const props = defineProps<{
 const modelValue = defineModel<string | null>({ required: true })
 const { t } = useI18n()
 
-const { days, asapAvailable, asapLabel, isAvailable, fallback, selectedLabel: scheduledLabel } =
+const { days, asapAvailable, asapLabel, leadMinutes, isAvailable, fallback, selectedLabel: scheduledLabel } =
   props.orderTime
 
+const trigger = ref<HTMLButtonElement | null>(null)
 const isDialogOpen = ref(false)
 const draftMode = ref<'asap' | 'chosen'>('asap')
 const draftDay = ref<string | null>(null)
@@ -47,13 +48,16 @@ const caption = computed(() =>
     : t('order.timeSelect.titlePickup'),
 )
 
-watch(
-  [() => modelValue.value, days, asapAvailable],
-  () => {
-    if (modelValue.value === null && !asapAvailable.value) modelValue.value = fallback()
-  },
-  { immediate: true },
-)
+const hasSlots = computed(() => days.value.some((day) => day.ranges.length))
+const hasChoices = computed(() => hasSlots.value || asapAvailable.value)
+const needsSelection = computed(() => !isAvailable(modelValue.value))
+const selectionHint = computed(() => {
+  if (asapAvailable.value) return t('order.timeSelect.chooseTime')
+  const first = fallback()
+  return first
+    ? t('order.timeSelect.choosePreorderHint', { time: scheduledLabel(first) })
+    : t('order.timeSelect.noSlots')
+})
 
 function dayOf(value: string | null) {
   return value?.slice(0, 10) ?? null
@@ -92,6 +96,11 @@ function openDialog() {
 
 watch([days, asapAvailable], () => {
   if (!isDialogOpen.value) return
+  if (!hasChoices.value) {
+    isDialogOpen.value = false
+    return
+  }
+  if (!hasSlots.value) draftMode.value = 'asap'
   if (!days.value.some((day) => day.key === draftDay.value && day.ranges.length)) {
     draftDay.value = days.value.find((day) => day.ranges.length)?.key ?? null
     draftTime.value = firstSuggestedTime(visibleDay.value)
@@ -160,6 +169,11 @@ function onTimeInput(event: Event) {
   draftTouched.value = true
 }
 
+function pickSuggestedTime(time: string) {
+  draftTime.value = time
+  draftTouched.value = true
+}
+
 function confirm() {
   if (!canConfirm.value) return
   modelValue.value = draftValue.value
@@ -171,11 +185,51 @@ function confirm() {
   <div :class="sectionClass">
     <p :class="captionClass">{{ caption }}</p>
 
+    <div
+      v-if="needsSelection"
+      class="rounded-2xl border border-amber-300 bg-amber-50 px-4 py-4 text-amber-950"
+      role="status"
+      data-testid="order-time-notice"
+    >
+      <p class="font-semibold">
+        {{
+          t(
+            modelValue === null
+              ? 'order.timeSelect.asapUnavailable'
+              : 'order.timeSelect.selectionExpired',
+          )
+        }}
+      </p>
+      <p class="mt-1 text-sm">
+        {{ selectionHint }}
+      </p>
+      <button
+        v-if="hasChoices"
+        ref="trigger"
+        type="button"
+        class="mt-3 min-h-11 rounded-xl bg-amber-900 px-4 py-2 font-semibold text-white transition-colors hover:bg-amber-800 focus-visible:outline-2 focus-visible:outline-primary"
+        data-testid="order-time-preorder-action"
+        @click="openDialog"
+      >
+        {{
+          t(
+            modelValue === null
+              ? 'order.timeSelect.placePreorder'
+              : asapAvailable
+                ? 'order.timeSelect.chooseTime'
+                : 'order.timeSelect.choosePreorder',
+          )
+        }}
+      </button>
+    </div>
+
     <button
-      v-if="asapAvailable || days.some((day) => day.ranges.length)"
+      v-if="!needsSelection"
+      ref="trigger"
       type="button"
       class="flex w-full cursor-pointer items-center gap-2.5 rounded-2xl bg-gray-100 px-4 py-3 text-left transition-colors hover:bg-gray-200/70 focus-visible:outline-2 focus-visible:outline-primary"
-      :aria-label="`${caption}: ${selectedLabel}. ${changeLabel}`"
+      :aria-label="hasSlots ? `${caption}: ${selectedLabel}. ${changeLabel}` : selectedLabel"
+      :disabled="!hasSlots"
       @click="openDialog"
     >
       <span
@@ -187,9 +241,11 @@ function confirm() {
         <span class="block text-sm font-medium leading-snug text-gray-900 sm:text-[15px]">{{
           selectedLabel
         }}</span>
-        <span class="block text-xs text-gray-500">{{ changeLabel }}</span>
+        <span v-if="modelValue === null" data-testid="checkout-eta-duration" class="block text-xs text-gray-500">{{ t(fulfillment === 'delivery' ? 'order.timeSelect.deliveryLead' : 'order.timeSelect.pickupLead', { minutes: leadMinutes }) }}</span>
+        <span v-else class="block text-xs text-gray-500">{{ changeLabel }}</span>
       </span>
       <svg
+        v-if="hasSlots"
         class="h-7 w-7 shrink-0 text-gray-500"
         viewBox="0 0 24 24"
         fill="none"
@@ -204,10 +260,10 @@ function confirm() {
         />
       </svg>
     </button>
-    <p v-else class="text-sm text-gray-500">{{ t('order.timeSelect.noSlots') }}</p>
 
     <ResponsiveSheet
       v-model:visible="isDialogOpen"
+      :focus-return="() => trigger"
       :aria-label="t(fulfillment === 'delivery' ? 'order.timeSelect.dialogDelivery' : 'order.timeSelect.dialogPickup')"
       desktop-class="w-[min(92vw,440px)]"
     >
@@ -232,6 +288,7 @@ function confirm() {
           type="button"
           class="min-h-11 flex-1 rounded-lg text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-primary"
           :class="draftMode === 'chosen' ? 'bg-white text-gray-950 shadow-sm' : 'text-gray-700 hover:bg-white/50'"
+          :disabled="!hasSlots"
           :aria-pressed="draftMode === 'chosen'"
           @click="setMode('chosen')"
         >
@@ -240,7 +297,7 @@ function confirm() {
       </div>
 
       <div v-if="draftMode === 'chosen' && visibleDay">
-        <div class="my-4 flex flex-wrap gap-1.5" role="group" :aria-label="t('order.timeSelect.dayLabel')">
+        <div class="my-4 flex max-h-40 flex-wrap gap-1.5 overflow-y-auto p-0.5" role="group" :aria-label="t('order.timeSelect.dayLabel')">
           <button
             v-for="day in days"
             :key="day.key"
@@ -280,7 +337,7 @@ function confirm() {
             :key="time"
             type="button"
             class="min-h-10 rounded-xl bg-gray-100 px-3 text-sm font-medium tabular-nums text-gray-900 transition-colors hover:bg-gray-200 focus-visible:outline-2 focus-visible:outline-primary"
-            @click="draftTime = time; draftTouched = true"
+            @click="pickSuggestedTime(time)"
           >
             {{ time }}
           </button>
@@ -289,6 +346,7 @@ function confirm() {
       <div v-else-if="draftMode === 'asap'" class="mt-4 rounded-2xl bg-gray-100 px-5 py-4">
         <span class="block text-sm text-gray-500">{{ t('order.timeSelect.asapEstimate') }}</span>
         <strong class="block text-[42px] leading-tight tabular-nums tracking-tight text-gray-900">{{ asapLabel }}</strong>
+        <span class="block text-sm text-gray-500">{{ t(fulfillment === 'delivery' ? 'order.timeSelect.deliveryLead' : 'order.timeSelect.pickupLead', { minutes: leadMinutes }) }}</span>
       </div>
       <p v-else class="mt-4 text-sm text-gray-500">{{ t('order.timeSelect.noSlots') }}</p>
 
@@ -298,6 +356,7 @@ function confirm() {
         :disabled="!canConfirm"
         @click="confirm"
       >
+        <span v-if="draftMode === 'chosen' && visibleDay">{{ visibleDay.label }} · </span>
         {{ draftMode === 'asap'
           ? t('order.timeSelect.confirmAsap')
           : t(fulfillment === 'delivery' ? 'order.timeSelect.confirmDelivery' : 'order.timeSelect.confirmPickup', { time: draftTime }) }}

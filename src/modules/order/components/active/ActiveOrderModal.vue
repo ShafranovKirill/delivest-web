@@ -21,12 +21,29 @@ import OrderPushPrompt from '@/modules/pwa/components/OrderPushPrompt.vue'
 import OrderReceiptIllustration from './OrderReceiptIllustration.vue'
 import { formatAddress, type AddressParts } from '@/modules/shared/utils/address'
 import { useI18n } from 'vue-i18n'
+import { useBranchStore } from '@/modules/branch/stores/branch.store'
+import { courierDetailsEnabled } from './courierVisibility'
+import { useAuthStore } from '@/modules/auth/stores/auth.store'
+import { isCurrentPaymentRequest, type PaymentRequestContext } from './paymentRequestContext'
 
 const props = defineProps<{ order: ActiveOrder | null; repeatable?: boolean }>()
 const emit = defineEmits<{ close: []; repeat: [] }>()
 
 const contactsStore = useContactsStore()
+const branchStore = useBranchStore()
+const authStore = useAuthStore()
 const { t, locale } = useI18n()
+
+const showCourier = computed(
+  () =>
+    props.order?.courier &&
+    courierDetailsEnabled(
+      props.order.branch_id,
+      props.order.courier.provider,
+      branchStore.branches,
+      branchStore.activeBranch,
+    ),
+)
 
 const visible = computed({
   get: () => props.order !== null,
@@ -59,8 +76,21 @@ function cancelOrder() {
 }
 
 const pay = useMutation({
-  mutationFn: (id: string) => OrderService.getPaymentLink(id),
-  onSuccess: (url) => window.location.assign(url),
+  mutationFn: ({ orderId, fallback }: PaymentRequestContext & { fallback: boolean }) =>
+    OrderService.getPaymentLink(orderId, fallback),
+  onSuccess: (url, request) => {
+    const current =
+      props.order && props.order.branch_id === branchStore.activeBranch?.id
+        ? {
+            orderId: props.order.id,
+            branchId: props.order.branch_id,
+            sessionEpoch: authStore.sessionEpoch,
+          }
+        : null
+    if (!isCurrentPaymentRequest(request, current)) return
+    if (url) window.location.assign(url)
+    else queryClient.invalidateQueries({ queryKey: ACTIVE_ORDERS_KEY })
+  },
 })
 
 const address = computed(() => formatAddress(props.order?.address as AddressParts | null))
@@ -111,7 +141,7 @@ const placedDate = computed(() =>
       </div>
 
       <OrderCourierCard
-        v-if="!repeatable && order.courier"
+        v-if="!repeatable && showCourier && order.courier"
         :courier="order.courier"
         :status="order.status"
       />
@@ -148,6 +178,14 @@ const placedDate = computed(() =>
             {{ t('order.payment.title') }}
           </p>
           <p class="mt-1 font-semibold text-gray-950">{{ paymentLabel(order.payment_method) }}</p>
+        </div>
+        <div
+          v-if="order.fulfillment_type === 'delivery' && order.promised_delivery_at"
+          class="col-span-2"
+        >
+          <p class="font-semibold text-primary-strong">
+            {{ t('order.confirmedDeliveryBy', { time: formatTime(order.promised_delivery_at) }) }}
+          </p>
         </div>
         <div v-if="order.comment" class="col-span-2 min-w-0">
           <p class="text-xs font-semibold uppercase tracking-wider text-gray-500">
@@ -236,14 +274,29 @@ const placedDate = computed(() =>
         />
         <Button
           v-if="!repeatable && order?.awaiting_payment"
-          :label="t('order.pay.action')"
+          :label="
+            order.saved_payment_fallback_available
+              ? t('order.savedPayment.fallback', { amount: formatPrice(order.total_amount) })
+              : t('order.pay.action')
+          "
           :loading="pay.isPending.value"
           icon="pi pi-credit-card"
           class="h-11 w-full rounded-full! font-semibold"
-          @click="pay.mutate(order.id)"
+          @click="
+            pay.mutate({
+              orderId: order.id,
+              branchId: order.branch_id,
+              sessionEpoch: authStore.sessionEpoch,
+              fallback: order.saved_payment_fallback_available === true,
+            })
+          "
         />
         <p v-if="pay.isError.value" class="text-center text-sm text-red-600">
-          {{ t('order.pay.failed') }}
+          {{
+            order?.saved_payment_fallback_available
+              ? t('order.savedPayment.fallbackFailed')
+              : t('order.pay.failed')
+          }}
         </p>
         <div
           v-if="(!repeatable && order?.can_cancel) || contactsStore.phone"

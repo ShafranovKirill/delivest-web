@@ -4,7 +4,7 @@
  */
 
 export interface paths {
-  '/client/capabilities': {
+  '/integrations/yandex-eda/order/{id}/status': {
     parameters: {
       query?: never
       header?: never
@@ -12,10 +12,28 @@ export interface paths {
       cookie?: never
     }
     /**
-     * Client API capabilities
-     * @description Public additive feature discovery for API version 1 clients.
+     * Текущий статус заказа
+     * @description Чтение может согласовать сохранённый статус заказа.
      */
-    get: operations['DelivestWeb.Client.CapabilitiesController.show']
+    get: operations['YandexEda.orderStatus']
+    /** Обновить статус заказа */
+    put: operations['YandexEda.updateStatus']
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/integrations/yandex-eda/places/{restaurant_id}/zones': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Зоны доставки */
+    get: operations['YandexEda.zones']
     put?: never
     post?: never
     delete?: never
@@ -24,20 +42,17 @@ export interface paths {
     patch?: never
     trace?: never
   }
-  '/client/analytics/source/claim': {
+  '/health': {
     parameters: {
       query?: never
       header?: never
       path?: never
       cookie?: never
     }
-    get?: never
+    /** Проверка жизни приложения */
+    get: operations['Health.show']
     put?: never
-    /**
-     * Bind signed guest advertising clicks to the authenticated client
-     * @description Uses the signed analytics cookie and verified bearer identity. Request body must be empty.
-     */
-    post: operations['DelivestWeb.Client.Analytics.SourceController.claim']
+    post?: never
     delete?: never
     options?: never
     head?: never
@@ -64,6 +79,43 @@ export interface paths {
     patch?: never
     trace?: never
   }
+  '/client/session/bootstrap': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /**
+     * Текущая корзина и заказы сессии
+     * @description Может привязать существующую корзину к клиенту. Cookie session_id задаёт гостевую сессию; bearer необязателен.
+     */
+    get: operations['ClientSession.bootstrap']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/integrations/yandex-eda/security/oauth/token': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    /** Выдать OAuth токен */
+    post: operations['YandexEda.token']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
   '/client/orders/{id}': {
     parameters: {
       query?: never
@@ -76,6 +128,23 @@ export interface paths {
      * @description Возвращает конкретный заказ владельцу сессии или вошедшему клиенту.
      */
     get: operations['DelivestWeb.Client.Order.OrderController.show']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/client/storefront/v1/sections/{section}': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Раздел витрины с ETag */
+    get: operations['Storefront.section']
     put?: never
     post?: never
     delete?: never
@@ -101,6 +170,94 @@ export interface paths {
     patch?: never
     trace?: never
   }
+  '/integrations/yandex-eda/menu/{restaurant_id}/composition': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Меню ресторана */
+    get: operations['YandexEda.menuComposition']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/integrations/yandex-eda/order': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    /** Создать заказ */
+    post: operations['YandexEda.createOrder']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/client/branches/{branch_id}/advertising/identity': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    /** Capture unverified external click identifiers under a signed browser identity */
+    post: operations['DelivestWeb.Client.AdvertisingController.identity']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/client/analytics/events/batch': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    /** Записать пакет событий воронки */
+    post: operations['DelivestWeb.Client.Analytics.BatchController.create']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/client/analytics/events': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    /**
+     * Записать событие воронки
+     * @description Событие создаётся только при включённой аналитике филиала. UTM поля — непроверенные клиентские метки, не подтверждение рекламы или выручки. Гость получает отдельную подписанную cookie.
+     */
+    post: operations['DelivestWeb.Client.Analytics.EventController.create']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
   '/client/socket_token': {
     parameters: {
       query?: never
@@ -110,12 +267,51 @@ export interface paths {
     }
     /**
      * Токен для подключения к сокету
-     * @description Подключение: `/socket/websocket?token=...`. Каналы `orders` (событие `order`) и `auth:<confirmation_id>` (событие `confirmed`, после него токены забираются через `/client/auth/call/{id}/complete`).
+     * @description Подключение: `/socket/websocket?token=...`. Для Android требуется действующая сессия устройства. Мобильный токен действует 60 секунд для подключения к каналу `orders` (событие `order`). Браузерные клиенты также могут подключаться к каналам витрины и `auth:<confirmation_id>` (событие `confirmed`, после него токены забираются через `/client/auth/call/{id}/complete`).
      */
     get: operations['DelivestWeb.Client.Socket.SocketController.token']
     put?: never
     post?: never
     delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/integrations/fiscal/{provider}/{token}': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    /**
+     * Callback фискализации
+     * @description Тело зависит от провайдера; ATOL передаёт uuid и status.
+     */
+    post: operations['Integrations.fiscal']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/integrations/yandex-eda/order/{id}': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Получить исходный заказ */
+    get: operations['YandexEda.showOrder']
+    /** Изменение заказа не поддерживается */
+    put: operations['YandexEda.updateOrder']
+    post?: never
+    /** Отменить заказ */
+    delete: operations['YandexEda.deleteOrder']
     options?: never
     head?: never
     patch?: never
@@ -181,6 +377,27 @@ export interface paths {
     patch?: never
     trace?: never
   }
+  '/client/notifications/consents': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Маркетинговые согласия и доступность каналов */
+    get: operations['DelivestWeb.Client.Notifications.NotificationController.consents']
+    /**
+     * Изменить добровольные маркетинговые согласия
+     * @description Push по умолчанию выключен; SMS пока недоступен и true отклоняется. Настройки транзакционных уведомлений не меняются.
+     */
+    put: operations['DelivestWeb.Client.Notifications.NotificationController.update_consents']
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
   '/client/branches/active': {
     parameters: {
       query?: never
@@ -201,6 +418,77 @@ export interface paths {
     patch?: never
     trace?: never
   }
+  '/client/notifications/{id}/dismiss': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    /** Закрыть карточку на одном устройстве */
+    post: operations['DelivestWeb.Client.Notifications.NotificationController.dismiss']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/integrations/yandex-eda/menu/{restaurant_id}/availability': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Стоп-лист ресторана */
+    get: operations['YandexEda.menuAvailability']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/integrations/yandex-eda/v1/feedback': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    /** Оценка заказа */
+    post: operations['YandexEda.feedback']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/client/capabilities': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /**
+     * Client API capabilities
+     * @description Public additive feature discovery for API version 1 clients.
+     */
+    get: operations['DelivestWeb.Client.CapabilitiesController.show']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
   '/client/auth/call/{id}/complete': {
     parameters: {
       query?: never
@@ -215,6 +503,23 @@ export interface paths {
      * @description Пока звонка не было — 202 и `status: pending`. После звонка — токены.
      */
     post: operations['DelivestWeb.Client.Auth.AuthController.complete']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/client/storefront/v1/bootstrap': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Начальные публичные данные витрины */
+    get: operations['Storefront.bootstrap']
+    put?: never
+    post?: never
     delete?: never
     options?: never
     head?: never
@@ -258,6 +563,40 @@ export interface paths {
     patch?: never
     trace?: never
   }
+  '/ready': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Готовность БД и миграций */
+    get: operations['Health.ready']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/client/payment-methods/{id}': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    post?: never
+    /** Локально удалить сохранённый способ оплаты */
+    delete: operations['DelivestWeb.Client.PaymentMethodController.delete']
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
   '/client/{branch_id}/stocks': {
     parameters: {
       query?: never
@@ -270,6 +609,23 @@ export interface paths {
      * @description Возвращает список всех активных акций, привязанных к данному branch_id
      */
     get: operations['DelivestWeb.Client.Stock.StockController.index']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/client/branches/{branch_id}/products/{product_key}': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Получить один публичный товар филиала */
+    get: operations['DelivestWeb.Client.Menu.ProductController.show']
     put?: never
     post?: never
     delete?: never
@@ -307,6 +663,23 @@ export interface paths {
      * @description Возвращает список категорий с предзагруженными товарами для филиала из кеша или БД.
      */
     get: operations['DelivestWeb.Client.Menu.MenuController.index']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/client/payment-methods': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Сохранённые способы оплаты текущего клиента */
+    get: operations['DelivestWeb.Client.PaymentMethodController.index']
     put?: never
     post?: never
     delete?: never
@@ -427,6 +800,23 @@ export interface paths {
     patch?: never
     trace?: never
   }
+  '/client/notifications/{id}/click': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    /** Отметить переход из текущей карточки */
+    post: operations['DelivestWeb.Client.Notifications.NotificationController.click']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
   '/client/franchise': {
     parameters: {
       query?: never
@@ -511,6 +901,26 @@ export interface paths {
     patch?: never
     trace?: never
   }
+  '/integrations/crm/{provider}/{token}': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    /**
+     * Webhook CRM
+     * @description Тело и успешный ответ зависят от провайдера; для Frontpad известен action. Токен в пути является секретом.
+     */
+    post: operations['Integrations.crm']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
   '/client/addresses': {
     parameters: {
       query?: never
@@ -523,6 +933,26 @@ export interface paths {
     put?: never
     /** Добавить адрес */
     post: operations['DelivestWeb.Client.Address.AddressController.create']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/client/notifications': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /**
+     * Карточки клиента для текущего филиала и устройства
+     * @description Только канал in_app. Просмотр не закрывает карточку. Курсор проходит и через устаревшие карточки.
+     */
+    get: operations['DelivestWeb.Client.Notifications.NotificationController.index']
+    put?: never
+    post?: never
     delete?: never
     options?: never
     head?: never
@@ -561,6 +991,60 @@ export interface paths {
      * @description Извлекает branch_id из query или кук и возвращает состав текущей корзины.
      */
     get: operations['DelivestWeb.Client.Cart.CartController.show']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/client/analytics/source/claim': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    /**
+     * Bind signed guest advertising clicks to the authenticated client
+     * @description Uses the signed analytics cookie and verified bearer identity. Request body must be empty.
+     */
+    post: operations['DelivestWeb.Client.Analytics.SourceController.claim']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/integrations/yandex-eda/places/{restaurant_id}/zone/meta': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Версии зон доставки */
+    get: operations['YandexEda.zoneMeta']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/integrations/yandex-eda/places/{restaurant_id}/schedule': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Расписание ресторана */
+    get: operations['YandexEda.schedule']
     put?: never
     post?: never
     delete?: never
@@ -649,6 +1133,23 @@ export interface paths {
     patch?: never
     trace?: never
   }
+  '/client/branches/{branch_id}/advertising/config': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Public advertising capabilities for a branch */
+    get: operations['DelivestWeb.Client.AdvertisingController.config']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
   '/client/addresses/{id}': {
     parameters: {
       query?: never
@@ -662,6 +1163,43 @@ export interface paths {
     post?: never
     /** Удалить адрес */
     delete: operations['DelivestWeb.Client.Address.AddressController.delete']
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/integrations/zvonok/{token}': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /**
+     * Подтверждение звонка Zvonok
+     * @description GET изменяет состояние подтверждения клиента; не включать в автоматический smoke.
+     */
+    get: operations['Integrations.zvonok']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/client/storefront/v1/manifest': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Ревизии и реклама филиала */
+    get: operations['Storefront.manifest']
+    put?: never
+    post?: never
+    delete?: never
     options?: never
     head?: never
     patch?: never
@@ -687,6 +1225,23 @@ export interface paths {
     patch?: never
     trace?: never
   }
+  '/integrations/yandex-eda/restaurants/availability': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Доступность ресторанов */
+    get: operations['YandexEda.restaurantsAvailability']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
   '/client/orders/active': {
     parameters: {
       query?: never
@@ -696,7 +1251,7 @@ export interface paths {
     }
     /**
      * Активные заказы
-     * @description Заказы текущей сессии, которые ещё не завершены и созданы не раньше нескольких часов назад. Статус берётся из CRM, если заказ обрабатывается в ней.
+     * @description Без scope сохраняется прежняя выборка недавних заказов. scope=all возвращает страницу всех незавершённых заказов владельца.
      */
     get: operations['DelivestWeb.Client.Order.OrderController.active']
     put?: never
@@ -747,6 +1302,23 @@ export interface paths {
     patch?: never
     trace?: never
   }
+  '/integrations/yandex-eda/restaurants': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Список ресторанов */
+    get: operations['YandexEda.restaurants']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
   '/client/branches': {
     parameters: {
       query?: never
@@ -761,6 +1333,23 @@ export interface paths {
     get: operations['DelivestWeb.Client.Branch.BranchController.index']
     put?: never
     post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/integrations/yookassa/{token}': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    /** Webhook ЮKassa */
+    post: operations['Integrations.yookassa']
     delete?: never
     options?: never
     head?: never
@@ -788,20 +1377,16 @@ export interface paths {
     patch?: never
     trace?: never
   }
-  '/client/notifications/consents': {
+  '/integrations/yandex-eda/order/{id}/courier': {
     parameters: {
       query?: never
       header?: never
       path?: never
       cookie?: never
     }
-    /** Маркетинговые согласия и доступность каналов */
-    get: operations['DelivestWeb.Client.Notifications.NotificationController.consents']
-    /**
-     * Изменить добровольные маркетинговые согласия
-     * @description Push по умолчанию выключен; SMS пока недоступен и true отклоняется. Настройки транзакционных уведомлений не меняются.
-     */
-    put: operations['DelivestWeb.Client.Notifications.NotificationController.update_consents']
+    get?: never
+    /** Сохранить данные курьера */
+    put: operations['YandexEda.courier']
     post?: never
     delete?: never
     options?: never
@@ -809,52 +1394,15 @@ export interface paths {
     patch?: never
     trace?: never
   }
-  '/client/notifications/{id}/dismiss': {
+  '/client/mobile/account-deletion': {
     parameters: {
       query?: never
       header?: never
       path?: never
       cookie?: never
     }
-    get?: never
-    put?: never
-    /** Закрыть карточку на одном устройстве */
-    post: operations['DelivestWeb.Client.Notifications.NotificationController.dismiss']
-    delete?: never
-    options?: never
-    head?: never
-    patch?: never
-    trace?: never
-  }
-  '/client/notifications/{id}/click': {
-    parameters: {
-      query?: never
-      header?: never
-      path?: never
-      cookie?: never
-    }
-    get?: never
-    put?: never
-    /** Отметить переход из текущей карточки */
-    post: operations['DelivestWeb.Client.Notifications.NotificationController.click']
-    delete?: never
-    options?: never
-    head?: never
-    patch?: never
-    trace?: never
-  }
-  '/client/notifications': {
-    parameters: {
-      query?: never
-      header?: never
-      path?: never
-      cookie?: never
-    }
-    /**
-     * Карточки клиента для текущего филиала и устройства
-     * @description Только канал in_app. Просмотр не закрывает карточку. Курсор проходит и через устаревшие карточки.
-     */
-    get: operations['DelivestWeb.Client.Notifications.NotificationController.index']
+    /** Read the guest's account deletion request */
+    get: operations['DelivestWeb.Client.Auth.AuthController.account_deletion_status']
     put?: never
     post?: never
     delete?: never
@@ -863,7 +1411,7 @@ export interface paths {
     patch?: never
     trace?: never
   }
-  '/client/analytics/events': {
+  '/client/mobile/account-deletion/call': {
     parameters: {
       query?: never
       header?: never
@@ -872,18 +1420,15 @@ export interface paths {
     }
     get?: never
     put?: never
-    /**
-     * Записать событие воронки
-     * @description Событие создаётся только при включённой аналитике филиала. UTM поля — непроверенные клиентские метки, не подтверждение рекламы или выручки. Гость получает отдельную подписанную cookie.
-     */
-    post: operations['DelivestWeb.Client.Analytics.EventController.create']
+    /** Confirm the current phone to request account deletion */
+    post: operations['DelivestWeb.Client.Auth.AuthController.start_account_deletion']
     delete?: never
     options?: never
     head?: never
     patch?: never
     trace?: never
   }
-  '/client/branches/{branch_id}/advertising/identity': {
+  '/client/mobile/account-deletion/call/{id}/complete': {
     parameters: {
       query?: never
       header?: never
@@ -892,40 +1437,129 @@ export interface paths {
     }
     get?: never
     put?: never
-    /** Capture unverified external click identifiers under a signed browser identity */
-    post: operations['DelivestWeb.Client.AdvertisingController.identity']
+    /** Submit an account deletion request after confirming the phone */
+    post: operations['DelivestWeb.Client.Auth.AuthController.complete_account_deletion']
     delete?: never
     options?: never
     head?: never
     patch?: never
     trace?: never
   }
-  '/client/branches/{branch_id}/products/{product_key}': {
+  '/client/mobile/account-deletion/call/{id}/confirm': {
     parameters: {
       query?: never
       header?: never
       path?: never
       cookie?: never
     }
-    /** Получить один публичный товар филиала */
-    get: operations['DelivestWeb.Client.Menu.ProductController.show']
+    get?: never
     put?: never
+    /** Verify a flash-call code for an account deletion request */
+    post: operations['DelivestWeb.Client.Auth.AuthController.confirm_account_deletion']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/client/mobile/auth/call/{id}/complete': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    /** Complete Android sign-in */
+    post: operations['DelivestWeb.Client.Auth.AuthController.mobile_complete']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/client/mobile/auth/logout': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    /** Revoke an Android device session */
+    post: operations['DelivestWeb.Client.Auth.AuthController.mobile_logout']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/client/mobile/auth/refresh': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    /** Rotate an Android refresh token */
+    post: operations['DelivestWeb.Client.Auth.AuthController.mobile_refresh']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/client/mobile/campaigns/{id}/open': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    /** Record one Android campaign opening for the authenticated guest */
+    post: operations['DelivestWeb.Client.MobileCampaignController.open']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/client/mobile/devices/{installation_id}': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    /** Register or rotate a RuStore address for this installation */
+    put: operations['DelivestWeb.Client.MobileDevicesController.upsert']
     post?: never
-    delete?: never
+    /** Remove the RuStore address for this installation */
+    delete: operations['DelivestWeb.Client.MobileDevicesController.delete']
     options?: never
     head?: never
     patch?: never
     trace?: never
   }
-  '/client/branches/{branch_id}/advertising/config': {
+  '/client/orders/recovery': {
     parameters: {
       query?: never
       header?: never
       path?: never
       cookie?: never
     }
-    /** Public advertising capabilities for a branch */
-    get: operations['DelivestWeb.Client.AdvertisingController.config']
+    /**
+     * Найти результат оформления в Android
+     * @description Возвращает ID заказа по исходному ключу оформления и филиалу в действующей Android-сессии владельца. Заказ и оплата не меняются.
+     */
+    get: operations['DelivestWeb.Client.Order.OrderController.recovery']
     put?: never
     post?: never
     delete?: never
@@ -938,32 +1572,10 @@ export interface paths {
 export type webhooks = Record<string, never>
 export interface components {
   schemas: {
-    /** AdvertisingSourceClaimResponse */
-    AdvertisingSourceClaimResponse: {
-      data: {
-        claimed: number
-      }
-    }
     /** ActiveOrdersResponse */
     ActiveOrdersResponse: {
       data: components['schemas']['ActiveOrder'][]
-    }
-    /** ClientCapabilitiesResponse */
-    ClientCapabilitiesResponse: {
-      /** @enum {integer} */
-      api_version: 1
-      deprecation: string | null
-      features: string[]
-      /** @enum {string} */
-      money_unit: 'kopeck'
-      /** @enum {integer} */
-      order_event_version: 1
-      push: {
-        apns_fcm: boolean
-        web_push: boolean
-      }
-      /** @enum {string} */
-      timestamp_format: 'RFC3339'
+      next_cursor?: string | null
     }
     /** LegalDocumentResponse */
     LegalDocumentResponse: {
@@ -1023,12 +1635,13 @@ export interface components {
       cash_given?: number | null
       /** @example Без лука */
       comment?: string | null
+      /** @description Подтверждённая итоговая сумма с доставкой, в копейках. Проверяется при заказе из Android и при оплате сохранённым способом */
+      confirmed_payment_total?: number | null
       /**
-       * Format: date_time
        * @description Желаемое время приготовления. Если пусто — как можно скорее. Не более 30 дней от текущей даты
-       * @example 2026-10-05T18:30:00
+       * @example 2026-10-05T18:30:00+03:00
        */
-      cook_by?: string | null
+      cook_by?: (string | (string | null)) | null
       /**
        * @description Имя клиента
        * @example Иван
@@ -1059,6 +1672,9 @@ export interface components {
        * @example 2
        */
       persons?: number | null
+      save_payment_method?: boolean | null
+      /** Format: uuid */
+      saved_payment_method_id?: string | null
       /**
        * @description Сколько звёзд списать с суммы заказа (1 звезда = 1 ₽). Только для вошедшего клиента в филиале с включённым списанием
        * @example 100
@@ -1101,6 +1717,11 @@ export interface components {
       /** @example Пицца Маргарита */
       title: string
     }
+    /** CustomerNoticeList */
+    CustomerNoticeList: {
+      data: components['schemas']['CustomerNotice'][]
+      next_cursor: string | null
+    }
     /** PromoGiftChoiceRequest */
     PromoGiftChoiceRequest: {
       product_ids: string[]
@@ -1124,6 +1745,15 @@ export interface components {
         mode: 'inbound' | 'flash'
       }
     }
+    /** FunnelEventResponse */
+    FunnelEventResponse: {
+      data: {
+        /** Format: uuid */
+        event_id: string
+        /** Format: uuid */
+        session_id: string
+      }
+    }
     /** ProductResponse */
     ProductResponse: {
       /** @example Сочная пицца с колбасками */
@@ -1135,6 +1765,8 @@ export interface components {
       id?: string
       /** @example true */
       is_active?: boolean
+      /** @description Комбо с выбором компонентов */
+      is_combo?: boolean
       /**
        * @description Единица измерения веса: граммы или миллилитры
        * @example g
@@ -1151,6 +1783,8 @@ export interface components {
         /** @example 1 */
         min: number
         modifiers: {
+          /** Format: uuid */
+          component_product_id?: string | null
           /** Format: uuid */
           id: string
           is_default: boolean
@@ -1191,6 +1825,12 @@ export interface components {
        * @example https://storage.example.com/images/pepperoni.jpg
        */
       photo_url?: string | null
+      /** @description Доступные WebP варианты изображения с фактической шириной в пикселях; для старых файлов может быть пустым */
+      photo_variants?: {
+        /** Format: uri */
+        url: string
+        width: number
+      }[]
       /** @description Хит продаж филиала: попадает в блок «Популярное» по настройке режима популярных товаров */
       popular?: boolean
       /**
@@ -1236,6 +1876,33 @@ export interface components {
     BranchListResponse: {
       data: components['schemas']['Branch'][]
     }
+    /** ClientCapabilitiesResponse */
+    ClientCapabilitiesResponse: {
+      /** @enum {integer} */
+      api_version: 1
+      deprecation: string | null
+      features: string[]
+      /** @enum {string} */
+      money_unit: 'kopeck'
+      /** @enum {integer} */
+      order_event_version: 1
+      push: {
+        apns_fcm: boolean
+        web_push: boolean
+      }
+      saved_payment_methods_enabled: boolean
+      /** @enum {string} */
+      timestamp_format: 'RFC3339'
+      android?: {
+        /** Format: uuid */
+        app_id: string
+        /** @enum {integer} */
+        contract_version: 1
+        device_sessions: boolean
+        rustore_push: boolean
+        update_url?: string | null
+      }
+    }
     /** ItemModifier */
     ItemModifier: {
       /** @example Размер */
@@ -1251,6 +1918,11 @@ export interface components {
       price: number
       /** @example 1 */
       quantity: number
+      /**
+       * Format: uuid
+       * @description Идентификатор модификатора в каталоге для позиции заказа
+       */
+      modifier_id?: string | null
     }
     /** GeoAddress */
     GeoAddress: {
@@ -1279,6 +1951,13 @@ export interface components {
     ClientSessionResponse: {
       data: components['schemas']['ClientSession']
     }
+    /** CustomerNoticeClick */
+    CustomerNoticeClick: {
+      data: {
+        type?: string
+        value?: string
+      } | null
+    }
     /** SocketTokenResponse */
     SocketTokenResponse: {
       data: {
@@ -1299,6 +1978,12 @@ export interface components {
       kind: 'accrual' | 'accrual_reversal' | 'expire' | 'adjust' | 'redeem' | 'refund'
       /** Format: uuid */
       order_id?: string | null
+    }
+    /** AdvertisingSourceClaimResponse */
+    AdvertisingSourceClaimResponse: {
+      data: {
+        claimed: number
+      }
     }
     /** CartItemResponse */
     CartItemResponse: {
@@ -1346,6 +2031,22 @@ export interface components {
       /** @description Товар или модификатор больше недоступен */
       unavailable?: boolean
       unavailable_reason?: string | null
+    }
+    /** CustomerNotice */
+    CustomerNotice: {
+      body: string
+      /** Format: date-time */
+      created_at: string
+      cta?: {
+        /** @enum {string} */
+        type: 'apply_promo' | 'show_bonus'
+        value: string
+      } | null
+      /** Format: date-time */
+      expires_at?: string | null
+      /** Format: uuid */
+      id: string
+      title: string
     }
     /** Branch */
     Branch: {
@@ -1462,6 +2163,8 @@ export interface components {
          * @example 7b45ded3-881e-4270-bc93-0ad6a904ec53
          */
         branch_id: string
+        /** @enum {string} */
+        cancellation_error_code?: 'promo_certificate_invalid'
         /**
          * Format: uuid
          * @example 8f3b2c10-91ab-4cd2-81e2-123456789abc
@@ -1475,8 +2178,8 @@ export interface components {
         /** @example Без лука */
         comment?: string | null
         /**
-         * Format: date_time
-         * @example 2026-10-05T18:30:00
+         * Format: date-time
+         * @example 2026-10-05T18:30:00+03:00
          */
         cook_by?: string | null
         /** @example Иван */
@@ -1492,6 +2195,10 @@ export interface components {
         delivery_amount: number
         /** @example 15000 */
         discount_amount: number
+        /** Format: date-time */
+        estimated_delivery_at?: string | null
+        /** Format: date-time */
+        estimated_ready_at?: string | null
         /** @enum {string} */
         fulfillment_type: 'dine_in' | 'delivery' | 'pickup'
         /**
@@ -1499,9 +2206,9 @@ export interface components {
          * @example 8f3b2c10-91ab-4cd2-81e2-123456789abc
          */
         id: string
-        items: components['schemas']['OrderItemResponse'][]
-        /** Format: date_time */
+        /** Format: date-time */
         inserted_at: string
+        items: components['schemas']['OrderItemResponse'][]
         /** @example 261029-MSK1-042 */
         number: string
         /** @description Только в ответе на создание онлайн-заказа */
@@ -1515,7 +2222,13 @@ export interface components {
         persons?: number | null
         /** @description Звёзды после выполнения заказа, включая бонусы за товары */
         points_earned?: number
+        /**
+         * Format: date-time
+         * @description Подтверждённый крайний срок вручения (UTC), не желаемое cook_by
+         */
+        promised_delivery_at?: string | null
         promotions: components['schemas']['OrderPromotion'][]
+        saved_payment_fallback_available?: boolean
         /** @example 42 */
         short_number: string
         /**
@@ -1531,6 +2244,7 @@ export interface components {
         subtotal_amount: number
         /** @example 118000 */
         total_amount: number
+        payment_retry_available?: boolean
       }
     }
     /** ModifierChoice */
@@ -1664,6 +2378,7 @@ export interface components {
         client_auth: boolean
         /** @description Клиенты должны войти перед оформлением заказа */
         client_auth_required: boolean
+        cutlery_enabled: boolean
         /**
          * @description Цвет для тёмной темы; если пусто, подбирается из основного
          * @example #b86a69
@@ -1686,6 +2401,7 @@ export interface components {
         logo_dark_url: string | null
         /** Format: uri */
         logo_url: string | null
+        maintenance_enabled?: boolean
         /** @example Sushi Like */
         name: string
         /** @example #48010c */
@@ -1750,6 +2466,26 @@ export interface components {
         price: number
       }[]
     }
+    /** FunnelEventRequest */
+    FunnelEventRequest: {
+      /** Format: uuid */
+      branch_id: string
+      /** @enum {string} */
+      event:
+        | 'visit'
+        | 'menu_view'
+        | 'product_view'
+        | 'cart_add'
+        | 'checkout_start'
+        | 'fulfillment_selected'
+      /** Format: uuid */
+      event_id: string
+      /** @enum {string} */
+      source_type?: 'direct' | 'campaign' | 'unknown'
+      utm_campaign?: string
+      utm_medium?: string
+      utm_source?: string
+    }
     /** CartResponse */
     CartResponse: {
       data: {
@@ -1771,6 +2507,8 @@ export interface components {
         id: string
         items: components['schemas']['CartItemResponse'][]
         points_earned?: number
+        /** @description Оценка готовности корзины в расчётном режиме */
+        prep_minutes?: number | null
         product_stars?: number
         promo_code?: components['schemas']['PromoCodeState']
         promotions: components['schemas']['AppliedPromotion'][]
@@ -1872,6 +2610,14 @@ export interface components {
       /** @enum {string} */
       status: 'pending' | 'confirmed'
     }
+    /** CustomerNotificationConsentRequest */
+    CustomerNotificationConsentRequest: {
+      /** Format: uuid */
+      branch_id: string
+      push?: boolean
+      /** @description Unavailable; only false accepted */
+      sms?: boolean
+    }
     /** ClientAddress */
     ClientAddress: {
       apartment?: string | null
@@ -1945,7 +2691,7 @@ export interface components {
      */
     ErrorResponse: {
       /**
-       * @description Ошибки валидации по полям: {поле: [сообщения]}
+       * @description Дополнительные данные. Структура зависит от кода ошибки.
        * @example {
        *       "customer_phone": [
        *         "must be in format +7XXXXXXXXXX"
@@ -1973,6 +2719,7 @@ export interface components {
         | 'payment_unavailable'
         | 'cart_branch_mismatch'
         | 'product_unavailable'
+        | 'combo_requires_delivest'
         | 'client_blocked'
         | 'quantity_limit_exceeded'
         | 'item_not_found'
@@ -1994,13 +2741,19 @@ export interface components {
         | 'delivery_below_minimum'
         | 'delivery_outside_zones'
         | 'branch_paused'
+        | 'storefront_maintenance'
         | 'branch_closed'
         | 'cook_by_in_past'
         | 'cook_by_outside_hours'
+        | 'preorder_unavailable'
         | 'fulfillment_unavailable'
         | 'delivery_no_coordinates'
         | 'incomplete_delivery_address'
         | 'promo_unavailable'
+        | 'promo_certificate_invalid'
+        | 'promo_certificate_changed'
+        | 'promo_certificate_unavailable'
+        | 'promo_certificate_incompatible'
         | 'promo_gift_not_available'
         | 'promo_gift_invalid'
         | 'points_unavailable'
@@ -2016,8 +2769,36 @@ export interface components {
         | 'promo_not_owner'
         | 'promo_code_used'
         | 'promo_code_required'
+        | 'address_by_operator_unavailable'
+        | 'address_suggestions_disabled'
+        | 'address_suggestions_failed'
+        | 'attempts_exhausted'
+        | 'auth_disabled'
+        | 'expected_total_required'
+        | 'invalid_coordinates'
+        | 'invalid_pagination'
+        | 'invalid_subscription'
+        | 'order_not_awaiting_payment'
+        | 'payment_amount_changed'
+        | 'payment_method_disabled'
+        | 'payment_retry_unavailable'
+        | 'saved_payment_method_conflict'
+        | 'saved_payment_method_not_found'
+        | 'saved_payment_methods_disabled'
       /** @example Validation failed */
       message: string
+    }
+    /** CustomerNotificationConsentResponse */
+    CustomerNotificationConsentResponse: {
+      capabilities: {
+        in_app: boolean
+        push: boolean
+        sms: boolean
+      }
+      data: {
+        push: boolean
+        sms: boolean
+      }
     }
     /** PushKeyResponse */
     PushKeyResponse: {
@@ -2055,8 +2836,10 @@ export interface components {
       branch_id: string
       /** @description Клиент ещё может отменить заказ сам */
       can_cancel?: boolean
+      /** @enum {string} */
+      cancellation_error_code?: 'promo_certificate_invalid'
       comment?: string | null
-      /** Format: date_time */
+      /** Format: date-time */
       cook_by?: string | null
       courier: components['schemas']['OrderCourier']
       /**
@@ -2066,11 +2849,15 @@ export interface components {
       delivery_amount: number
       /** @example 15000 */
       discount_amount: number
+      /** Format: date-time */
+      estimated_delivery_at?: string | null
+      /** Format: date-time */
+      estimated_ready_at?: string | null
       /** @enum {string} */
       fulfillment_type: 'dine_in' | 'delivery' | 'pickup'
       /** Format: uuid */
       id: string
-      /** Format: date_time */
+      /** Format: date-time */
       inserted_at: string
       items: components['schemas']['OrderItemResponse'][]
       /** @example 261029-MSK1-042 */
@@ -2079,7 +2866,13 @@ export interface components {
       payment_method: 'cash' | 'card_offline' | 'online'
       /** @description Звёзды после выполнения заказа, включая бонусы за товары */
       points_earned?: number
+      /**
+       * Format: date-time
+       * @description Подтверждённый крайний срок вручения (UTC)
+       */
+      promised_delivery_at?: string | null
       promotions: components['schemas']['OrderPromotion'][]
+      saved_payment_fallback_available?: boolean
       /** @example 42 */
       short_number: string
       /**
@@ -2095,6 +2888,22 @@ export interface components {
       subtotal_amount: number
       /** @example 118000 */
       total_amount: number
+      payment_retry_available?: boolean
+    }
+    /** FunnelBatchRequest */
+    FunnelBatchRequest: {
+      events: components['schemas']['FunnelEventRequest'][]
+    }
+    /** FunnelBatchResponse */
+    FunnelBatchResponse: {
+      data: {
+        events: {
+          /** Format: uuid */
+          event_id: string
+          /** Format: uuid */
+          session_id: string
+        }[]
+      }
     }
     /** PromoGiftChoice */
     PromoGiftChoice: {
@@ -2115,58 +2924,52 @@ export interface components {
        * @example +79001112233
        */
       phone: string | null
+      /** @enum {string} */
+      provider?: 'staff' | 'yandex'
       /** @description Ссылка отслеживания Яндекс Доставки */
       tracking_url: string | null
     } | null
     /** BranchInfoResponse */
     BranchInfoResponse: {
-      /** @example ул. Пушкина, д. 10 */
-      address?: string | null
+      /**
+       * @description Часовой пояс филиала: по нему считаются часы работы, «сегодня» и время доставки
+       * @example Asia/Yekaterinburg
+       */
+      timezone?: string
+      travel_minutes?: number
+      /** @example https://instagram.com/profile_name */
+      instagram_url?: string | null
+      fixed_delivery_minutes?: number
+      kitchen_minutes?: number
       /**
        * @description Город доставки, в нём ищутся адреса
        * @example Тюмень
        */
       city?: string | null
-      delivery?: {
-        /** @description Способ выбора адреса явно настроен для филиала */
-        address_mode_set?: boolean
-        /** @description Включён ли выбор адреса по карте на сайте */
-        map_address?: boolean
-        /** @description Разрешена ли галочка «назову адрес оператору» в форме заказа */
-        operator_address?: boolean
-        /** @description Показывать поле города при ручном вводе адреса */
-        show_city?: boolean
-      } & {
-        [key: string]: unknown
+      /** @description Эффективный режим технических работ витрины */
+      maintenance?: {
+        enabled: boolean
+        /** @enum {string|null} */
+        reason: 'franchise' | 'branch' | null
       }
+      /** @description Способы оплаты, включённые на филиале */
+      payment_methods?: ('cash' | 'card_offline' | 'online')[]
       /**
-       * @description Минуты до готовности вместе с добавкой на загрузку
+       * @description Общий срок доставки до выбора адреса: фиксированное время или базовый расчёт
        * @example 30
        */
-      delivery_time?: number | null
-      /** @description Включённые способы получения заказа */
-      fulfillment_methods?: ('delivery' | 'pickup' | 'dine_in')[]
-      /**
-       * Format: uuid
-       * @example 8f3b2c10-91ab-4cd2-81e2-123456789abc
-       */
-      id: string
-      /** @example https://instagram.com/profile_name */
-      instagram_url?: string | null
-      /** @description Режим приёма: normal, load (добавка к времени) или paused (заказы закрыты) */
-      intake?: {
-        extra_minutes?: number
-        /** @enum {string} */
-        mode?: 'normal' | 'load' | 'paused'
-        reason?: string | null
-        /** Format: date-time */
-        until?: string | null
-      }
-      /**
-       * Format: float
-       * @example 55.7558
-       */
-      latitude?: number | null
+      delivery_time?: number
+      ycart_settings?:
+        | ({
+            /** @example true */
+            enabled?: boolean | null
+            /** @example 123456789 */
+            yandex_org_id?: string | null
+          } & {
+            [key: string]: unknown
+          })
+        | null
+      packing_minutes?: number
       /**
        * Format: float
        * @example 37.6173
@@ -2183,14 +2986,18 @@ export interface components {
         spend_enabled?: boolean
         stars?: number | null
       }
-      /** Format: float */
-      manual_rating?: number | null
-      /** @description Customer notification capability for this branch */
-      notifications_enabled?: boolean
-      /** @description Способы оплаты, включённые на филиале */
-      payment_methods?: ('cash' | 'card_offline' | 'online')[]
-      /** @example +79990000000 */
-      phone_number?: string | null
+      delivery?: {
+        /** @description Способ выбора адреса явно настроен для филиала */
+        address_mode_set?: boolean
+        /** @description Включён ли выбор адреса по карте на сайте */
+        map_address?: boolean
+        /** @description Разрешена ли галочка «назову адрес оператору» в форме заказа */
+        operator_address?: boolean
+        /** @description Показывать поле города при ручном вводе адреса */
+        show_city?: boolean
+      } & {
+        [key: string]: unknown
+      }
       /**
        * @description Исключения по датам (ISO-дата → enabled, open, close) поверх недели
        * @example {
@@ -2205,14 +3012,45 @@ export interface components {
         [key: string]: unknown
       }
       /**
-       * @description Часовой пояс филиала: по нему считаются часы работы, «сегодня» и время доставки
-       * @example Asia/Yekaterinburg
+       * Format: uuid
+       * @example 8f3b2c10-91ab-4cd2-81e2-123456789abc
        */
-      timezone?: string
+      id: string
+      /** @description Режим приёма: normal, load (добавка к времени) или paused (заказы закрыты) */
+      intake?: {
+        extra_minutes?: number
+        /** @enum {string} */
+        mode?: 'normal' | 'load' | 'paused'
+        reason?: string | null
+        /** Format: date-time */
+        until?: string | null
+      }
+      /** @description Customer notification capability for this branch */
+      notifications_enabled?: boolean
+      /** @description Trusted advertising link tracking is enabled for this branch */
+      analytics_links_enabled?: boolean
       /** @example https://vk.com/group_name */
       vk_url?: string | null
       /** @example https://wa.me/79990000000 */
       whatsapp_url?: string | null
+      /** @description Funnel event capture is enabled for this branch */
+      analytics_funnel_enabled?: boolean
+      couriers_enabled?: boolean
+      stocks_enabled?: boolean
+      yandex_delivery_enabled?: boolean
+      /** @example ул. Пушкина, д. 10 */
+      address?: string | null
+      /** @example +79990000000 */
+      phone_number?: string | null
+      /** Format: float */
+      manual_rating?: number | null
+      preorder_enabled?: boolean
+      preorder_when_closed?: boolean
+      preorder_days?: number
+      /** @description Включённые способы получения заказа */
+      fulfillment_methods?: ('delivery' | 'pickup' | 'dine_in')[]
+      /** @enum {string} */
+      timing_mode?: 'fixed' | 'calculated'
       /**
        * @example {
        *       "monday": {
@@ -2230,20 +3068,16 @@ export interface components {
       working_hours?: {
         [key: string]: unknown
       } | null
-      ycart_settings?:
-        | ({
-            /** @example true */
-            enabled?: boolean | null
-            /** @example 123456789 */
-            yandex_org_id?: string | null
-          } & {
-            [key: string]: unknown
-          })
-        | null
-      /** @description Funnel event capture is enabled for this branch */
-      analytics_funnel_enabled?: boolean
-      /** @description Trusted advertising link tracking is enabled for this branch */
-      analytics_links_enabled?: boolean
+      promotions_enabled?: boolean
+      /**
+       * Format: float
+       * @example 55.7558
+       */
+      latitude?: number | null
+      vk_ads?: {
+        counter_id?: string | null
+        enabled?: boolean
+      }
     }
     /** AppliedPromotion */
     AppliedPromotion: {
@@ -2266,82 +3100,45 @@ export interface components {
     StocksListResponse: {
       data?: components['schemas']['StockResponse'][]
     }
-    /** CustomerNoticeList */
-    CustomerNoticeList: {
-      data: components['schemas']['CustomerNotice'][]
-      next_cursor: string | null
-    }
-    /** CustomerNoticeClick */
-    CustomerNoticeClick: {
-      data: {
-        type?: string
-        value?: string
-      } | null
-    }
-    /** CustomerNotice */
-    CustomerNotice: {
-      body: string
-      /** Format: date-time */
-      created_at: string
-      cta?: {
-        /** @enum {string} */
-        type: 'apply_promo' | 'show_bonus'
-        value: string
-      } | null
-      /** Format: date-time */
-      expires_at?: string | null
+    /** MobileInstallationRequest */
+    MobileInstallationRequest: {
       /** Format: uuid */
-      id: string
-      title: string
+      installation_id: string
     }
-    /** CustomerNotificationConsentRequest */
-    CustomerNotificationConsentRequest: {
+    /** MobileRefreshRequest */
+    MobileRefreshRequest: {
+      refresh_token: string
       /** Format: uuid */
-      branch_id: string
-      push?: boolean
-      /** @description Unavailable; only false accepted */
-      sms?: boolean
+      rotation_id: string
     }
-    /** CustomerNotificationConsentResponse */
-    CustomerNotificationConsentResponse: {
-      capabilities: {
-        in_app: boolean
-        push: boolean
-        sms: boolean
-      }
-      data: {
-        push: boolean
-        sms: boolean
-      }
-    }
-    /** FunnelEventResponse */
-    FunnelEventResponse: {
+    /** OrderRecoveryResponse */
+    OrderRecoveryResponse: {
       data: {
         /** Format: uuid */
-        event_id: string
-        /** Format: uuid */
-        session_id: string
+        id: string
       }
     }
-    /** FunnelEventRequest */
-    FunnelEventRequest: {
-      /** Format: uuid */
-      branch_id: string
+    /**
+     * CheckoutValidationDetails
+     * @description Ключи — имена полей. Ошибка поля содержит массив строк. Вложенный объект или список объектов содержит ошибки по своим полям.
+     * @example {
+     *       "customer_phone": [
+     *         "must be in format +7XXXXXXXXXX"
+     *       ]
+     *     }
+     */
+    CheckoutValidationDetails: {
+      [key: string]:
+        | string[]
+        | components['schemas']['CheckoutValidationDetails']
+        | components['schemas']['CheckoutValidationDetails'][]
+    }
+    /** CheckoutValidationErrorResponse */
+    CheckoutValidationErrorResponse: {
+      details: components['schemas']['CheckoutValidationDetails']
       /** @enum {string} */
-      event:
-        | 'visit'
-        | 'menu_view'
-        | 'product_view'
-        | 'cart_add'
-        | 'checkout_start'
-        | 'fulfillment_selected'
-      /** Format: uuid */
-      event_id: string
-      /** @enum {string} */
-      source_type?: 'direct' | 'campaign' | 'unknown'
-      utm_campaign?: string
-      utm_medium?: string
-      utm_source?: string
+      error: 'validation_failed'
+      message: string
     }
   }
   responses: never
@@ -2352,7 +3149,290 @@ export interface components {
 }
 export type $defs = Record<string, never>
 export interface operations {
-  'DelivestWeb.Client.CapabilitiesController.show': {
+  'YandexEda.orderStatus': {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        /** @description ID заказа Яндекс Еды */
+        id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Статус */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            comment: string
+            /** @enum {string} */
+            status:
+              | 'NEW'
+              | 'ACCEPTED_BY_RESTAURANT'
+              | 'COOKING'
+              | 'READY'
+              | 'TAKEN_BY_COURIER'
+              | 'DELIVERED'
+              | 'CANCELLED'
+            updatedAt: string
+          }
+        }
+      }
+      /** @description Ошибка Яндекс Еды */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            code: number
+            description: string
+          }[]
+        }
+      }
+      /** @description Токен отсутствует или истёк */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            reason: string
+          }
+        }
+      }
+      /** @description Ошибка Яндекс Еды */
+      404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            code: number
+            description: string
+          }[]
+        }
+      }
+      /** @description Ошибка Яндекс Еды */
+      500: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            code: number
+            description: string
+          }[]
+        }
+      }
+    }
+  }
+  'YandexEda.updateStatus': {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        /** @description ID заказа Яндекс Еды */
+        id: string
+      }
+      cookie?: never
+    }
+    /** @description Статус */
+    requestBody: {
+      content: {
+        'application/json': {
+          comment?: string
+          reason?: string
+          /** @enum {string} */
+          status: 'TAKEN_BY_COURIER' | 'DELIVERED' | 'CANCELLED'
+        }
+      }
+    }
+    responses: {
+      /** @description Статус принят */
+      204: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Ошибка Яндекс Еды */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            code: number
+            description: string
+          }[]
+        }
+      }
+      /** @description Токен отсутствует или истёк */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            reason: string
+          }
+        }
+      }
+      /** @description Ошибка Яндекс Еды */
+      404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            code: number
+            description: string
+          }[]
+        }
+      }
+      /** @description Ошибка Яндекс Еды */
+      500: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            code: number
+            description: string
+          }[]
+        }
+      }
+    }
+  }
+  'YandexEda.zones': {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        /** @description UUID ресторана */
+        restaurant_id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Зоны */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            coordinates: {
+              lg: number
+              lt: number
+            }[]
+            meta: {
+              averageDeliveryTime: number
+              enabled: boolean
+              intervals: {
+                fri: {
+                  end: string
+                  start: string
+                }[]
+                mon: {
+                  end: string
+                  start: string
+                }[]
+                sat: {
+                  end: string
+                  start: string
+                }[]
+                sun: {
+                  end: string
+                  start: string
+                }[]
+                thu: {
+                  end: string
+                  start: string
+                }[]
+                tue: {
+                  end: string
+                  start: string
+                }[]
+                wed: {
+                  end: string
+                  start: string
+                }[]
+              }
+              thresholds: {
+                deliveryCost: {
+                  /** @enum {string} */
+                  currency: 'RUB'
+                  value: number
+                }
+                orderCost: {
+                  /** @enum {string} */
+                  currency: 'RUB'
+                  value: number
+                }
+              }[]
+              zoneId: string
+            }
+            name: string
+          }[]
+        }
+      }
+      /** @description Ошибка Яндекс Еды */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            code: number
+            description: string
+          }[]
+        }
+      }
+      /** @description Токен отсутствует или истёк */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            reason: string
+          }
+        }
+      }
+      /** @description Ошибка Яндекс Еды */
+      404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            code: number
+            description: string
+          }[]
+        }
+      }
+      /** @description Ошибка Яндекс Еды */
+      500: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            code: number
+            description: string
+          }[]
+        }
+      }
+    }
+  }
+  'Health.show': {
     parameters: {
       query?: never
       header?: never
@@ -2361,56 +3441,19 @@ export interface operations {
     }
     requestBody?: never
     responses: {
-      /** @description Capabilities */
+      /** @description Приложение отвечает */
       200: {
         headers: {
           [name: string]: unknown
         }
         content: {
-          'application/json': components['schemas']['ClientCapabilitiesResponse']
-        }
-      }
-    }
-  }
-  'DelivestWeb.Client.Analytics.SourceController.claim': {
-    parameters: {
-      query?: never
-      header?: never
-      path?: never
-      cookie?: never
-    }
-    /** @description Empty request */
-    requestBody?: {
-      content: {
-        'application/json': Record<string, never>
-      }
-    }
-    responses: {
-      /** @description Claim result */
-      200: {
-        headers: {
-          [name: string]: unknown
-        }
-        content: {
-          'application/json': components['schemas']['AdvertisingSourceClaimResponse']
-        }
-      }
-      /** @description Advertising tracking unavailable */
-      404: {
-        headers: {
-          [name: string]: unknown
-        }
-        content: {
-          'application/json': components['schemas']['ErrorResponse']
-        }
-      }
-      /** @description Invalid request */
-      422: {
-        headers: {
-          [name: string]: unknown
-        }
-        content: {
-          'application/json': components['schemas']['ErrorResponse']
+          'application/json': {
+            /** @enum {string} */
+            app: 'delivest'
+            /** @enum {string} */
+            status: 'ok'
+            version: string
+          }
         }
       }
     }
@@ -2447,6 +3490,166 @@ export interface operations {
       }
     }
   }
+  'ClientSession.bootstrap': {
+    parameters: {
+      query: {
+        /** @description UUID активного филиала */
+        branch_id: string
+      }
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Состояние сессии */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            active_orders: components['schemas']['ActiveOrder'][]
+            cart: {
+              base_stars?: number
+              /**
+               * Format: uuid
+               * @example 7b45ded3-881e-4270-bc93-0ad6a904ec53
+               */
+              branch_id?: string | null
+              /** @example 20000 */
+              discount_amount: number
+              /** @enum {string|null} */
+              fulfillment_type?: 'dine_in' | 'delivery' | 'pickup' | null
+              hints: components['schemas']['PromoHint'][]
+              /**
+               * Format: uuid
+               * @example 8f3b2c10-91ab-4cd2-81e2-123456789abc
+               */
+              id: string
+              items: components['schemas']['CartItemResponse'][]
+              points_earned?: number
+              /** @description Оценка готовности корзины в расчётном режиме */
+              prep_minutes?: number | null
+              product_stars?: number
+              promo_code?: components['schemas']['PromoCodeState']
+              promotions: components['schemas']['AppliedPromotion'][]
+              /** @description Отпечаток состава и условий корзины для оформления заказа */
+              revision?: string | null
+              /** @example eceaec3d-dd25-4e19-8afc-f1d0f1412c9c */
+              session_id?: string | null
+              /**
+               * @description Сумма без скидок
+               * @example 170000
+               */
+              subtotal_amount: number
+              /**
+               * @description К оплате
+               * @example 150000
+               */
+              total_amount: number
+              /** @example 3 */
+              total_quantity: number
+            } | null
+            socket_token: string | null
+          }
+        }
+      }
+      /** @description Ошибка */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            /** @enum {string} */
+            error: 'branch_id_required'
+          }
+        }
+      }
+      /** @description Недействительный bearer токен */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
+        }
+      }
+      /** @description Ошибка */
+      403: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            /** @enum {string} */
+            error: 'cart_owner_mismatch'
+          }
+        }
+      }
+      /** @description Ошибка */
+      404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            /** @enum {string} */
+            error: 'branch_not_found'
+          }
+        }
+      }
+    }
+  }
+  'YandexEda.token': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** @description OAuth client credentials */
+    requestBody: {
+      content: {
+        'application/json': {
+          client_id: string
+          /** Format: password */
+          client_secret: string
+          /** @enum {string} */
+          grant_type: 'client_credentials'
+        }
+      }
+    }
+    responses: {
+      /** @description Токен */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            access_token: string
+            expires_in: number
+            /** @enum {string} */
+            token_type: 'bearer'
+          }
+        }
+      }
+      /** @description Неверные параметры или секрет */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            code: number
+            description: string
+          }[]
+        }
+      }
+    }
+  }
   'DelivestWeb.Client.Order.OrderController.show': {
     parameters: {
       query?: never
@@ -2475,6 +3678,162 @@ export interface operations {
         }
         content: {
           'application/json': components['schemas']['ErrorResponse']
+        }
+      }
+    }
+  }
+  'Storefront.section': {
+    parameters: {
+      query?: {
+        /** @description UUID выбранного филиала */
+        branch_id?: string
+        /** @description Язык меню */
+        locale?: 'ru' | 'en'
+      }
+      header?: {
+        /** @description Для условного GET */
+        'If-None-Match'?: string
+      }
+      path: {
+        /** @description Раздел витрины */
+        section: 'franchise' | 'branches' | 'menu' | 'stories' | 'advertising'
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Данные раздела */
+      200: {
+        headers: {
+          /** @description Ревизия раздела */
+          ETag?: string
+          /** @description Срок актуальности */
+          'X-Storefront-Valid-Until'?: string
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            data:
+              | {
+                  /** @description Адрес выбирается на карте с подсказками DaData */
+                  address_map: boolean
+                  /** @description Клиенты могут войти по звонку; иначе все заказывают как гости */
+                  client_auth: boolean
+                  /** @description Клиенты должны войти перед оформлением заказа */
+                  client_auth_required: boolean
+                  cutlery_enabled: boolean
+                  /**
+                   * @description Цвет для тёмной темы; если пусто, подбирается из основного
+                   * @example #b86a69
+                   */
+                  dark_primary_color: string | null
+                  /**
+                   * @example light
+                   * @enum {string}
+                   */
+                  default_theme: 'light' | 'dark'
+                  description: string | null
+                  documents: components['schemas']['LegalDocumentSummary'][]
+                  legal: components['schemas']['FranchiseLegal']
+                  /**
+                   * @description inbound: клиент звонит сам; flash: клиенту звонят, он вводит 4 цифры
+                   * @enum {string}
+                   */
+                  login_call_mode: 'inbound' | 'flash'
+                  /** Format: uri */
+                  logo_dark_url: string | null
+                  /** Format: uri */
+                  logo_url: string | null
+                  maintenance_enabled?: boolean
+                  /** @example Sushi Like */
+                  name: string
+                  /** @example #48010c */
+                  primary_color: string
+                  /** @description Оценка Яндекса; null, если не настроено или данные старше 7 дней */
+                  rating: {
+                    /** @example 120 */
+                    count: number
+                    /** Format: uri */
+                    url: string | null
+                    /** @example 4.8 */
+                    value: number
+                  } | null
+                }
+              | {
+                  branch_info?: components['schemas']['BranchInfoResponse'] | null
+                  /**
+                   * Format: uuid
+                   * @example c4a3b8e0-1234-5678-9abc-def012345678
+                   */
+                  id: string
+                  /** @example true */
+                  is_active: boolean
+                  /** @example Центральный филиал */
+                  name: string
+                  /** @example central */
+                  slug: string
+                }[]
+              | components['schemas']['CategoryResponse'][]
+              | components['schemas']['StockResponse'][]
+              | {
+                  capture: boolean
+                  /** @enum {string} */
+                  collection_basis: 'admin_approved' | 'disabled'
+                  counter_id: string | null
+                  ecommerce: boolean
+                  enabled: boolean
+                  feature_version: string
+                  generation: number
+                  /** @enum {boolean} */
+                  webvisor: false
+                }
+            revision: string
+            /** Format: date_time */
+            valid_until: string
+          }
+        }
+      }
+      /** @description ETag совпал */
+      304: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Ошибка */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            /** @enum {string} */
+            error: 'invalid_branch_id'
+          }
+        }
+      }
+      /** @description Филиал или раздел не найден */
+      404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            /** @enum {string} */
+            error: 'branch_not_found' | 'section_not_found'
+          }
+        }
+      }
+      /** @description Ошибка */
+      503: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            /** @enum {string} */
+            error: 'storefront_unavailable'
+          }
         }
       }
     }
@@ -2511,8 +3870,488 @@ export interface operations {
           'application/json': components['schemas']['ErrorResponse']
         }
       }
-      /** @description Клиент заблокирован */
+      /** @description Вход отключён или клиент заблокирован */
       403: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
+        }
+      }
+    }
+  }
+  'YandexEda.menuComposition': {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        /** @description UUID ресторана */
+        restaurant_id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Композиция меню */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/vnd.eats.menu.composition.v2+json': {
+            categories: {
+              id: string
+              name: string
+              sortOrder: number
+            }[]
+            items: {
+              categoryId: string
+              description?: string
+              excise?: string
+              id: string
+              images?: {
+                hash: string
+                /** Format: uri */
+                url: string
+              }[]
+              measure: number
+              /** @enum {string} */
+              measureUnit: 'г' | 'мл'
+              modifierGroups: {
+                id: string
+                maxSelectedModifiers: number
+                minSelectedModifiers: number
+                modifiers: {
+                  id: string
+                  maxAmount: number
+                  minAmount: number
+                  name: string
+                  price: number
+                }[]
+                name: string
+                sortOrder: number
+              }[]
+              name: string
+              nutrients?: {
+                calories: number
+                carbohydrates: number
+                fats: number
+                proteins: number
+              }
+              price: number
+              sortOrder: number
+              vat?: number
+            }[]
+            lastChange: string
+          }
+        }
+      }
+      /** @description Ошибка Яндекс Еды */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            code: number
+            description: string
+          }[]
+        }
+      }
+      /** @description Токен отсутствует или истёк */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            reason: string
+          }
+        }
+      }
+      /** @description Ошибка Яндекс Еды */
+      404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            code: number
+            description: string
+          }[]
+        }
+      }
+      /** @description Ошибка Яндекс Еды */
+      500: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            code: number
+            description: string
+          }[]
+        }
+      }
+    }
+  }
+  'YandexEda.createOrder': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** @description Заказ Яндекс Еды */
+    requestBody: {
+      content: {
+        'application/json':
+          | {
+              comment?: string
+              deliveryInfo: {
+                /** Format: date_time */
+                clientArrivementDate?: string
+                clientName?: string
+                /** Format: date_time */
+                courierArrivementDate: string
+                deliveryAddress?: {
+                  full: string
+                  latitude: number | string
+                  longitude: number | string
+                }
+                /** Format: date_time */
+                deliveryDate?: string
+                phoneNumber?: string
+                pickupCode?: string
+                realPhoneNumber?: string
+              }
+              /** @enum {string} */
+              discriminator: 'yandex'
+              eatsId: string
+              items: {
+                id: string
+                modifications?: {
+                  id?: string
+                  name?: string
+                  price?: number
+                  quantity?: number
+                }[]
+                name?: string
+                price: number
+                quantity: number
+              }[]
+              paymentInfo: {
+                change?: number
+                deliveryFee?: number
+                itemsCost: number
+                /** @enum {string} */
+                paymentType: 'CARD' | 'CASH'
+              }
+              persons?: number
+              platform?: string
+              restaurantId: string
+            }
+          | {
+              comment?: string
+              deliveryInfo: {
+                /** Format: date_time */
+                clientArrivementDate?: string
+                clientName?: string
+                /** Format: date_time */
+                courierArrivementDate?: string
+                deliveryAddress: {
+                  full: string
+                  latitude: number | string
+                  longitude: number | string
+                }
+                /** Format: date_time */
+                deliveryDate: string
+                phoneNumber?: string
+                pickupCode?: string
+                realPhoneNumber?: string
+              }
+              /** @enum {string} */
+              discriminator: 'marketplace'
+              eatsId: string
+              items: {
+                id: string
+                modifications?: {
+                  id?: string
+                  name?: string
+                  price?: number
+                  quantity?: number
+                }[]
+                name?: string
+                price: number
+                quantity: number
+              }[]
+              paymentInfo: {
+                change?: number
+                deliveryFee?: number
+                itemsCost: number
+                /** @enum {string} */
+                paymentType: 'CARD' | 'CASH'
+              }
+              persons?: number
+              platform?: string
+              restaurantId: string
+            }
+          | {
+              comment?: string
+              deliveryInfo: {
+                /** Format: date_time */
+                clientArrivementDate: string
+                clientName?: string
+                /** Format: date_time */
+                courierArrivementDate?: string
+                deliveryAddress?: {
+                  full: string
+                  latitude: number | string
+                  longitude: number | string
+                }
+                /** Format: date_time */
+                deliveryDate?: string
+                phoneNumber?: string
+                pickupCode?: string
+                realPhoneNumber?: string
+              }
+              /** @enum {string} */
+              discriminator: 'pickup'
+              eatsId: string
+              items: {
+                id: string
+                modifications?: {
+                  id?: string
+                  name?: string
+                  price?: number
+                  quantity?: number
+                }[]
+                name?: string
+                price: number
+                quantity: number
+              }[]
+              paymentInfo: {
+                change?: number
+                deliveryFee?: number
+                itemsCost: number
+                /** @enum {string} */
+                paymentType: 'CARD' | 'CASH'
+              }
+              persons?: number
+              platform?: string
+              restaurantId: string
+            }
+      }
+    }
+    responses: {
+      /** @description Создан или найден идемпотентный заказ */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            orderId: string
+            /** @enum {string} */
+            result: 'OK'
+          }
+        }
+      }
+      /** @description Ошибка Яндекс Еды */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            code: number
+            description: string
+          }[]
+        }
+      }
+      /** @description Токен отсутствует или истёк */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            reason: string
+          }
+        }
+      }
+      /** @description Ошибка Яндекс Еды */
+      404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            code: number
+            description: string
+          }[]
+        }
+      }
+      /** @description Недоступные товары */
+      406: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            goods: {
+              [key: string]: string
+            }
+            message: string
+            /** @enum {string} */
+            type: 'unavailable_goods'
+          }
+        }
+      }
+      /** @description Ошибка Яндекс Еды */
+      500: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            code: number
+            description: string
+          }[]
+        }
+      }
+    }
+  }
+  'DelivestWeb.Client.AdvertisingController.identity': {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        branch_id: string
+      }
+      cookie?: never
+    }
+    /** @description External identifiers; identity and money cannot be supplied */
+    requestBody: {
+      content: {
+        'application/json': {
+          ad_id?: string
+          campaign_id?: string
+          client_id?: string
+          feature_version: string
+          generation: number
+          yclid?: string
+        }
+      }
+    }
+    responses: {
+      /** @description Identifiers accepted */
+      202: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': Record<string, never>
+        }
+      }
+    }
+  }
+  'DelivestWeb.Client.Analytics.BatchController.create': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** @description Пакет до 20 событий */
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['FunnelBatchRequest']
+      }
+    }
+    responses: {
+      /** @description Пакет принят */
+      202: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['FunnelBatchResponse']
+        }
+      }
+      /** @description Аналитика филиала недоступна */
+      404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
+        }
+      }
+      /** @description Неверный пакет */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
+        }
+      }
+      /** @description Превышен лимит */
+      429: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
+        }
+      }
+    }
+  }
+  'DelivestWeb.Client.Analytics.EventController.create': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** @description Событие */
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['FunnelEventRequest']
+      }
+    }
+    responses: {
+      /** @description Событие принято */
+      202: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['FunnelEventResponse']
+        }
+      }
+      /** @description Аналитика филиала недоступна */
+      404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
+        }
+      }
+      /** @description Неверное событие */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
+        }
+      }
+      /** @description Превышен лимит */
+      429: {
         headers: {
           [name: string]: unknown
         }
@@ -2542,6 +4381,385 @@ export interface operations {
       }
     }
   }
+  'Integrations.fiscal': {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        /** @description Провайдер фискализации */
+        provider: string
+        /** @description Секретный токен вебхука */
+        token: string
+      }
+      cookie?: never
+    }
+    /** @description Payload провайдера */
+    requestBody: {
+      content: {
+        'application/json': {
+          status?: string
+          uuid?: string
+        } & {
+          [key: string]: unknown
+        }
+      }
+    }
+    responses: {
+      /** @description Принято */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            /** @enum {string} */
+            result: 'ok'
+          }
+        }
+      }
+      /** @description Ошибка */
+      404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            /** @enum {string} */
+            result: 'error'
+          }
+        }
+      }
+      /** @description Ошибка */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            /** @enum {string} */
+            result: 'error'
+          }
+        }
+      }
+    }
+  }
+  'YandexEda.showOrder': {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        /** @description ID заказа Яндекс Еды */
+        id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Исходный запрос заказа */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/vnd.eats.order.v2+json':
+            | {
+                comment?: string
+                deliveryInfo: {
+                  /** Format: date_time */
+                  clientArrivementDate?: string
+                  clientName?: string
+                  /** Format: date_time */
+                  courierArrivementDate: string
+                  deliveryAddress?: {
+                    full: string
+                    latitude: number | string
+                    longitude: number | string
+                  }
+                  /** Format: date_time */
+                  deliveryDate?: string
+                  phoneNumber?: string
+                  pickupCode?: string
+                  realPhoneNumber?: string
+                }
+                /** @enum {string} */
+                discriminator: 'yandex'
+                eatsId: string
+                items: {
+                  id: string
+                  modifications?: {
+                    id?: string
+                    name?: string
+                    price?: number
+                    quantity?: number
+                  }[]
+                  name?: string
+                  price: number
+                  quantity: number
+                }[]
+                paymentInfo: {
+                  change?: number
+                  deliveryFee?: number
+                  itemsCost: number
+                  /** @enum {string} */
+                  paymentType: 'CARD' | 'CASH'
+                }
+                persons?: number
+                platform?: string
+                restaurantId: string
+              }
+            | {
+                comment?: string
+                deliveryInfo: {
+                  /** Format: date_time */
+                  clientArrivementDate?: string
+                  clientName?: string
+                  /** Format: date_time */
+                  courierArrivementDate?: string
+                  deliveryAddress: {
+                    full: string
+                    latitude: number | string
+                    longitude: number | string
+                  }
+                  /** Format: date_time */
+                  deliveryDate: string
+                  phoneNumber?: string
+                  pickupCode?: string
+                  realPhoneNumber?: string
+                }
+                /** @enum {string} */
+                discriminator: 'marketplace'
+                eatsId: string
+                items: {
+                  id: string
+                  modifications?: {
+                    id?: string
+                    name?: string
+                    price?: number
+                    quantity?: number
+                  }[]
+                  name?: string
+                  price: number
+                  quantity: number
+                }[]
+                paymentInfo: {
+                  change?: number
+                  deliveryFee?: number
+                  itemsCost: number
+                  /** @enum {string} */
+                  paymentType: 'CARD' | 'CASH'
+                }
+                persons?: number
+                platform?: string
+                restaurantId: string
+              }
+            | {
+                comment?: string
+                deliveryInfo: {
+                  /** Format: date_time */
+                  clientArrivementDate: string
+                  clientName?: string
+                  /** Format: date_time */
+                  courierArrivementDate?: string
+                  deliveryAddress?: {
+                    full: string
+                    latitude: number | string
+                    longitude: number | string
+                  }
+                  /** Format: date_time */
+                  deliveryDate?: string
+                  phoneNumber?: string
+                  pickupCode?: string
+                  realPhoneNumber?: string
+                }
+                /** @enum {string} */
+                discriminator: 'pickup'
+                eatsId: string
+                items: {
+                  id: string
+                  modifications?: {
+                    id?: string
+                    name?: string
+                    price?: number
+                    quantity?: number
+                  }[]
+                  name?: string
+                  price: number
+                  quantity: number
+                }[]
+                paymentInfo: {
+                  change?: number
+                  deliveryFee?: number
+                  itemsCost: number
+                  /** @enum {string} */
+                  paymentType: 'CARD' | 'CASH'
+                }
+                persons?: number
+                platform?: string
+                restaurantId: string
+              }
+        }
+      }
+      /** @description Ошибка Яндекс Еды */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            code: number
+            description: string
+          }[]
+        }
+      }
+      /** @description Токен отсутствует или истёк */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            reason: string
+          }
+        }
+      }
+      /** @description Ошибка Яндекс Еды */
+      404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            code: number
+            description: string
+          }[]
+        }
+      }
+      /** @description Ошибка Яндекс Еды */
+      500: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            code: number
+            description: string
+          }[]
+        }
+      }
+    }
+  }
+  'YandexEda.updateOrder': {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        /** @description ID заказа Яндекс Еды */
+        id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Токен отсутствует или истёк */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            reason: string
+          }
+        }
+      }
+      /** @description Операция не поддерживается (код 105) */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            code: number
+            description: string
+          }[]
+        }
+      }
+    }
+  }
+  'YandexEda.deleteOrder': {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        /** @description ID заказа Яндекс Еды */
+        id: string
+      }
+      cookie?: never
+    }
+    /** @description Необязательный комментарий */
+    requestBody?: {
+      content: {
+        'application/json': {
+          comment?: string
+        }
+      }
+    }
+    responses: {
+      /** @description Заказ отменён */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Ошибка Яндекс Еды */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            code: number
+            description: string
+          }[]
+        }
+      }
+      /** @description Токен отсутствует или истёк */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            reason: string
+          }
+        }
+      }
+      /** @description Ошибка Яндекс Еды */
+      404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            code: number
+            description: string
+          }[]
+        }
+      }
+      /** @description Ошибка Яндекс Еды */
+      500: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            code: number
+            description: string
+          }[]
+        }
+      }
+    }
+  }
   'DelivestWeb.Client.Push.PushController.subscribe': {
     parameters: {
       query?: never
@@ -2564,6 +4782,15 @@ export interface operations {
           [name: string]: unknown
         }
         content?: never
+      }
+      /** @description Недействительный токен */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
+        }
       }
       /** @description Заказ не найден */
       404: {
@@ -2651,6 +4878,80 @@ export interface operations {
       }
     }
   }
+  'DelivestWeb.Client.Notifications.NotificationController.consents': {
+    parameters: {
+      query: {
+        branch_id: string
+      }
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Согласия */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['CustomerNotificationConsentResponse']
+        }
+      }
+      /** @description Модуль выключен */
+      404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
+        }
+      }
+    }
+  }
+  'DelivestWeb.Client.Notifications.NotificationController.update_consents': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** @description Согласия */
+    requestBody?: {
+      content: {
+        'application/json': components['schemas']['CustomerNotificationConsentRequest']
+      }
+    }
+    responses: {
+      /** @description Согласия */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['CustomerNotificationConsentResponse']
+        }
+      }
+      /** @description Модуль выключен */
+      404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
+        }
+      }
+      /** @description Неверный запрос */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
+        }
+      }
+    }
+  }
   'DelivestWeb.Client.Branch.BranchController.clear_active': {
     parameters: {
       query?: never
@@ -2670,6 +4971,240 @@ export interface operations {
             /** @example Active branch cleared */
             message?: string
           }
+        }
+      }
+    }
+  }
+  'DelivestWeb.Client.Notifications.NotificationController.dismiss': {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        id: string
+      }
+      cookie?: never
+    }
+    /** @description Устройство и филиал */
+    requestBody?: {
+      content: {
+        'application/json': {
+          /** Format: uuid */
+          branch_id: string
+          /** Format: uuid */
+          device_id: string
+        }
+      }
+    }
+    responses: {
+      /** @description Закрыто */
+      204: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Не найдено */
+      404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
+        }
+      }
+      /** @description Неверный запрос */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
+        }
+      }
+    }
+  }
+  'YandexEda.menuAvailability': {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        /** @description UUID ресторана */
+        restaurant_id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Доступность */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/vnd.eats.menu.availability.v2+json': {
+            items: {
+              itemId: string
+              stock: number
+            }[]
+            modifiers: {
+              modifierId: string
+              stock: number
+            }[]
+          }
+        }
+      }
+      /** @description Ошибка Яндекс Еды */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            code: number
+            description: string
+          }[]
+        }
+      }
+      /** @description Токен отсутствует или истёк */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            reason: string
+          }
+        }
+      }
+      /** @description Ошибка Яндекс Еды */
+      404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            code: number
+            description: string
+          }[]
+        }
+      }
+      /** @description Ошибка Яндекс Еды */
+      500: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            code: number
+            description: string
+          }[]
+        }
+      }
+    }
+  }
+  'YandexEda.feedback': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** @description Оценка заказа */
+    requestBody: {
+      content: {
+        'application/json': {
+          eatsId?: string
+          feedback: {
+            comment?: string
+            createdAt?: string
+            eatsId?: string
+            id?: string
+            predefinedComment?: string
+            rating: number
+            restaurantId?: string
+          }
+          orderId?: string
+        }
+      }
+    }
+    responses: {
+      /** @description Принято */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            /** @enum {string} */
+            result: 'OK'
+          }
+        }
+      }
+      /** @description Ошибка Яндекс Еды */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            code: number
+            description: string
+          }[]
+        }
+      }
+      /** @description Токен отсутствует или истёк */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            reason: string
+          }
+        }
+      }
+      /** @description Ошибка Яндекс Еды */
+      404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            code: number
+            description: string
+          }[]
+        }
+      }
+      /** @description Ошибка Яндекс Еды */
+      500: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            code: number
+            description: string
+          }[]
+        }
+      }
+    }
+  }
+  'DelivestWeb.Client.CapabilitiesController.show': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Capabilities */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ClientCapabilitiesResponse']
         }
       }
     }
@@ -2704,7 +5239,7 @@ export interface operations {
           'application/json': components['schemas']['ClientSessionResponse']
         }
       }
-      /** @description Клиент заблокирован */
+      /** @description Вход отключён или клиент заблокирован */
       403: {
         headers: {
           [name: string]: unknown
@@ -2722,6 +5257,239 @@ export interface operations {
           'application/json': components['schemas']['ErrorResponse']
         }
       }
+      /** @description Не удалось завершить вход */
+      503: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
+        }
+      }
+    }
+  }
+  'Storefront.bootstrap': {
+    parameters: {
+      query?: {
+        /** @description Slug филиала */
+        slug?: string
+        /** @description UUID выбранного филиала */
+        branch_id?: string
+        /** @description Язык меню */
+        locale?: 'ru' | 'en'
+      }
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Снимок витрины */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            advertising: {
+              capture: boolean
+              /** @enum {string} */
+              collection_basis: 'admin_approved' | 'disabled'
+              counter_id: string | null
+              ecommerce: boolean
+              enabled: boolean
+              feature_version: string
+              generation: number
+              /** @enum {boolean} */
+              webvisor: false
+            } | null
+            branches: {
+              branch_info: {
+                /** @example ул. Пушкина, д. 10 */
+                address?: string | null
+                /**
+                 * @description Город доставки, в нём ищутся адреса
+                 * @example Тюмень
+                 */
+                city?: string | null
+                preorder_enabled?: boolean
+                preorder_when_closed?: boolean
+                preorder_days?: number
+                /** @description Включённые способы получения заказа */
+                fulfillment_methods?: ('delivery' | 'pickup' | 'dine_in')[]
+                /** @description Режим приёма: normal, load (добавка к времени) или paused (заказы закрыты) */
+                intake?: {
+                  extra_minutes?: number
+                  /** @enum {string} */
+                  mode?: 'normal' | 'load' | 'paused'
+                  reason?: string | null
+                  /** Format: date-time */
+                  until?: string | null
+                }
+                /**
+                 * Format: float
+                 * @example 55.7558
+                 */
+                latitude?: number | null
+                /**
+                 * Format: float
+                 * @example 37.6173
+                 */
+                longitude?: number | null
+                /** @description Эффективный режим технических работ витрины */
+                maintenance?: {
+                  enabled: boolean
+                  /** @enum {string|null} */
+                  reason: 'franchise' | 'branch' | null
+                }
+                /** Format: float */
+                manual_rating?: number | null
+                /** @example +79990000000 */
+                phone_number?: string | null
+                /**
+                 * @description Исключения по датам (ISO-дата → enabled, open, close) поверх недели
+                 * @example {
+                 *       "2026-12-31": {
+                 *         "close": "18:00",
+                 *         "enabled": true,
+                 *         "open": "10:00"
+                 *       }
+                 *     }
+                 */
+                special_hours?: {
+                  [key: string]: unknown
+                }
+                /**
+                 * @description Часовой пояс филиала: по нему считаются часы работы, «сегодня» и время доставки
+                 * @example Asia/Yekaterinburg
+                 */
+                timezone?: string
+                /**
+                 * @example {
+                 *       "monday": {
+                 *         "close": "22:00",
+                 *         "enabled": true,
+                 *         "open": "09:00"
+                 *       },
+                 *       "sunday": {
+                 *         "close": null,
+                 *         "enabled": false,
+                 *         "open": null
+                 *       }
+                 *     }
+                 */
+                working_hours?: {
+                  [key: string]: unknown
+                } | null
+              } | null
+              /** Format: uuid */
+              id: string
+              is_active: boolean
+              name: string
+              slug: string
+            }[]
+            franchise: {
+              /** @description Адрес выбирается на карте с подсказками DaData */
+              address_map: boolean
+              /** @description Клиенты могут войти по звонку; иначе все заказывают как гости */
+              client_auth: boolean
+              /** @description Клиенты должны войти перед оформлением заказа */
+              client_auth_required: boolean
+              cutlery_enabled: boolean
+              /**
+               * @description Цвет для тёмной темы; если пусто, подбирается из основного
+               * @example #b86a69
+               */
+              dark_primary_color: string | null
+              /**
+               * @example light
+               * @enum {string}
+               */
+              default_theme: 'light' | 'dark'
+              description: string | null
+              documents: components['schemas']['LegalDocumentSummary'][]
+              legal: components['schemas']['FranchiseLegal']
+              /**
+               * @description inbound: клиент звонит сам; flash: клиенту звонят, он вводит 4 цифры
+               * @enum {string}
+               */
+              login_call_mode: 'inbound' | 'flash'
+              /** Format: uri */
+              logo_dark_url: string | null
+              /** Format: uri */
+              logo_url: string | null
+              maintenance_enabled?: boolean
+              /** @example Sushi Like */
+              name: string
+              /** @example #48010c */
+              primary_color: string
+              /** @description Оценка Яндекса; null, если не настроено или данные старше 7 дней */
+              rating: {
+                /** @example 120 */
+                count: number
+                /** Format: uri */
+                url: string | null
+                /** @example 4.8 */
+                value: number
+              } | null
+            }
+            /** @enum {string} */
+            locale: 'ru' | 'en'
+            menu: components['schemas']['CategoryResponse'][] | null
+            revisions: {
+              advertising: string | null
+              branches: string
+              franchise: string
+              menu: string | null
+              stories: string | null
+            }
+            /** @enum {integer} */
+            schema_version: 1
+            /** Branch */
+            selected_branch: {
+              branch_info?: components['schemas']['BranchInfoResponse'] | null
+              /**
+               * Format: uuid
+               * @example c4a3b8e0-1234-5678-9abc-def012345678
+               */
+              id: string
+              /** @example true */
+              is_active: boolean
+              /** @example Центральный филиал */
+              name: string
+              /** @example central */
+              slug: string
+            } | null
+            stories: components['schemas']['StockResponse'][] | null
+            /** Format: date_time */
+            valid_until: string
+          }
+        }
+      }
+      /** @description Ошибка */
+      404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            /** @enum {string} */
+            error: 'branch_not_found'
+          }
+        }
+      }
+      /** @description Ошибка */
+      503: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            /** @enum {string} */
+            error: 'storefront_unavailable'
+          }
+        }
+      }
     }
   }
   'DelivestWeb.Client.Order.OrderController.pay': {
@@ -2734,7 +5502,15 @@ export interface operations {
       }
       cookie?: never
     }
-    requestBody?: never
+    /** @description Опциональный переход на обычную оплату после отменённой сохранённой попытки */
+    requestBody?: {
+      content: {
+        'application/json': {
+          fallback_to_new_method?: boolean
+          retry_payment?: boolean
+        }
+      }
+    }
     responses: {
       /** @description Страница оплаты */
       200: {
@@ -2743,6 +5519,22 @@ export interface operations {
         }
         content: {
           'application/json': components['schemas']['PaymentLinkResponse']
+        }
+      }
+      /** @description Ссылка на оплату не требуется */
+      204: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Недействительный токен */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
         }
       }
       /** @description Заказ не найден */
@@ -2756,6 +5548,15 @@ export interface operations {
       }
       /** @description Заказ не ждёт оплаты */
       422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
+        }
+      }
+      /** @description Сервис оплаты недоступен */
+      502: {
         headers: {
           [name: string]: unknown
         }
@@ -2811,6 +5612,98 @@ export interface operations {
       }
     }
   }
+  'Health.ready': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Готово */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            /** @enum {string} */
+            app: 'delivest'
+            checks: {
+              /** @enum {string} */
+              database?: 'ok' | 'error'
+              /** @enum {string} */
+              migrations?: 'ok' | 'error'
+            }
+            /** @enum {string} */
+            status: 'ok'
+            version: string
+          }
+        }
+      }
+      /** @description Не готово */
+      503: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            /** @enum {string} */
+            app: 'delivest'
+            checks: {
+              /** @enum {string} */
+              database?: 'ok' | 'error'
+              /** @enum {string} */
+              migrations?: 'ok' | 'error'
+            }
+            /** @enum {string} */
+            status: 'unavailable'
+            version: string
+          }
+        }
+      }
+    }
+  }
+  'DelivestWeb.Client.PaymentMethodController.delete': {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        /** @description Локальный UUID способа оплаты */
+        id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Способ удалён */
+      204: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Нужна авторизация */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
+        }
+      }
+      /** @description Способ не найден */
+      404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
+        }
+      }
+    }
+  }
   'DelivestWeb.Client.Stock.StockController.index': {
     parameters: {
       query?: never
@@ -2833,6 +5726,40 @@ export interface operations {
         }
         content: {
           'application/json': components['schemas']['StocksListResponse']
+        }
+      }
+    }
+  }
+  'DelivestWeb.Client.Menu.ProductController.show': {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        branch_id: string
+        product_key: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Товар с текущей ценой, модификаторами и доступностью */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            data?: components['schemas']['ProductResponse']
+          }
+        }
+      }
+      /** @description Товар недоступен в этом филиале */
+      404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
         }
       }
     }
@@ -2892,6 +5819,43 @@ export interface operations {
       }
       /** @description Ошибка получения меню */
       400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
+        }
+      }
+    }
+  }
+  'DelivestWeb.Client.PaymentMethodController.index': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Способы оплаты */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            data: {
+              /** Format: uuid */
+              id: string
+              last4?: string | null
+              title: string
+              type?: string | null
+            }[]
+          }
+        }
+      }
+      /** @description Нужна авторизация */
+      401: {
         headers: {
           [name: string]: unknown
         }
@@ -3216,7 +6180,106 @@ export interface operations {
           [name: string]: unknown
         }
         content: {
-          'application/json': components['schemas']['ErrorResponse']
+          'application/json':
+            | components['schemas']['CheckoutValidationErrorResponse']
+            | {
+                /**
+                 * @description Дополнительные данные. Структура зависит от кода ошибки.
+                 * @example {
+                 *       "customer_phone": [
+                 *         "must be in format +7XXXXXXXXXX"
+                 *       ]
+                 *     }
+                 */
+                details?: {
+                  [key: string]: unknown
+                } | null
+                /**
+                 * @example validation_failed
+                 * @enum {string}
+                 */
+                error:
+                  | 'bad_request'
+                  | 'branch_id_required'
+                  | 'branch_not_found'
+                  | 'document_not_found'
+                  | 'cart_not_found'
+                  | 'cart_is_empty'
+                  | 'cart_already_ordered'
+                  | 'cart_changed'
+                  | 'idempotency_conflict'
+                  | 'invalid_idempotency_key'
+                  | 'payment_unavailable'
+                  | 'cart_branch_mismatch'
+                  | 'product_unavailable'
+                  | 'combo_requires_delivest'
+                  | 'client_blocked'
+                  | 'quantity_limit_exceeded'
+                  | 'item_not_found'
+                  | 'order_failed'
+                  | 'order_not_found'
+                  | 'order_not_cancellable'
+                  | 'too_many_requests'
+                  | 'unauthorized'
+                  | 'client_auth_required'
+                  | 'invalid_phone'
+                  | 'call_failed'
+                  | 'confirmation_not_found'
+                  | 'invalid_code'
+                  | 'invalid_refresh_token'
+                  | 'address_not_found'
+                  | 'internal_error'
+                  | 'price_changed'
+                  | 'delivery_below_minimum'
+                  | 'delivery_outside_zones'
+                  | 'branch_paused'
+                  | 'storefront_maintenance'
+                  | 'branch_closed'
+                  | 'cook_by_in_past'
+                  | 'cook_by_outside_hours'
+                  | 'preorder_unavailable'
+                  | 'fulfillment_unavailable'
+                  | 'delivery_no_coordinates'
+                  | 'incomplete_delivery_address'
+                  | 'promo_unavailable'
+                  | 'promo_certificate_invalid'
+                  | 'promo_certificate_changed'
+                  | 'promo_certificate_unavailable'
+                  | 'promo_certificate_incompatible'
+                  | 'promo_gift_not_available'
+                  | 'promo_gift_invalid'
+                  | 'points_unavailable'
+                  | 'insufficient_points'
+                  | 'points_over_limit'
+                  | 'promo_not_found'
+                  | 'promo_inactive'
+                  | 'promo_not_started'
+                  | 'promo_expired'
+                  | 'promo_exhausted'
+                  | 'promo_requires_client'
+                  | 'promo_client_limit'
+                  | 'promo_not_owner'
+                  | 'promo_code_used'
+                  | 'promo_code_required'
+                  | 'address_by_operator_unavailable'
+                  | 'address_suggestions_disabled'
+                  | 'address_suggestions_failed'
+                  | 'attempts_exhausted'
+                  | 'auth_disabled'
+                  | 'expected_total_required'
+                  | 'invalid_coordinates'
+                  | 'invalid_pagination'
+                  | 'invalid_subscription'
+                  | 'order_not_awaiting_payment'
+                  | 'payment_amount_changed'
+                  | 'payment_method_disabled'
+                  | 'payment_retry_unavailable'
+                  | 'saved_payment_method_conflict'
+                  | 'saved_payment_method_not_found'
+                  | 'saved_payment_methods_disabled'
+                /** @example Validation failed */
+                message: string
+              }
         }
       }
       /** @description Слишком много запросов */
@@ -3230,6 +6293,65 @@ export interface operations {
       }
       /** @description Сервис оплаты недоступен */
       502: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
+        }
+      }
+      /** @description На витрине технические работы */
+      503: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
+        }
+      }
+    }
+  }
+  'DelivestWeb.Client.Notifications.NotificationController.click': {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        id: string
+      }
+      cookie?: never
+    }
+    /** @description Устройство и филиал */
+    requestBody?: {
+      content: {
+        'application/json': {
+          /** Format: uuid */
+          branch_id: string
+          /** Format: uuid */
+          device_id: string
+        }
+      }
+    }
+    responses: {
+      /** @description Действие */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['CustomerNoticeClick']
+        }
+      }
+      /** @description Не найдено или истекло */
+      404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
+        }
+      }
+      /** @description Неверный запрос */
+      422: {
         headers: {
           [name: string]: unknown
         }
@@ -3312,6 +6434,15 @@ export interface operations {
         }
         content?: never
       }
+      /** @description Нужна авторизация */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
+        }
+      }
       /** @description Неверная подписка */
       422: {
         headers: {
@@ -3388,6 +6519,68 @@ export interface operations {
       }
     }
   }
+  'Integrations.crm': {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        /** @description Идентификатор CRM */
+        provider: string
+        /** @description Секретный токен вебхука */
+        token: string
+      }
+      cookie?: never
+    }
+    /** @description Payload провайдера */
+    requestBody: {
+      content: {
+        'application/json': {
+          action?: string
+        } & {
+          [key: string]: unknown
+        }
+      }
+    }
+    responses: {
+      /** @description Ответ провайдера; Frontpad может вернуть ignored */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            result?: string
+          } & {
+            [key: string]: unknown
+          }
+        }
+      }
+      /** @description Ошибка */
+      404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            /** @enum {string} */
+            result: 'error'
+          }
+        }
+      }
+      /** @description Ошибка */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            /** @enum {string} */
+            result: 'error'
+          }
+        }
+      }
+    }
+  }
   'DelivestWeb.Client.Address.AddressController.index': {
     parameters: {
       query?: never
@@ -3451,6 +6644,48 @@ export interface operations {
       }
     }
   }
+  'DelivestWeb.Client.Notifications.NotificationController.index': {
+    parameters: {
+      query: {
+        branch_id: string
+        device_id: string
+        cursor?: string
+      }
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Карточки */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['CustomerNoticeList']
+        }
+      }
+      /** @description Модуль выключен */
+      404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
+        }
+      }
+      /** @description Неверный курсор или устройство */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
+        }
+      }
+    }
+  }
   'DelivestWeb.Client.Geo.GeoController.suggest': {
     parameters: {
       query: {
@@ -3474,6 +6709,24 @@ export interface operations {
         }
         content: {
           'application/json': components['schemas']['GeoAddressListResponse']
+        }
+      }
+      /** @description Слишком много запросов */
+      429: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
+        }
+      }
+      /** @description Ошибка сервиса подсказок */
+      502: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
         }
       }
       /** @description Подсказки выключены */
@@ -3521,6 +6774,264 @@ export interface operations {
       }
     }
   }
+  'DelivestWeb.Client.Analytics.SourceController.claim': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** @description Empty request */
+    requestBody?: {
+      content: {
+        'application/json': Record<string, never>
+      }
+    }
+    responses: {
+      /** @description Claim result */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['AdvertisingSourceClaimResponse']
+        }
+      }
+      /** @description Advertising tracking unavailable */
+      404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
+        }
+      }
+      /** @description Invalid request */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
+        }
+      }
+    }
+  }
+  'YandexEda.zoneMeta': {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        /** @description UUID ресторана */
+        restaurant_id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Метаданные зон */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            averageDeliveryTime: number
+            enabled: boolean
+            intervals: {
+              fri: {
+                end: string
+                start: string
+              }[]
+              mon: {
+                end: string
+                start: string
+              }[]
+              sat: {
+                end: string
+                start: string
+              }[]
+              sun: {
+                end: string
+                start: string
+              }[]
+              thu: {
+                end: string
+                start: string
+              }[]
+              tue: {
+                end: string
+                start: string
+              }[]
+              wed: {
+                end: string
+                start: string
+              }[]
+            }
+            thresholds: {
+              deliveryCost: {
+                /** @enum {string} */
+                currency: 'RUB'
+                value: number
+              }
+              orderCost: {
+                /** @enum {string} */
+                currency: 'RUB'
+                value: number
+              }
+            }[]
+            zoneId: string
+          }[]
+        }
+      }
+      /** @description Ошибка Яндекс Еды */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            code: number
+            description: string
+          }[]
+        }
+      }
+      /** @description Токен отсутствует или истёк */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            reason: string
+          }
+        }
+      }
+      /** @description Ошибка Яндекс Еды */
+      404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            code: number
+            description: string
+          }[]
+        }
+      }
+      /** @description Ошибка Яндекс Еды */
+      500: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            code: number
+            description: string
+          }[]
+        }
+      }
+    }
+  }
+  'YandexEda.schedule': {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        /** @description UUID ресторана */
+        restaurant_id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Недельное расписание */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            fri: {
+              end: string
+              start: string
+            }[]
+            mon: {
+              end: string
+              start: string
+            }[]
+            sat: {
+              end: string
+              start: string
+            }[]
+            sun: {
+              end: string
+              start: string
+            }[]
+            thu: {
+              end: string
+              start: string
+            }[]
+            tue: {
+              end: string
+              start: string
+            }[]
+            wed: {
+              end: string
+              start: string
+            }[]
+          }
+        }
+      }
+      /** @description Ошибка Яндекс Еды */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            code: number
+            description: string
+          }[]
+        }
+      }
+      /** @description Токен отсутствует или истёк */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            reason: string
+          }
+        }
+      }
+      /** @description Ошибка Яндекс Еды */
+      404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            code: number
+            description: string
+          }[]
+        }
+      }
+      /** @description Ошибка Яндекс Еды */
+      500: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            code: number
+            description: string
+          }[]
+        }
+      }
+    }
+  }
   'DelivestWeb.Client.Geo.GeoController.reverse': {
     parameters: {
       query: {
@@ -3544,6 +7055,24 @@ export interface operations {
       }
       /** @description Неверные координаты */
       422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
+        }
+      }
+      /** @description Слишком много запросов */
+      429: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
+        }
+      }
+      /** @description Ошибка сервиса подсказок */
+      502: {
         headers: {
           [name: string]: unknown
         }
@@ -3669,6 +7198,40 @@ export interface operations {
       }
     }
   }
+  'DelivestWeb.Client.AdvertisingController.config': {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        branch_id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Enabled streams and receiver generation; never credentials */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            data?: {
+              capture?: boolean
+              /** @enum {string} */
+              collection_basis?: 'disabled' | 'admin_approved'
+              counter_id?: string | null
+              ecommerce?: boolean
+              enabled?: boolean
+              feature_version?: string
+              generation?: number
+              webvisor?: boolean
+            }
+          }
+        }
+      }
+    }
+  }
   'DelivestWeb.Client.Address.AddressController.update': {
     parameters: {
       query?: never
@@ -3745,6 +7308,134 @@ export interface operations {
       }
     }
   }
+  'Integrations.zvonok': {
+    parameters: {
+      query?: {
+        /** @description ID звонка */
+        call_id?: string
+        /** @description Телефон */
+        phone?: string
+        /** @description Альтернативное имя ID звонка */
+        ct_call_id?: string
+        /** @description Альтернативное имя телефона */
+        ct_phone?: string
+      }
+      header?: never
+      path: {
+        /** @description Секретный токен вебхука */
+        token: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Подтверждено или пропущено */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            /** @enum {string} */
+            result: 'success' | 'ignored'
+          }
+        }
+      }
+      /** @description Ошибка */
+      404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            /** @enum {string} */
+            result: 'error'
+          }
+        }
+      }
+    }
+  }
+  'Storefront.manifest': {
+    parameters: {
+      query: {
+        /** @description UUID филиала */
+        branch_id: string
+      }
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Манифест */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            advertising: {
+              capture: boolean
+              /** @enum {string} */
+              collection_basis: 'admin_approved' | 'disabled'
+              counter_id: string | null
+              ecommerce: boolean
+              enabled: boolean
+              feature_version: string
+              generation: number
+              /** @enum {boolean} */
+              webvisor: false
+            }
+            revisions: {
+              advertising: string | null
+              branches: string
+              franchise: string
+              menu: string | null
+              stories: string | null
+            }
+            /** Format: date_time */
+            valid_until: string
+          }
+        }
+      }
+      /** @description Ошибка */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            /** @enum {string} */
+            error: 'branch_id_required'
+          }
+        }
+      }
+      /** @description Ошибка */
+      404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            /** @enum {string} */
+            error: 'branch_not_found'
+          }
+        }
+      }
+      /** @description Ошибка */
+      503: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            /** @enum {string} */
+            error: 'storefront_unavailable'
+          }
+        }
+      }
+    }
+  }
   'DelivestWeb.Client.Push.PushController.key': {
     parameters: {
       query?: never
@@ -3765,9 +7456,89 @@ export interface operations {
       }
     }
   }
-  'DelivestWeb.Client.Order.OrderController.active': {
+  'YandexEda.restaurantsAvailability': {
     parameters: {
       query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Доступность */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            places: {
+              enabled: boolean
+              /** Format: uuid */
+              id: string
+            }[]
+          }
+        }
+      }
+      /** @description Ошибка Яндекс Еды */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            code: number
+            description: string
+          }[]
+        }
+      }
+      /** @description Токен отсутствует или истёк */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            reason: string
+          }
+        }
+      }
+      /** @description Ошибка Яндекс Еды */
+      404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            code: number
+            description: string
+          }[]
+        }
+      }
+      /** @description Ошибка Яндекс Еды */
+      500: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            code: number
+            description: string
+          }[]
+        }
+      }
+    }
+  }
+  'DelivestWeb.Client.Order.OrderController.active': {
+    parameters: {
+      query?: {
+        /** @description all включает выборку по состоянию */
+        scope?: string
+        /** @description Размер страницы 1–100, по умолчанию 25 */
+        limit?: number
+        /** @description next_cursor предыдущей страницы */
+        cursor?: string
+      }
       header?: never
       path?: never
       cookie?: never
@@ -3806,6 +7577,15 @@ export interface operations {
         }
         content: {
           'application/json': components['schemas']['StartCallResponse']
+        }
+      }
+      /** @description Вход отключён */
+      403: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
         }
       }
       /** @description Некорректный номер */
@@ -3863,6 +7643,15 @@ export interface operations {
           'application/json': components['schemas']['ClientSessionResponse']
         }
       }
+      /** @description Вход отключён */
+      403: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
+        }
+      }
       /** @description Подтверждение не найдено или истекло */
       404: {
         headers: {
@@ -3892,6 +7681,80 @@ export interface operations {
       }
     }
   }
+  'YandexEda.restaurants': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Рестораны */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            places: {
+              address: string
+              /** Format: uuid */
+              id: string
+              title: string
+            }[]
+          }
+        }
+      }
+      /** @description Ошибка Яндекс Еды */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            code: number
+            description: string
+          }[]
+        }
+      }
+      /** @description Токен отсутствует или истёк */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            reason: string
+          }
+        }
+      }
+      /** @description Ошибка Яндекс Еды */
+      404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            code: number
+            description: string
+          }[]
+        }
+      }
+      /** @description Ошибка Яндекс Еды */
+      500: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            code: number
+            description: string
+          }[]
+        }
+      }
+    }
+  }
   'DelivestWeb.Client.Branch.BranchController.index': {
     parameters: {
       query?: never
@@ -3917,6 +7780,58 @@ export interface operations {
         }
         content: {
           'application/json': components['schemas']['ErrorResponse']
+        }
+      }
+    }
+  }
+  'Integrations.yookassa': {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        /** @description Секретный токен вебхука */
+        token: string
+      }
+      cookie?: never
+    }
+    /** @description Событие ЮKassa */
+    requestBody: {
+      content: {
+        'application/json': {
+          event?: string
+          object?: {
+            id?: string
+          } & {
+            [key: string]: unknown
+          }
+        } & {
+          [key: string]: unknown
+        }
+      }
+    }
+    responses: {
+      /** @description Принято, включая неизвестное событие */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            /** @enum {string} */
+            result: 'ok'
+          }
+        }
+      }
+      /** @description Ошибка */
+      404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            /** @enum {string} */
+            result: 'error'
+          }
         }
       }
     }
@@ -4006,211 +7921,119 @@ export interface operations {
       }
     }
   }
-  'DelivestWeb.Client.Notifications.NotificationController.consents': {
-    parameters: {
-      query: {
-        branch_id: string
-      }
-      header?: never
-      path?: never
-      cookie?: never
-    }
-    requestBody?: never
-    responses: {
-      /** @description Согласия */
-      200: {
-        headers: {
-          [name: string]: unknown
-        }
-        content: {
-          'application/json': components['schemas']['CustomerNotificationConsentResponse']
-        }
-      }
-      /** @description Модуль выключен */
-      404: {
-        headers: {
-          [name: string]: unknown
-        }
-        content: {
-          'application/json': components['schemas']['ErrorResponse']
-        }
-      }
-    }
-  }
-  'DelivestWeb.Client.Notifications.NotificationController.update_consents': {
-    parameters: {
-      query?: never
-      header?: never
-      path?: never
-      cookie?: never
-    }
-    /** @description Согласия */
-    requestBody?: {
-      content: {
-        'application/json': components['schemas']['CustomerNotificationConsentRequest']
-      }
-    }
-    responses: {
-      /** @description Согласия */
-      200: {
-        headers: {
-          [name: string]: unknown
-        }
-        content: {
-          'application/json': components['schemas']['CustomerNotificationConsentResponse']
-        }
-      }
-      /** @description Модуль выключен */
-      404: {
-        headers: {
-          [name: string]: unknown
-        }
-        content: {
-          'application/json': components['schemas']['ErrorResponse']
-        }
-      }
-      /** @description Неверный запрос */
-      422: {
-        headers: {
-          [name: string]: unknown
-        }
-        content: {
-          'application/json': components['schemas']['ErrorResponse']
-        }
-      }
-    }
-  }
-  'DelivestWeb.Client.Notifications.NotificationController.dismiss': {
+  'YandexEda.courier': {
     parameters: {
       query?: never
       header?: never
       path: {
+        /** @description ID заказа Яндекс Еды */
         id: string
       }
       cookie?: never
     }
-    /** @description Устройство и филиал */
-    requestBody?: {
+    /** @description Данные курьера (произвольные поля провайдера сохраняются) */
+    requestBody: {
       content: {
         'application/json': {
-          /** Format: uuid */
-          branch_id: string
-          /** Format: uuid */
-          device_id: string
+          /** @description Произвольные данные курьера */
+          courier?: unknown
+          /** @description Произвольная геопозиция */
+          location?: unknown
+          /** @description Произвольное время прибытия провайдера */
+          maxPlaceArrivalTime?: unknown
+        } & {
+          [key: string]: unknown
         }
       }
     }
     responses: {
-      /** @description Закрыто */
+      /** @description Данные приняты */
       204: {
         headers: {
           [name: string]: unknown
         }
         content?: never
       }
-      /** @description Не найдено */
+      /** @description Ошибка Яндекс Еды */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            code: number
+            description: string
+          }[]
+        }
+      }
+      /** @description Токен отсутствует или истёк */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            reason: string
+          }
+        }
+      }
+      /** @description Ошибка Яндекс Еды */
       404: {
         headers: {
           [name: string]: unknown
         }
         content: {
-          'application/json': components['schemas']['ErrorResponse']
+          'application/json': {
+            code: number
+            description: string
+          }[]
         }
       }
-      /** @description Неверный запрос */
-      422: {
+      /** @description Ошибка Яндекс Еды */
+      500: {
         headers: {
           [name: string]: unknown
         }
         content: {
-          'application/json': components['schemas']['ErrorResponse']
+          'application/json': {
+            code: number
+            description: string
+          }[]
         }
       }
     }
   }
-  'DelivestWeb.Client.Notifications.NotificationController.click': {
+  'DelivestWeb.Client.Auth.AuthController.account_deletion_status': {
     parameters: {
       query?: never
-      header?: never
-      path: {
-        id: string
+      header: {
+        'x-delivest-app-id': string
       }
-      cookie?: never
-    }
-    /** @description Устройство и филиал */
-    requestBody?: {
-      content: {
-        'application/json': {
-          /** Format: uuid */
-          branch_id: string
-          /** Format: uuid */
-          device_id: string
-        }
-      }
-    }
-    responses: {
-      /** @description Действие */
-      200: {
-        headers: {
-          [name: string]: unknown
-        }
-        content: {
-          'application/json': components['schemas']['CustomerNoticeClick']
-        }
-      }
-      /** @description Не найдено или истекло */
-      404: {
-        headers: {
-          [name: string]: unknown
-        }
-        content: {
-          'application/json': components['schemas']['ErrorResponse']
-        }
-      }
-      /** @description Неверный запрос */
-      422: {
-        headers: {
-          [name: string]: unknown
-        }
-        content: {
-          'application/json': components['schemas']['ErrorResponse']
-        }
-      }
-    }
-  }
-  'DelivestWeb.Client.Notifications.NotificationController.index': {
-    parameters: {
-      query: {
-        branch_id: string
-        device_id: string
-        cursor?: string
-      }
-      header?: never
       path?: never
       cookie?: never
     }
     requestBody?: never
     responses: {
-      /** @description Карточки */
+      /** @description Current request or null */
       200: {
         headers: {
           [name: string]: unknown
         }
         content: {
-          'application/json': components['schemas']['CustomerNoticeList']
+          'application/json': {
+            data: {
+              /** Format: uuid */
+              id: string
+              /** @enum {string} */
+              status: 'submitted'
+              /** Format: date-time */
+              submitted_at: string
+            } | null
+          }
         }
       }
-      /** @description Модуль выключен */
-      404: {
-        headers: {
-          [name: string]: unknown
-        }
-        content: {
-          'application/json': components['schemas']['ErrorResponse']
-        }
-      }
-      /** @description Неверный курсор или устройство */
-      422: {
+      /** @description Invalid Android session */
+      401: {
         headers: {
           [name: string]: unknown
         }
@@ -4220,30 +8043,116 @@ export interface operations {
       }
     }
   }
-  'DelivestWeb.Client.Analytics.EventController.create': {
+  'DelivestWeb.Client.Auth.AuthController.start_account_deletion': {
     parameters: {
       query?: never
-      header?: never
+      header: {
+        'x-delivest-app-id': string
+      }
       path?: never
       cookie?: never
     }
-    /** @description Событие */
-    requestBody: {
-      content: {
-        'application/json': components['schemas']['FunnelEventRequest']
+    requestBody?: never
+    responses: {
+      /** @description Phone challenge or an existing request */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json':
+            | components['schemas']['StartCallResponse']
+            | {
+                data: {
+                  /** Format: uuid */
+                  id: string
+                  /** @enum {string} */
+                  status: 'submitted'
+                  /** Format: date-time */
+                  submitted_at: string
+                } | null
+              }
+        }
+      }
+      /** @description Invalid Android session */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
+        }
+      }
+      /** @description Rate limited */
+      429: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
+        }
+      }
+      /** @description Call unavailable */
+      503: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
+        }
       }
     }
+  }
+  'DelivestWeb.Client.Auth.AuthController.complete_account_deletion': {
+    parameters: {
+      query?: never
+      header: {
+        'x-delivest-app-id': string
+      }
+      path: {
+        id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
     responses: {
-      /** @description Событие принято */
+      /** @description Submitted */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            data: {
+              /** Format: uuid */
+              id: string
+              /** @enum {string} */
+              status: 'submitted'
+              /** Format: date-time */
+              submitted_at: string
+            } | null
+          }
+        }
+      }
+      /** @description Pending call */
       202: {
         headers: {
           [name: string]: unknown
         }
         content: {
-          'application/json': components['schemas']['FunnelEventResponse']
+          'application/json': components['schemas']['ClientSessionResponse']
         }
       }
-      /** @description Аналитика филиала недоступна */
+      /** @description Invalid Android session */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
+        }
+      }
+      /** @description Challenge unavailable */
       404: {
         headers: {
           [name: string]: unknown
@@ -4252,7 +8161,54 @@ export interface operations {
           'application/json': components['schemas']['ErrorResponse']
         }
       }
-      /** @description Неверное событие */
+    }
+  }
+  'DelivestWeb.Client.Auth.AuthController.confirm_account_deletion': {
+    parameters: {
+      query?: never
+      header: {
+        'x-delivest-app-id': string
+      }
+      path: {
+        id: string
+      }
+      cookie?: never
+    }
+    /** @description Code */
+    requestBody?: {
+      content: {
+        'application/json': components['schemas']['ConfirmCodeRequest']
+      }
+    }
+    responses: {
+      /** @description Confirmed */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ClientSessionResponse']
+        }
+      }
+      /** @description Invalid Android session */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
+        }
+      }
+      /** @description Challenge unavailable */
+      404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
+        }
+      }
+      /** @description Invalid code */
       422: {
         headers: {
           [name: string]: unknown
@@ -4261,7 +8217,7 @@ export interface operations {
           'application/json': components['schemas']['ErrorResponse']
         }
       }
-      /** @description Превышен лимит */
+      /** @description Rate limited */
       429: {
         headers: {
           [name: string]: unknown
@@ -4272,64 +8228,169 @@ export interface operations {
       }
     }
   }
-  'DelivestWeb.Client.AdvertisingController.identity': {
+  'DelivestWeb.Client.Auth.AuthController.mobile_complete': {
     parameters: {
       query?: never
-      header?: never
+      header?: {
+        'x-delivest-app-id'?: string
+      }
       path: {
-        branch_id: string
+        id: string
       }
       cookie?: never
     }
-    /** @description External identifiers; identity and money cannot be supplied */
-    requestBody: {
+    /** @description Installation */
+    requestBody?: {
       content: {
-        'application/json': {
-          ad_id?: string
-          campaign_id?: string
-          client_id?: string
-          feature_version: string
-          generation: number
-          yclid?: string
-        }
+        'application/json': components['schemas']['MobileInstallationRequest']
       }
     }
     responses: {
-      /** @description Identifiers accepted */
+      /** @description Device session */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ClientSessionResponse']
+        }
+      }
+      /** @description Pending call */
       202: {
         headers: {
           [name: string]: unknown
         }
         content: {
-          'application/json': Record<string, never>
+          'application/json': components['schemas']['ClientSessionResponse']
+        }
+      }
+      /** @description Unknown app or installation */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
+        }
+      }
+      /** @description Sign-in disabled or client blocked */
+      403: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
+        }
+      }
+      /** @description Confirmation unavailable */
+      404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
+        }
+      }
+      /** @description Rate limited */
+      429: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
         }
       }
     }
   }
-  'DelivestWeb.Client.Menu.ProductController.show': {
+  'DelivestWeb.Client.Auth.AuthController.mobile_logout': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** @description Device refresh token */
+    requestBody?: {
+      content: {
+        'application/json': components['schemas']['RefreshRequest']
+      }
+    }
+    responses: {
+      /** @description Session revoked */
+      204: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Invalid token */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
+        }
+      }
+    }
+  }
+  'DelivestWeb.Client.Auth.AuthController.mobile_refresh': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** @description Rotation */
+    requestBody?: {
+      content: {
+        'application/json': components['schemas']['MobileRefreshRequest']
+      }
+    }
+    responses: {
+      /** @description Device session */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ClientSessionResponse']
+        }
+      }
+      /** @description Invalid token */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
+        }
+      }
+    }
+  }
+  'DelivestWeb.Client.MobileCampaignController.open': {
     parameters: {
       query?: never
       header?: never
       path: {
-        branch_id: string
-        product_key: string
+        id: string
       }
       cookie?: never
     }
     requestBody?: never
     responses: {
-      /** @description Товар с текущей ценой, модификаторами и доступностью */
+      /** @description Campaign action */
       200: {
         headers: {
           [name: string]: unknown
         }
         content: {
           'application/json': {
-            data?: components['schemas']['ProductResponse']
+            data?: Record<string, never> | null
           }
         }
       }
-      /** @description Товар недоступен в этом филиале */
+      /** @description Invalid or expired link */
       404: {
         headers: {
           [name: string]: unknown
@@ -4340,36 +8401,111 @@ export interface operations {
       }
     }
   }
-  'DelivestWeb.Client.AdvertisingController.config': {
+  'DelivestWeb.Client.MobileDevicesController.upsert': {
     parameters: {
       query?: never
       header?: never
       path: {
-        branch_id: string
+        installation_id: string
+      }
+      cookie?: never
+    }
+    /** @description Device */
+    requestBody?: {
+      content: {
+        'application/json': {
+          allowed: boolean
+          push_token: string
+        }
+      }
+    }
+    responses: {
+      /** @description Registered */
+      204: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Invalid device */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
+        }
+      }
+    }
+  }
+  'DelivestWeb.Client.MobileDevicesController.delete': {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        installation_id: string
       }
       cookie?: never
     }
     requestBody?: never
     responses: {
-      /** @description Enabled streams and receiver generation; never credentials */
+      /** @description Removed */
+      204: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Invalid session */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
+        }
+      }
+    }
+  }
+  'DelivestWeb.Client.Order.OrderController.recovery': {
+    parameters: {
+      query: {
+        branch_id: string
+      }
+      header: {
+        'x-delivest-app-id': string
+        'Idempotency-Key': string
+      }
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Найден исходный заказ */
       200: {
         headers: {
           [name: string]: unknown
         }
         content: {
-          'application/json': {
-            data?: {
-              capture?: boolean
-              /** @enum {string} */
-              collection_basis?: 'disabled' | 'admin_approved'
-              counter_id?: string | null
-              ecommerce?: boolean
-              enabled?: boolean
-              feature_version?: string
-              generation?: number
-              webvisor?: boolean
-            }
-          }
+          'application/json': components['schemas']['OrderRecoveryResponse']
+        }
+      }
+      /** @description Недействительная сессия устройства */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
+        }
+      }
+      /** @description Заказ не найден */
+      404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
         }
       }
     }

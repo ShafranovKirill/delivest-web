@@ -123,9 +123,9 @@ watch(categories, updateVisibleCount, { deep: true })
           ref="loyaltyRef"
           class="shrink-0"
         >
-          <LoyaltyCategoryButton />
+          <LoyaltyCategoryButton page />
         </div>
-        <SkeletonCategoryBar v-if="isLoading" />
+        <SkeletonCategoryBar v-if="isLoading && !menu" />
         <Button
           v-for="category in categories.slice(0, visibleCount)"
           :key="category.id"

@@ -1,0 +1,54 @@
+<svg
+    viewBox="0 0 240 150"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <path
+      d="M41 53c0-22 35-38 79-38s79 16 79 38l-11 13h-30l-9-12c-19-6-39-6-58 0l-9 12H52L41 53Z"
+      fill="currentColor"
+      opacity=".48"
+    />
+    <path
+      d="M41 53c0-22 35-38 79-38s79 16 79 38l-11 13h-30l-9-12c-19-6-39-6-58 0l-9 12H52L41 53Z"
+      stroke="currentColor"
+      stroke-width="4"
+      stroke-linejoin="round"
+    />
+    <path
+      d="M52 53h30m76 0h30"
+      stroke="currentColor"
+      stroke-width="4"
+      stroke-linecap="round"
+      opacity=".62"
+    />
+    <path
+      d="M83 69c2-10 10-17 20-17h34c10 0 18 7 20 17l19 56c2 6-3 11-9 11H73c-6 0-11-5-9-11l19-56Z"
+      fill="currentColor"
+      opacity=".22"
+    />
+    <path
+      d="M83 69c2-10 10-17 20-17h34c10 0 18 7 20 17l19 56c2 6-3 11-9 11H73c-6 0-11-5-9-11l19-56Z"
+      stroke="currentColor"
+      stroke-width="4"
+      stroke-linejoin="round"
+    />
+    <path d="M101 71h38" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
+    <circle cx="103" cy="88" r="4" fill="currentColor" />
+    <circle cx="120" cy="88" r="4" fill="currentColor" />
+    <circle cx="137" cy="88" r="4" fill="currentColor" />
+    <circle cx="100" cy="103" r="4" fill="currentColor" />
+    <circle cx="120" cy="103" r="4" fill="currentColor" />
+    <circle cx="140" cy="103" r="4" fill="currentColor" />
+    <circle cx="97" cy="118" r="4" fill="currentColor" />
+    <circle cx="120" cy="118" r="4" fill="currentColor" />
+    <circle cx="143" cy="118" r="4" fill="currentColor" />
+    <path
+      d="M47 138h146"
+      stroke="currentColor"
+      stroke-width="3"
+      stroke-linecap="round"
+      opacity=".35"
+    />
+  </svg>

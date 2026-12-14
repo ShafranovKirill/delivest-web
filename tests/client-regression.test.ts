@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { createPinia, setActivePinia } from 'pinia'
 import { reactive, nextTick, effectScope, ref } from 'vue'
 import { emptyDeliveryAddress } from '@/modules/fulfillment/utils/deliveryAddress'
+const session = vi.hoisted(() => ({ pending: null as Promise<unknown> | null }))
 
 function memoryStorage(): Storage {
   const entries = new Map<string, string>()
@@ -28,8 +29,9 @@ const branch = reactive({
   requiresCoordinates: false,
   operatorAddress: false,
 })
-const auth = reactive<{ sessionEpoch: number; client: { id: string } | null }>({
+const auth = reactive<{ sessionEpoch: number; sessionChanging: boolean; client: { id: string } | null }>({
   sessionEpoch: 0,
+  sessionChanging: false,
   client: null,
 })
 const getCart = vi.fn()
@@ -54,6 +56,7 @@ vi.mock('@/modules/franchise/stores/franchise.store', () => ({
 vi.mock('@/modules/cart/api/cart.service', () => ({
   CartService: { getCart, addItem, removeItem, setFulfillment },
 }))
+vi.mock('@/api/storefront', () => ({ pendingPrivateSession: () => session.pending }))
 vi.mock('@/api/errors', () => ({ getApiErrorCode: () => null }))
 vi.mock('@/api/socket', () => ({ getSocket: vi.fn() }))
 vi.mock('@/i18n', () => ({ t: (key: string) => key }))
@@ -86,6 +89,7 @@ Object.defineProperty(globalThis, 'document', {
 })
 const { useCallConfirmation } = await import('@/modules/auth/composables/useCallConfirmation')
 const { useDeliveryQuote } = await import('@/modules/fulfillment/composables/useDeliveryQuote')
+const { useCheckoutFulfillmentSync } = await import('@/modules/order/composables/useCheckoutFulfillmentSync')
 
 function deferred<T>() {
   let resolve!: (value: T) => void
@@ -111,6 +115,7 @@ beforeEach(() => {
   branch.requiresCoordinates = false
   branch.operatorAddress = false
   auth.sessionEpoch = 0
+  auth.sessionChanging = false
   auth.client = null
   getCart.mockReset()
   addItem.mockReset()
@@ -126,6 +131,7 @@ beforeEach(() => {
   quotePending.value = false
   quoteError.value = false
   requestQuote.mockReset()
+  session.pending = null
 })
 
 describe('delivery quote freshness', () => {
@@ -230,6 +236,56 @@ describe('call confirmation attempts', () => {
 })
 
 describe('cart response ownership', () => {
+  it('checkout freshness expires after five seconds without a reactive clock', async () => {
+    vi.useFakeTimers()
+    try {
+      const store = useCartStore()
+      store.setSessionCart(cart('existing-cart') as never)
+      expect(store.hasFreshCart()).toBe(true)
+      vi.advanceTimersByTime(5_001)
+      expect(store.hasFreshCart()).toBe(false)
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+  it('first add waits for a private session and creates a cart after its null response', async () => {
+    const privateRequest = deferred<unknown>()
+    session.pending = privateRequest.promise
+    getCart.mockResolvedValue(cart('new-cart'))
+    addItem.mockResolvedValue(cart('new-cart', 1))
+    const store = useCartStore()
+    const adding = store.addItem('p')
+    await Promise.resolve()
+    expect(getCart).not.toHaveBeenCalled()
+    privateRequest.resolve({ cart: null })
+    await adding
+    expect(getCart).toHaveBeenCalledOnce()
+    expect(addItem).toHaveBeenCalledWith('new-cart', 'p', undefined)
+    expect(store.totalQuantity).toBe(1)
+  })
+  it('first add reuses an existing cart returned by a private session', async () => {
+    const privateRequest = deferred<unknown>()
+    session.pending = privateRequest.promise
+    addItem.mockResolvedValue(cart('existing-cart', 1))
+    const store = useCartStore()
+    const adding = store.addItem('p')
+    privateRequest.resolve({ cart: cart('existing-cart') })
+    await adding
+    expect(getCart).not.toHaveBeenCalled()
+    expect(addItem).toHaveBeenCalledWith('existing-cart', 'p', undefined)
+  })
+  it('first add recovers through cart GET when private bootstrap fails', async () => {
+    const privateRequest = deferred<unknown>()
+    session.pending = privateRequest.promise
+    getCart.mockResolvedValue(cart('fallback-cart'))
+    addItem.mockResolvedValue(cart('fallback-cart', 1))
+    const store = useCartStore()
+    const adding = store.addItem('p')
+    privateRequest.reject(new Error('offline'))
+    await adding
+    expect(getCart).toHaveBeenCalledOnce()
+    expect(addItem).toHaveBeenCalledWith('fallback-cart', 'p', undefined)
+  })
   it('ignores a late A response after switching to B', async () => {
     const a = deferred<ReturnType<typeof cart>>()
     const b = deferred<ReturnType<typeof cart>>()
@@ -339,6 +395,90 @@ describe('cart response ownership', () => {
     expect(removeItem).toHaveBeenCalledWith('A-cart', 'missing', true)
     expect(store.hasStopped).toBe(false)
     expect(store.isEmpty).toBe(true)
+  })
+})
+
+describe('checkout fulfillment synchronization', () => {
+  it.each(['branch', 'session', 'branch round trip'] as const)('fences a response across a %s change', async (change) => {
+    const old = deferred<ReturnType<typeof cart>>()
+    const fresh = deferred<ReturnType<typeof cart>>()
+    setFulfillment.mockReturnValueOnce(old.promise).mockReturnValueOnce(fresh.promise)
+    const store = useCartStore()
+    store.setSessionCart(cart('old-cart', 1) as never)
+    const scope = effectScope()
+    const sync = scope.run(() => useCheckoutFulfillmentSync(ref('pickup'), ref(true)))!
+    try {
+      await vi.waitFor(() => expect(setFulfillment).toHaveBeenNthCalledWith(1, 'old-cart', 'pickup'))
+      expect(sync.status.value).toBe('pending')
+
+      if (change === 'session') {
+        auth.sessionChanging = true
+        auth.sessionEpoch++
+      } else {
+        branch.activeBranch = { id: 'B' }
+        if (change === 'branch round trip') branch.activeBranch = { id: 'A' }
+      }
+      expect(sync.status.value).toBe('pending')
+      store.setSessionCart(cart('new-cart', 2) as never)
+      auth.sessionChanging = false
+      await vi.waitFor(() => expect(setFulfillment).toHaveBeenNthCalledWith(2, 'new-cart', 'pickup'))
+
+      old.resolve(cart('old-cart', 3))
+      await new Promise<void>((resolve) => setImmediate(resolve))
+      expect(sync.status.value).toBe('pending')
+      expect(store.cart?.id).toBe('new-cart')
+      fresh.resolve(cart('new-cart', 2))
+      await vi.waitFor(() => expect(sync.status.value).toBe('ready'))
+    } finally {
+      scope.stop()
+    }
+  })
+
+  it('keeps synchronization ready when the selected branch metadata refreshes', async () => {
+    setFulfillment.mockResolvedValue(cart('A-cart', 1))
+    const store = useCartStore()
+    store.setSessionCart(cart('A-cart', 1) as never)
+    const scope = effectScope()
+    const sync = scope.run(() => useCheckoutFulfillmentSync(ref('pickup'), ref(true)))!
+    try {
+      await vi.waitFor(() => expect(sync.status.value).toBe('ready'))
+      branch.activeBranch = { id: 'A' }
+      await nextTick()
+      expect(sync.status.value).toBe('ready')
+      expect(setFulfillment).toHaveBeenCalledOnce()
+    } finally {
+      scope.stop()
+    }
+  })
+
+  it('waits for pickup after delivery and retries the failed current choice', async () => {
+    const delivery = deferred<ReturnType<typeof cart>>()
+    setFulfillment
+      .mockReturnValueOnce(delivery.promise)
+      .mockRejectedValueOnce(new Error('offline'))
+      .mockResolvedValueOnce(cart('A-cart', 1))
+    const store = useCartStore()
+    store.setSessionCart(cart('A-cart', 1) as never)
+    const mode = ref<'delivery' | 'pickup'>('delivery')
+    const scope = effectScope()
+    const sync = scope.run(() => useCheckoutFulfillmentSync(mode, ref(true)))!
+    try {
+      await vi.waitFor(() => expect(setFulfillment).toHaveBeenNthCalledWith(1, 'A-cart', 'delivery'))
+      mode.value = 'pickup'
+      expect(sync.status.value).toBe('pending')
+      delivery.resolve(cart('A-cart', 1))
+      await vi.waitFor(() => expect(sync.status.value).toBe('failed'))
+      sync.retry()
+      expect(sync.status.value).toBe('pending')
+      await vi.waitFor(() => expect(sync.status.value).toBe('ready'))
+      expect(setFulfillment.mock.calls).toEqual([
+        ['A-cart', 'delivery'],
+        ['A-cart', 'pickup'],
+        ['A-cart', 'pickup'],
+      ])
+    } finally {
+      scope.stop()
+    }
   })
 })
 

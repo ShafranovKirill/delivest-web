@@ -1,0 +1,58 @@
+<svg
+    viewBox="0 0 240 150"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <circle cx="192" cy="31" r="15" fill="currentColor" opacity=".16" />
+    <path
+      d="M20 130h203"
+      stroke="currentColor"
+      stroke-width="3"
+      stroke-linecap="round"
+      opacity=".32"
+    />
+    <rect x="51" y="51" width="141" height="79" rx="8" fill="currentColor" opacity=".13" />
+    <path d="M51 51h141v79H51z" stroke="currentColor" stroke-width="3" stroke-linejoin="round" />
+    <path d="M44 52 59 24h125l15 28" fill="currentColor" opacity=".3" />
+    <path
+      d="M44 52 59 24h125l15 28"
+      stroke="currentColor"
+      stroke-width="3"
+      stroke-linejoin="round"
+    />
+    <path
+      d="M44 52c0 11 16 15 21 4 5 11 19 11 24 0 5 11 19 11 24 0 5 11 19 11 24 0 5 11 19 11 24 0 5 11 19 11 24 0 5 11 21 7 21-4H44Z"
+      fill="currentColor"
+      opacity=".4"
+    />
+    <path
+      d="M44 52c0 11 16 15 21 4 5 11 19 11 24 0 5 11 19 11 24 0 5 11 19 11 24 0 5 11 19 11 24 0 5 11 19 11 24 0 5 11 21 7 21-4H44Z"
+      stroke="currentColor"
+      stroke-width="3"
+      stroke-linejoin="round"
+    />
+    <path d="M65 72h38v37H65z" fill="currentColor" opacity=".12" />
+    <path
+      d="M65 72h38v37H65zM84 72v37"
+      stroke="currentColor"
+      stroke-width="3"
+      stroke-linejoin="round"
+    />
+    <path
+      d="M124 130V72h48v58"
+      stroke="currentColor"
+      stroke-width="3"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <path d="M147 73v57m15-32h1" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+    <path
+      d="M104 130h85"
+      stroke="currentColor"
+      stroke-width="5"
+      stroke-linecap="round"
+      opacity=".4"
+    />
+  </svg>

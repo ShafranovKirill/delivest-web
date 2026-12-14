@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="144" height="192" viewBox="0 0 144 192" fill="currentColor">
+  <defs>
+    <g id="cafe-pizza"><path transform="translate(-185 -462)" d="M37 434 C64 354 160 299 251 313 C283 316 297 337 286 367 Q284 374 278 373 C210 365 123 413 85 480 C69 491 42 485 36 460 Q33 448 37 434 Z M102 486 C140 432 221 382 278 390 Q284 390 285 396 L337 573 C343 598 322 615 298 605 L105 494 Q99 491 102 486 Z M218.6 477.5 a24.6 25 0 1 1 -49.2 0 a24.6 25 0 1 1 49.2 0 Z M297 520.5 a24.5 24.7 0 1 1 -49 0 a24.5 24.7 0 1 1 49 0 Z"/></g>
+    <g id="cafe-burger"><path transform="translate(-477 -190)" d="M308 192 C296 136 342 83 399 61 C476 31 575 46 599 101 C605 114 603 119 594 124 C544 153 372 199 325 203 Q311 205 308 192 Z M320 224 C366 211 366 239 405 215 C455 181 464 220 504 187 C542 154 558 189 584 155 Q594 144 608 139 C630 130 647 161 629 177 C599 189 606 212 555 210 C522 205 523 245 463 241 C417 235 419 254 394 262 C367 271 357 258 334 264 C312 271 302 238 320 224 Z M332 280 C354 289 373 286 399 281 C474 266 565 237 600 218 Q620 208 634 190 Q637 186 640 191 C664 234 632 262 596 280 C539 309 455 333 401 333 C364 334 340 324 331 285 Q330 281 332 280 Z"/></g>
+    <g id="cafe-roll"><path transform="translate(-341 -740)" d="M237 729 C230 706 260 676 310 660 C360 643 413 646 423 672 L447 755 C455 784 412 813 361 826 C315 837 271 831 265 812 Z M254 724 C249 708 273 686 316 672 C357 658 399 658 407 675 C414 693 387 714 346 728 C304 742 260 740 254 724 Z M284 713 C280 704 297 692 321 684 C348 675 372 674 378 683 C383 693 365 707 338 715 C312 723 288 723 284 713 Z"/></g>
+    <g id="cafe-croissant"><path transform="translate(-564 -527)" d="M410 517 C411 474 456 436 505 428 Q510 427 507 431 C489 459 481 498 487.5 530 Q489 535 483 534 C468 533 457 535 443 543 C424 551 409 537 410 517 Z M505 533 C500 500 504 464 525 432 C536 414 552 411 576 415 C602 419 628 429 648 443 Q652 447 646 450 C612 474 582 513 568 554 Q567 560 560 557 L510 540 Q505 538 505 533 Z M584 561 C598 522 625 484 660 461 Q665 457 669 461 C689 477 703 498 709 521 Q711 527 705 530 C674 542 646 559 625 583 Q622 588 617 585 L586 569 Q581 567 584 561 Z M639 594 C660 573 686 556 709 546 Q715 544 716 550 C727 590 715 623 696 638 C678 651 661 642 657 631 Q652 611 639 601 Q636 598 639 594 Z"/></g>
+  </defs>
+  <g transform="scale(.2)" fill-rule="evenodd" opacity="0.10">
+    <use href="#cafe-roll" transform="translate(85 97) rotate(42) scale(0.88)"/>
+    <use href="#cafe-roll" transform="translate(85 1057) rotate(42) scale(0.88)"/>
+    <use href="#cafe-roll" transform="translate(805 97) rotate(42) scale(0.88)"/>
+    <use href="#cafe-roll" transform="translate(805 1057) rotate(42) scale(0.88)"/>
+    <use href="#cafe-burger" transform="translate(472 113) rotate(0) scale(0.88)"/>
+    <use href="#cafe-burger" transform="translate(472 1073) rotate(0) scale(0.88)"/>
+    <use href="#cafe-pizza" transform="translate(145 353) rotate(0) scale(0.84)"/>
+    <use href="#cafe-pizza" transform="translate(865 353) rotate(0) scale(0.84)"/>
+    <use href="#cafe-croissant" transform="translate(-186 366) rotate(0) scale(0.92)"/>
+    <use href="#cafe-croissant" transform="translate(534 366) rotate(0) scale(0.92)"/>
+    <use href="#cafe-burger" transform="translate(-21 611) rotate(23) scale(0.8)"/>
+    <use href="#cafe-burger" transform="translate(699 611) rotate(23) scale(0.8)"/>
+    <use href="#cafe-roll" transform="translate(317 611) rotate(0) scale(0.94)"/>
+    <use href="#cafe-pizza" transform="translate(-181 -111) rotate(3) scale(0.84)"/>
+    <use href="#cafe-pizza" transform="translate(-181 849) rotate(3) scale(0.84)"/>
+    <use href="#cafe-pizza" transform="translate(539 -111) rotate(3) scale(0.84)"/>
+    <use href="#cafe-pizza" transform="translate(539 849) rotate(3) scale(0.84)"/>
+    <use href="#cafe-croissant" transform="translate(168 -111) rotate(-32) scale(0.77)"/>
+    <use href="#cafe-croissant" transform="translate(168 849) rotate(-32) scale(0.77)"/>
+    <use href="#cafe-croissant" transform="translate(888 -111) rotate(-32) scale(0.77)"/>
+    <use href="#cafe-croissant" transform="translate(888 849) rotate(-32) scale(0.77)"/>
+  </g>
+</svg>

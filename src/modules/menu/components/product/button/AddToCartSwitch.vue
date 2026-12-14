@@ -4,6 +4,7 @@ import { computed, ref } from 'vue'
 import ProgressSpinner from 'primevue/progressspinner'
 import { useToast } from 'primevue/usetoast'
 import { useCartStore } from '@/modules/cart/stores/cart.store'
+import { useMenuStore } from '@/modules/menu/stores/menu.store'
 import { useFulfillmentFlowStore } from '@/modules/fulfillment/stores/fulfillmentFlow.store'
 import { getApiErrorMessage } from '@/api/errors'
 import type { MenuProduct } from '@/modules/menu/api/menu.service'
@@ -12,6 +13,7 @@ import { useI18n } from 'vue-i18n'
 
 const props = defineProps<{ product: MenuProduct }>()
 const cartStore = useCartStore()
+const menuStore = useMenuStore()
 const flowStore = useFulfillmentFlowStore()
 const toast = useToast()
 const { t } = useI18n()
@@ -67,6 +69,15 @@ const handleRemove = async (event: Event) => {
 
 <template>
   <SoldOutLabel v-if="product.stopped" />
+  <button
+    v-else-if="product.is_combo"
+    type="button"
+    class="bg-(--p-primary-color) mt-auto flex min-h-10 w-full items-center justify-center rounded-full px-4 py-2 font-bold text-white hover:opacity-90"
+    :aria-label="`${t('menu.configureCombo')}: ${product.name}`"
+    @click.stop="menuStore.openProductModal(product)"
+  >
+    {{ t('menu.configureCombo') }}
+  </button>
   <div v-else class="mt-auto w-full flex justify-center">
     <template v-if="quantity > 0">
       <div
@@ -75,9 +86,10 @@ const handleRemove = async (event: Event) => {
       >
         <button
           type="button"
+          :aria-label="t('menu.decreaseQuantity', { product: product.name })"
           @click="handleRemove"
           :disabled="isPending"
-          class="w-8 h-8 flex items-center justify-center text-xl font-bold rounded-full hover:bg-white/20 active:bg-white/30 transition-colors disabled:opacity-50 cursor-pointer border-none text-white bg-transparent outline-none"
+          class="w-8 h-8 flex items-center justify-center text-xl font-bold rounded-full hover:bg-white/20 active:bg-white/30 transition-colors disabled:opacity-50 cursor-pointer border-none text-white bg-transparent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
         >
           −
         </button>
@@ -95,9 +107,10 @@ const handleRemove = async (event: Event) => {
 
         <button
           type="button"
+          :aria-label="t('menu.increaseQuantity', { product: product.name })"
           @click="handleAdd"
           :disabled="isPending"
-          class="w-8 h-8 flex items-center justify-center text-xl font-bold rounded-full hover:bg-white/20 active:bg-white/30 transition-colors disabled:opacity-50 cursor-pointer border-none text-white bg-transparent outline-none"
+          class="w-8 h-8 flex items-center justify-center text-xl font-bold rounded-full hover:bg-white/20 active:bg-white/30 transition-colors disabled:opacity-50 cursor-pointer border-none text-white bg-transparent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
         >
           +
         </button>
@@ -107,6 +120,7 @@ const handleRemove = async (event: Event) => {
     <template v-else>
       <button
         type="button"
+        :aria-label="`${t('menu.addToCart', { price: formatPrice(product.price) })}: ${product.name}`"
         @click="handleAdd"
         :disabled="isPending"
         class="bg-(--p-primary-color) w-full rounded-full text-white py-2 px-4 flex items-center justify-center gap-2 cursor-pointer border-none font-bold hover:opacity-90 transition-opacity disabled:opacity-50 min-h-10"

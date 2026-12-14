@@ -1,0 +1,52 @@
+<svg
+    viewBox="0 0 240 150"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    aria-hidden="true"
+    focusable="false"
+   style="--page-hero-bg:#f7eff0;color:#48010c">
+    <path
+      d="m72 30 133 23-6 34c-9-1-16 4-18 12-1 9 4 16 12 18l-5 25-133-23 5-25c9 1 16-4 18-12 1-9-4-16-12-18l6-34Z"
+      fill="currentColor"
+      opacity=".15"
+    />
+    <path
+      d="m72 30 133 23-6 34c-9-1-16 4-18 12-1 9 4 16 12 18l-5 25-133-23 5-25c9 1 16-4 18-12 1-9-4-16-12-18l6-34Z"
+      stroke="currentColor"
+      stroke-width="3"
+      stroke-linejoin="round"
+    />
+    <path
+      d="m58 18 124 10-3 30c-9-1-16 5-17 14-1 8 5 16 14 17l-3 29-124-10 3-29c9 0 16-6 17-14 1-9-5-16-14-17l3-30Z"
+      fill="var(--page-hero-bg)"
+    />
+    <path
+      d="m58 18 124 10-3 30c-9-1-16 5-17 14-1 8 5 16 14 17l-3 29-124-10 3-29c9 0 16-6 17-14 1-9-5-16-14-17l3-30Z"
+      fill="currentColor"
+      opacity=".25"
+    />
+    <path
+      d="m58 18 124 10-3 30c-9-1-16 5-17 14-1 8 5 16 14 17l-3 29-124-10 3-29c9 0 16-6 17-14 1-9-5-16-14-17l3-30Z"
+      stroke="currentColor"
+      stroke-width="3"
+      stroke-linejoin="round"
+    />
+    <path
+      d="m83 42 70 6M80 91l70 6"
+      stroke="currentColor"
+      stroke-width="3"
+      stroke-linecap="round"
+      opacity=".45"
+    />
+    <circle cx="117" cy="69" r="17" stroke="currentColor" stroke-width="3" />
+    <path d="m108 78 18-18" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+    <circle cx="107" cy="62" r="2.5" fill="currentColor" />
+    <circle cx="127" cy="76" r="2.5" fill="currentColor" />
+    <path
+      d="m28 37 3-8m-11 1-8-4m11 23-8 3"
+      stroke="currentColor"
+      stroke-width="3"
+      stroke-linecap="round"
+      opacity=".55"
+    />
+  </svg>

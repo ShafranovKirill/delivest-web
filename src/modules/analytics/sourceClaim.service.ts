@@ -8,6 +8,15 @@ const sourceApi = axios.create({
 })
 
 export const SourceClaimService = {
+  async claimMobile(id: string, accessToken: string, signal: AbortSignal): Promise<void> {
+    await sourceApi.post(`/client/mobile/campaigns/${id}/open`, {}, {
+      baseURL: getApiBaseUrl(),
+      signal,
+      headers: { Authorization: `Bearer ${accessToken}` },
+    })
+  },
+
+
   async claim(accessToken: string, signal: AbortSignal): Promise<void> {
     await sourceApi.post(
       '/client/analytics/source/claim',
