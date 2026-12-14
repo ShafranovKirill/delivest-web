@@ -33,7 +33,12 @@ import MessageFilledIcon from '~icons/tabler/message-filled'
 import { useSavedPaymentMethods } from '../composables/useSavedPaymentMethods'
 
 import { useCheckoutFulfillmentSync } from '../composables/useCheckoutFulfillmentSync'
-import { prepareCheckout, type CheckoutDraft, type OrderFormValues } from '../utils/checkoutPayload'
+import {
+  checkoutStarLimit,
+  prepareCheckout,
+  type CheckoutDraft,
+  type OrderFormValues,
+} from '../utils/checkoutPayload'
 import CheckoutContactSection from './CheckoutContactSection.vue'
 import CheckoutAddressSection from './CheckoutAddressSection.vue'
 import CheckoutPaymentSection from './CheckoutPaymentSection.vue'
@@ -367,7 +372,7 @@ watch(
 const maxStars = computed(() => {
   const rate = loyaltyRate.value
   if (!rate?.spend_enabled || !rate.max_percent || !loyalty.data.value?.enabled) return 0
-  const cap = Math.floor(Math.floor((cartStore.totalAmount * rate.max_percent) / 100) / 100)
+  const cap = checkoutStarLimit(cartStore.totalAmount, rate.max_percent)
   return Math.max(
     Math.min(
       cap,
