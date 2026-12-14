@@ -9,7 +9,7 @@ import CartTotals from './CartTotals.vue'
 import CartCutlery from './CartCutlery.vue'
 import PromoCodeInput from './PromoCodeInput.vue'
 import { useCartStore } from '../stores/cart.store.ts'
-import { useRoute, useRouter } from 'vue-router'
+import { isNavigationFailure, NavigationFailureType, useRoute, useRouter } from 'vue-router'
 import { useDesktopModalStore } from '@/modules/widgets/modal/desktop-modal/stores/modal.store.ts'
 import { useMobileModalStore } from '@/modules/widgets/modal/mobile-modal/stores/modal.store.ts'
 import { useI18n } from 'vue-i18n'
@@ -33,16 +33,14 @@ onMounted(() => {
   }
 })
 
-function handleCheckout() {
+async function handleCheckout() {
+  const slug = route.params.slug
+  const destination = slug ? { name: 'checkout', params: { slug } } : { name: 'checkout' }
+  const failure = await router.push(destination).catch(() => true)
+  if (failure && !isNavigationFailure(failure, NavigationFailureType.duplicated)) return
+
   desktopModalStore.closeModal()
   mobileModalStore.closeModal()
-
-  const slug = route.params.slug
-  if (slug) {
-    router.push({ name: 'checkout', params: { slug } })
-  } else {
-    router.push({ name: 'checkout' })
-  }
 }
 
 function goToCatalog() {

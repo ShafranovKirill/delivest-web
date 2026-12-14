@@ -73,6 +73,7 @@ const handleRemove = async (event: Event) => {
     v-else-if="product.is_combo"
     type="button"
     class="bg-(--p-primary-color) mt-auto flex min-h-10 w-full items-center justify-center rounded-full px-4 py-2 font-bold text-white hover:opacity-90"
+    :aria-label="`${t('menu.configureCombo')}: ${product.name}`"
     @click.stop="menuStore.openProductModal(product)"
   >
     {{ t('menu.configureCombo') }}
@@ -85,9 +86,10 @@ const handleRemove = async (event: Event) => {
       >
         <button
           type="button"
+          :aria-label="t('menu.decreaseQuantity', { product: product.name })"
           @click="handleRemove"
           :disabled="isPending"
-          class="w-8 h-8 flex items-center justify-center text-xl font-bold rounded-full hover:bg-white/20 active:bg-white/30 transition-colors disabled:opacity-50 cursor-pointer border-none text-white bg-transparent outline-none"
+          class="w-8 h-8 flex items-center justify-center text-xl font-bold rounded-full hover:bg-white/20 active:bg-white/30 transition-colors disabled:opacity-50 cursor-pointer border-none text-white bg-transparent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
         >
           −
         </button>
@@ -105,9 +107,10 @@ const handleRemove = async (event: Event) => {
 
         <button
           type="button"
+          :aria-label="t('menu.increaseQuantity', { product: product.name })"
           @click="handleAdd"
           :disabled="isPending"
-          class="w-8 h-8 flex items-center justify-center text-xl font-bold rounded-full hover:bg-white/20 active:bg-white/30 transition-colors disabled:opacity-50 cursor-pointer border-none text-white bg-transparent outline-none"
+          class="w-8 h-8 flex items-center justify-center text-xl font-bold rounded-full hover:bg-white/20 active:bg-white/30 transition-colors disabled:opacity-50 cursor-pointer border-none text-white bg-transparent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
         >
           +
         </button>
@@ -117,6 +120,7 @@ const handleRemove = async (event: Event) => {
     <template v-else>
       <button
         type="button"
+        :aria-label="`${t('menu.addToCart', { price: formatPrice(product.price) })}: ${product.name}`"
         @click="handleAdd"
         :disabled="isPending"
         class="bg-(--p-primary-color) w-full rounded-full text-white py-2 px-4 flex items-center justify-center gap-2 cursor-pointer border-none font-bold hover:opacity-90 transition-opacity disabled:opacity-50 min-h-10"

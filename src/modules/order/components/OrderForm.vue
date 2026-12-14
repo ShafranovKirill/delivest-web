@@ -33,7 +33,12 @@ import MessageFilledIcon from '~icons/tabler/message-filled'
 import { useSavedPaymentMethods } from '../composables/useSavedPaymentMethods'
 
 import { useCheckoutFulfillmentSync } from '../composables/useCheckoutFulfillmentSync'
-import { prepareCheckout, type CheckoutDraft, type OrderFormValues } from '../utils/checkoutPayload'
+import {
+  checkoutStarLimit,
+  prepareCheckout,
+  type CheckoutDraft,
+  type OrderFormValues,
+} from '../utils/checkoutPayload'
 import CheckoutContactSection from './CheckoutContactSection.vue'
 import CheckoutAddressSection from './CheckoutAddressSection.vue'
 import CheckoutPaymentSection from './CheckoutPaymentSection.vue'
@@ -58,7 +63,7 @@ const branchStore = useBranchStore()
 const fulfillmentStore = useFulfillmentStore()
 const flowStore = useFulfillmentFlowStore()
 const contactSection = ref<InstanceType<typeof CheckoutContactSection> | null>(null)
-const phoneError = ref(false)
+const phoneError = ref<'order.form.phoneError' | 'order.form.phoneRejected' | null>(null)
 const addressError = ref(false)
 const addressSection = ref<InstanceType<typeof CheckoutAddressSection> | null>(null)
 
@@ -165,6 +170,14 @@ const orderTime = useOrderTime(
 )
 
 watch(
+  [() => branchStore.activeBranch?.id, fulfillmentType],
+  ([branchId, type], [previousBranchId, previousType]) => {
+    if ((branchId !== previousBranchId || type !== previousType) && form.cook_by !== null)
+      form.cook_by = ''
+  },
+)
+
+watch(
   authenticatedPhone,
   (phone) => {
     if (phone) form.customer_phone = phone
@@ -174,7 +187,7 @@ watch(
 watch(
   () => form.customer_phone,
   () => {
-    phoneError.value = false
+    phoneError.value = null
   },
 )
 
@@ -226,12 +239,66 @@ watch(
 
 const commentOpen = ref(false)
 const commentInput = ref<HTMLTextAreaElement | null>(null)
+const commentRejected = ref(false)
+
+watch(
+  () => form.comment,
+  () => {
+    commentRejected.value = false
+  },
+)
+
+function clearValidationErrors() {
+  phoneError.value = null
+  commentRejected.value = false
+}
+
+watch([() => branchStore.activeBranch?.id, () => authStore.sessionEpoch], clearValidationErrors)
 
 async function editComment() {
   commentOpen.value = true
   await nextTick()
   commentInput.value?.focus()
 }
+
+function closeComment(event: FocusEvent) {
+  // Keep the layout steady between pointer down and click on the submit button.
+  if (event.relatedTarget instanceof HTMLButtonElement && event.relatedTarget.type === 'submit') {
+    return
+  }
+  if (!commentRejected.value) commentOpen.value = false
+}
+
+function showValidationErrors(details: unknown): boolean {
+  if (typeof details !== 'object' || details === null || Array.isArray(details)) return false
+
+  const fields = Object.entries(details)
+  let displayed = 0
+  for (const [field, messages] of fields) {
+    if (
+      !Array.isArray(messages) ||
+      !messages.length ||
+      !messages.every((message) => typeof message === 'string')
+    )
+      continue
+
+    if (field === 'customer_phone' && contactSection.value) {
+      phoneError.value = 'order.form.phoneRejected'
+      displayed++
+    } else if (field === 'comment') {
+      commentRejected.value = true
+      commentOpen.value = true
+      displayed++
+    }
+  }
+
+  if (phoneError.value) contactSection.value?.focusInvalidField()
+  else if (commentRejected.value) void editComment()
+
+  return displayed > 0 && displayed === fields.length
+}
+
+defineExpose({ showValidationErrors })
 
 const savedPayment = useSavedPaymentMethods(computed(() => form.payment_method === 'online'))
 watch(
@@ -359,7 +426,7 @@ watch(
 const maxStars = computed(() => {
   const rate = loyaltyRate.value
   if (!rate?.spend_enabled || !rate.max_percent || !loyalty.data.value?.enabled) return 0
-  const cap = Math.floor(Math.floor((cartStore.totalAmount * rate.max_percent) / 100) / 100)
+  const cap = checkoutStarLimit(cartStore.totalAmount, rate.max_percent)
   return Math.max(
     Math.min(
       cap,
@@ -474,6 +541,7 @@ function handleSubmit() {
     },
   })
   if ('values' in result) {
+    clearValidationErrors()
     emit('submit', result.values)
     return
   }
@@ -492,7 +560,7 @@ function handleSubmit() {
       }
       break
     case 'invalid_phone':
-      phoneError.value = true
+      phoneError.value = 'order.form.phoneError'
       contactSection.value?.focusInvalidField()
       break
     case 'address_missing':
@@ -519,7 +587,7 @@ function handleSubmit() {
         v-if="!authenticatedPhone"
         ref="contactSection"
         v-model:phone="form.customer_phone"
-        :phone-error="phoneError"
+        :phone-error="phoneError ? t(phoneError) : undefined"
       />
     </div>
 
@@ -590,10 +658,20 @@ function handleSubmit() {
           v-model="form.comment"
           rows="2"
           :aria-label="t('order.form.comment')"
+          :aria-invalid="commentRejected || undefined"
+          :aria-describedby="commentRejected ? 'checkout-comment-error' : undefined"
           :placeholder="t('order.form.commentPlaceholder')"
           class="w-full resize-y rounded-2xl bg-gray-100 px-4 py-3 text-base text-gray-900 focus:outline-2 focus:-outline-offset-2 focus:outline-primary"
-          @blur="commentOpen = false"
+          @blur="closeComment"
         />
+        <p
+          v-if="commentRejected"
+          id="checkout-comment-error"
+          role="alert"
+          class="text-sm font-medium text-red-600"
+        >
+          {{ t('order.form.commentRejected') }}
+        </p>
       </div>
 
       <label

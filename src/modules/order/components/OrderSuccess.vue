@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useToast } from 'primevue/usetoast'
 import { useRouter } from 'vue-router'
 import { useContactsStore } from '@/modules/widgets/contacts/stores/constacts.store'
 import { useOrderStore } from '../stores/order.store'
@@ -12,6 +13,7 @@ import { OrderService } from '../api/order.service'
 import { formatPrice } from '@/utils/money'
 import { useAuthStore } from '@/modules/auth/stores/auth.store'
 
+const toast = useToast()
 const router = useRouter()
 const contactsStore = useContactsStore()
 const orderStore = useOrderStore()
@@ -48,7 +50,10 @@ async function payWithNewMethod() {
 watch(
   order,
   (current) => {
-    if (!current || current.awaiting_payment || current.status === 'cancelled') return
+    if (!current) return
+    const code = orderStore.consumeCancellationError(current)
+    if (code) toast.add({ severity: 'error', summary: t(`errors.codes.${code}`), life: 4000 })
+    if (current.awaiting_payment || current.status === 'cancelled') return
     try {
       sessionStorage.removeItem('checkout-draft')
     } catch {
