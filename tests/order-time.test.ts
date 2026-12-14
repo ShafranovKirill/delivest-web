@@ -225,6 +225,51 @@ describe('useOrderTime', () => {
     expect(result.isAvailable('2026-11-16T02:00:00')).toBe(false)
   })
 
+  it('merges adjacent shifts across midnight and prepares from the next opening after a closure', () => {
+    vi.setSystemTime(new Date('2026-11-16T20:50:00Z'))
+    const info = branch.activeBranch.branch_info
+    info.timing_mode = 'calculated'
+    info.working_hours = { monday: open('22:00', '00:00'), tuesday: open('00:00', '03:00') }
+    const result = useOrderTime(ref('pickup'))
+    expect(result.asapAvailable.value).toBe(true)
+    expect(result.days.value[1]?.ranges).toEqual([{ start: '00:15', end: '02:59' }])
+    info.working_hours = null
+    info.special_hours = { '2026-11-16': closed }
+    expect(result.asapAvailable.value).toBe(false)
+    expect(result.days.value[1]?.ranges).toEqual([{ start: '00:25', end: '23:59' }])
+  })
+
+  it('rejects the spring gap and uses the first occurrence of repeated slots in fall', () => {
+    const info = branch.activeBranch.branch_info
+    info.timezone = 'Europe/Berlin'
+    info.timing_mode = 'calculated'
+    vi.setSystemTime(new Date('2027-03-28T00:55:00Z'))
+    const spring = useOrderTime(ref('pickup'))
+    expect(spring.days.value[0]?.ranges).toEqual([{ start: '03:20', end: '23:59' }])
+    expect(spring.isAvailable('2027-03-28T02:30:00')).toBe(false)
+    expect(spring.isAvailable('2027-03-28T03:19:00')).toBe(false)
+
+    vi.setSystemTime(new Date('2027-10-30T22:00:00Z'))
+    expect(useOrderTime(ref('pickup')).isAvailable('2027-10-31T02:30:00')).toBe(true)
+    vi.setSystemTime(new Date('2027-10-31T00:50:00Z'))
+    const fall = useOrderTime(ref('pickup'))
+    expect(fall.isAvailable('2027-10-31T02:30:00')).toBe(false)
+    expect(fall.isAvailable('2027-10-31T03:00:00')).toBe(true)
+  })
+
+  it('enforces a 30-day horizon from the branch date and adds travel to preparation', () => {
+    vi.setSystemTime(new Date('2026-11-16T21:15:00Z'))
+    const info = branch.activeBranch.branch_info
+    info.preorder_days = 30
+    info.timing_mode = 'calculated'
+    info.working_hours = { tuesday: open('10:00', '22:00') }
+    expect(useOrderTime(ref('pickup')).days.value[0]?.suggestions[0]).toBe('10:25')
+    const delivery = useOrderTime(ref('delivery'), ref(35))
+    expect(delivery.days.value[0]?.suggestions[0]).toBe('11:00')
+    expect(delivery.days.value.at(-1)?.key).toBe('2026-12-17')
+    expect(delivery.isAvailable('2026-12-18T12:00:00')).toBe(false)
+  })
+
   it('removes all availability while intake is paused', () => {
     branch.activeBranch.branch_info.intake.mode = 'paused'
     const result = useOrderTime(ref('delivery'))

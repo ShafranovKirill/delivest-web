@@ -186,6 +186,15 @@ export const useOrderStore = defineStore('order', () => {
         queryClient.invalidateQueries({ queryKey: ACTIVE_ORDERS_KEY })
         queryClient.invalidateQueries({ queryKey: MY_ORDERS_KEY })
       }
+      if (
+        errorCode &&
+        ['preorder_unavailable', 'cook_by_in_past', 'cook_by_outside_hours', 'branch_closed', 'branch_paused'].includes(errorCode)
+      ) {
+        await Promise.all([
+          branchStore.refreshBranches().catch(() => null),
+          cartStore.fetchCart(branchId, true).catch(() => null),
+        ])
+      }
       if (errorCode === 'fulfillment_unavailable') {
         await branchStore.refreshBranches().catch(() => null)
       }

@@ -1,12 +1,7 @@
 import { ref, computed, onMounted, onUnmounted, watch, type Ref } from 'vue'
 import { useBranchStore } from '@/modules/branch/stores/branch.store'
 import type { WorkingHoursMap } from '@/modules/branch/composables/useBranchSchedule'
-import {
-  addDays,
-  hasExplicitIntakeAt,
-  isOpenAt,
-  workWindow,
-} from '@/modules/branch/utils/workWindow'
+import { addDays, workWindow } from '@/modules/branch/utils/workWindow'
 import {
   atMinutes,
   clockMinutes,
@@ -17,6 +12,7 @@ import {
   type WallClock,
 } from '@/modules/branch/utils/zonedTime'
 import { intlLocale, t } from '@/i18n'
+import { mergeOrderWindows, orderTimeTimeline } from '@/modules/order/utils/orderTimeTimeline'
 
 export type Fulfillment = 'delivery' | 'pickup' | 'dine_in'
 
@@ -40,10 +36,6 @@ function time(clock: WallClock): string {
   return `${String(clock.hour).padStart(2, '0')}:${String(clock.minute).padStart(2, '0')}`
 }
 
-function minuteCeiling(clock: WallClock): number {
-  return clockMinutes(clock) + (clock.second > 0 ? 1 : 0)
-}
-
 export function useOrderTime(
   fulfillment: Ref<Fulfillment>,
   zoneMinutes: Ref<number | null> = ref(null),
@@ -51,14 +43,15 @@ export function useOrderTime(
 ) {
   const branchStore = useBranchStore()
   const timezone = computed(() => branchStore.activeBranch?.branch_info?.timezone ?? null)
-  const now = ref<WallClock>(wallClock(timezone.value))
+  const instant = ref(new Date())
+  const now = computed(() => wallClock(timezone.value, instant.value))
   let timer: ReturnType<typeof setInterval> | undefined
 
   onMounted(() => {
-    timer = setInterval(() => (now.value = wallClock(timezone.value)), 30_000)
+    timer = setInterval(() => (instant.value = new Date()), 30_000)
   })
   onUnmounted(() => clearInterval(timer))
-  watch(timezone, (zone) => (now.value = wallClock(zone)))
+  watch(timezone, () => (instant.value = new Date()))
 
   const deliveryMinutes = computed(() => {
     const info = branchStore.activeBranch?.branch_info
@@ -97,7 +90,10 @@ export function useOrderTime(
     return hours as unknown as WorkingHoursMap
   })
 
-  const isPaused = computed(() => branchStore.activeBranch?.branch_info?.intake?.mode === 'paused')
+  const isPaused = computed(() => {
+    const info = branchStore.activeBranch?.branch_info
+    return info?.intake?.mode === 'paused' || info?.maintenance?.enabled === true
+  })
   const preorderEnabled = computed(
     () => branchStore.activeBranch?.branch_info?.preorder_enabled !== false,
   )
@@ -118,58 +114,42 @@ export function useOrderTime(
     return formatClock(day, intlLocale(), { weekday: 'short', day: 'numeric', month: 'short' })
   }
 
-  // Each entry is a half-open interval of branch-local, whole-minute timestamps.
-  const intervals = computed(() => {
-    if (isPaused.value) return []
-    const earliest = minuteCeiling(now.value) + leadMinutes.value
-    if (!workingHours.value && !specialHours.value) {
-      return [
-        {
-          start: earliest,
-          end: clockMinutes(atMinutes(addDays(now.value, Math.max(2, preorderDays.value) + 1), 0)),
-        },
-      ]
-    }
-    const result: Array<{ start: number; end: number }> = []
-
-    // Yesterday may still be open after midnight; the third day may contain
-    // hours carried over from the previous night.
+  const timeline = computed(() => {
+    const zone = timezone.value
+    return orderTimeTimeline((date) => clockMinutes(wallClock(zone, date)))
+  })
+  const windows = computed(() => {
+    const result: Array<{ start: number; end: number; explicit: boolean }> = []
+    if (isPaused.value) return result
     for (let offset = -1; offset <= Math.max(2, preorderDays.value); offset++) {
       const day = addDays(now.value, offset)
       const window = workWindow(workingHours.value, day, DAY_MINUTES, specialHours.value, 'intake')
       if (!window) continue
-      // A default 24/7 day is a continuation, not a fresh opening.
-      const opensToday = workingHours.value || specialHours.value?.[isoDate(day)]
-      const start = Math.max(
-        earliest,
-        clockMinutes(window.open) + (opensToday ? leadMinutes.value : 0),
-      )
-      const end = clockMinutes(window.close)
-      if (start < end) result.push({ start, end })
+      const start = timeline.value.boundary(clockMinutes(window.open))
+      const end = timeline.value.boundary(clockMinutes(window.close))
+      if (start < end) result.push({ start, end, explicit: window.explicitCutoff === true })
     }
     return result
   })
 
-  const openNow = computed(
-    () => !isPaused.value && isOpenAt(workingHours.value, now.value, specialHours.value, 'intake'),
+  const utcMinute = computed(() => instant.value.getTime() / 60_000)
+  const earliest = computed(() => Math.ceil(utcMinute.value) + leadMinutes.value)
+  const mergedWindows = computed(() => mergeOrderWindows(windows.value))
+  const currentWindow = computed(() =>
+    mergedWindows.value.find(({ start, end }) => start <= utcMinute.value && utcMinute.value < end),
   )
-
+  const intervals = computed(() =>
+    mergedWindows.value.map(({ start, end }) => ({
+      start: Math.max(earliest.value, start + leadMinutes.value),
+      end,
+    })),
+  )
   const days = computed<SlotDay[]>(() => {
-    if (!preorderEnabled.value || (!preorderWhenClosed.value && !openNow.value)) return []
+    if (!preorderEnabled.value || (!preorderWhenClosed.value && !currentWindow.value)) return []
     return Array.from({ length: preorderDays.value + 1 }, (_, offset) => {
       const day = addDays(now.value, offset)
       const dayStart = clockMinutes(atMinutes(day, 0))
-      const dayEnd = dayStart + DAY_MINUTES
-      const merged: Array<{ start: number; end: number }> = []
-
-      for (const interval of intervals.value) {
-        const start = Math.max(interval.start, dayStart)
-        const end = Math.min(interval.end, dayEnd)
-        if (start >= end) continue
-        const previous = merged[merged.length - 1]
-        if (previous && start <= previous.end) previous.end = Math.max(previous.end, end)
-        else merged.push({ start, end })
-      }
+      const merged = timeline.value.selectableRanges(dayStart, intervals.value)
 
       const ranges = merged.map(({ start, end }) => ({
         start: time(fromClockMinutes(start)),
@@ -197,23 +177,21 @@ export function useOrderTime(
   })
 
   const explicitIntakeOpen = computed(() =>
-    hasExplicitIntakeAt(workingHours.value, now.value, specialHours.value),
+    windows.value.some(({ start, end, explicit }) =>
+      explicit && start <= utcMinute.value && utcMinute.value < end,
+    ),
   )
-  const etaMinute = computed(() => minuteCeiling(now.value) + leadMinutes.value)
-  const asapAvailable = computed(
-    () =>
-      openNow.value &&
-      (explicitIntakeOpen.value ||
-        intervals.value.some(
-          ({ start, end }) => start <= etaMinute.value && etaMinute.value < end,
-        )),
+  const asapAvailable = computed(() =>
+    !!currentWindow.value && (explicitIntakeOpen.value || earliest.value < currentWindow.value.end),
   )
   const asapLabel = computed(() => {
-    const eta = etaMinute.value
-    const rounded = Math.ceil(eta / 10) * 10
-    const inSameWindow = intervals.value.some(({ start, end }) => start <= eta && rounded < end)
+    const eta = wallClock(timezone.value, new Date(earliest.value * 60_000))
+    const localMinute = clockMinutes(eta)
+    const rounded = earliest.value + Math.ceil(localMinute / 10) * 10 - localMinute
+    const canRound = explicitIntakeOpen.value ||
+      (currentWindow.value && rounded < currentWindow.value.end)
     return t('order.timeSelect.asapEta', {
-      time: time(fromClockMinutes(explicitIntakeOpen.value || inSameWindow ? rounded : eta)),
+      time: time(canRound ? wallClock(timezone.value, new Date(rounded * 60_000)) : eta),
     })
   })
 
