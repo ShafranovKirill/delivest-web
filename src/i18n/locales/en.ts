@@ -460,6 +460,8 @@ export const en: typeof ru = {
     },
     more: 'More',
     addToCart: 'Add to cart for {price}',
+    decreaseQuantity: 'Decrease quantity: {product}',
+    increaseQuantity: 'Increase quantity: {product}',
     configureCombo: 'Build a combo',
     requiredComboGroup: '· required',
     optionalComboGroup: '· optional',

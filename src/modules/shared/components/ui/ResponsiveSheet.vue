@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 import Dialog from 'primevue/dialog'
 import { useI18n } from 'vue-i18n'
 import { useViewportStore } from '@/modules/shared/stores/viewport.store'
@@ -13,6 +13,7 @@ const props = withDefaults(
     sheetPt?: Record<string, { class?: string }>
     sheetWhen?: boolean
     dismissableMask?: boolean
+    focusReturn?: () => HTMLElement | null
   }>(),
   {
     desktopClass: 'w-[min(92vw,420px)]',
@@ -60,6 +61,77 @@ const dialogPt = computed(() => {
     },
   }
 })
+
+const handle = ref<HTMLButtonElement | null>(null)
+let returnTarget: HTMLElement | null = null
+
+function topMobileDialog() {
+  const dialog = handle.value?.closest<HTMLElement>('[role="dialog"]')
+  const dialogs = Array.from(document.querySelectorAll<HTMLElement>('[role="dialog"][aria-modal="true"]'))
+    .filter((element) => element.getClientRects().length && !element.classList.contains('p-dialog-leave-active'))
+  return visible.value && mobile.value && dialog === dialogs.at(-1) ? dialog : null
+}
+
+function keepTabInSheet(event: KeyboardEvent) {
+  if (event.key !== 'Tab' || event.defaultPrevented) return
+  const dialog = topMobileDialog()
+  if (!dialog) return
+
+  const focusable = Array.from(dialog.querySelectorAll<HTMLElement>(
+    'button, a[href], input, select, textarea, [tabindex], [contenteditable="true"]',
+  )).filter((element) =>
+    element.tabIndex >= 0 &&
+    !element.matches(':disabled, [data-p-hidden-focusable]') &&
+    !element.closest('[inert], [hidden]') &&
+    element.getClientRects().length > 0 &&
+    getComputedStyle(element).visibility === 'visible',
+  )
+  const active = document.activeElement
+  const first = focusable[0]
+  const last = focusable.at(-1)
+  if (first && last && (
+    !focusable.includes(active as HTMLElement) || (event.shiftKey ? active === first : active === last)
+  )) {
+    event.preventDefault()
+    ;(event.shiftKey ? last : first).focus()
+  }
+}
+
+function onSheetKeydown(event: KeyboardEvent) {
+  if (event.key !== 'Escape' || event.isComposing || event.defaultPrevented || !topMobileDialog())
+    return
+  event.preventDefault()
+  event.stopPropagation()
+  visible.value = false
+}
+
+function onSheetShow() {
+  returnTarget = document.activeElement instanceof HTMLElement ? document.activeElement : null
+  document.addEventListener('keydown', keepTabInSheet, true)
+  void nextTick(() => {
+    const dialog = topMobileDialog()
+    if (dialog && !dialog.contains(document.activeElement))
+      (dialog.querySelector<HTMLElement>('[autofocus]') ?? handle.value)?.focus({ preventScroll: true })
+  })
+}
+
+function removeTabListener() {
+  document.removeEventListener('keydown', keepTabInSheet, true)
+}
+
+function onSheetAfterHide() {
+  clearClosingRoot()
+  if (visible.value) return
+  removeTabListener()
+  if (document.activeElement === document.body) {
+    const target = returnTarget?.isConnected && returnTarget !== document.body
+      ? returnTarget : props.focusReturn?.()
+    target?.focus({ preventScroll: true })
+  }
+  returnTarget = null
+}
+
+onBeforeUnmount(removeTabListener)
 
 let pointerId: number | null = null
 let startY = 0
@@ -131,15 +203,19 @@ function onHandleClick(event: MouseEvent) {
     modal
     :dismissable-mask="dismissableMask"
     :closable="!mobile"
+    :close-on-escape="!mobile"
     :draggable="false"
     :position="mobile ? 'bottom' : 'center'"
     :class="dialogClass"
     :pt="dialogPt"
-    @after-hide="clearClosingRoot"
+    @show="onSheetShow"
+    @after-hide="onSheetAfterHide"
+    @keydown="onSheetKeydown"
   >
     <template v-if="$slots.header" #header><slot name="header" /></template>
     <button
       v-if="mobile"
+      ref="handle"
       type="button"
       :aria-label="t('common.close')"
       class="absolute top-0 left-1/2 z-20 h-8 w-24 -translate-x-1/2 cursor-grab touch-none rounded-full before:absolute before:top-3.5 before:left-1/2 before:h-1 before:w-10 before:-translate-x-1/2 before:rounded-full before:bg-gray-400"

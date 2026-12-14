@@ -461,6 +461,8 @@ export const ru = {
     },
     more: 'Ещё',
     addToCart: 'В корзину за {price}',
+    decreaseQuantity: 'Уменьшить количество: {product}',
+    increaseQuantity: 'Увеличить количество: {product}',
     configureCombo: 'Собрать комбо',
     requiredComboGroup: '· обязательно',
     optionalComboGroup: '· по желанию',

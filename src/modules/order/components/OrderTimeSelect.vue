@@ -16,6 +16,7 @@ const { t } = useI18n()
 const { days, asapAvailable, asapLabel, leadMinutes, isAvailable, fallback, selectedLabel: scheduledLabel } =
   props.orderTime
 
+const trigger = ref<HTMLButtonElement | null>(null)
 const isDialogOpen = ref(false)
 const draftMode = ref<'asap' | 'chosen'>('asap')
 const draftDay = ref<string | null>(null)
@@ -204,6 +205,7 @@ function confirm() {
       </p>
       <button
         v-if="hasChoices"
+        ref="trigger"
         type="button"
         class="mt-3 min-h-11 rounded-xl bg-amber-900 px-4 py-2 font-semibold text-white transition-colors hover:bg-amber-800 focus-visible:outline-2 focus-visible:outline-primary"
         data-testid="order-time-preorder-action"
@@ -223,6 +225,7 @@ function confirm() {
 
     <button
       v-if="!needsSelection"
+      ref="trigger"
       type="button"
       class="flex w-full cursor-pointer items-center gap-2.5 rounded-2xl bg-gray-100 px-4 py-3 text-left transition-colors hover:bg-gray-200/70 focus-visible:outline-2 focus-visible:outline-primary"
       :aria-label="hasSlots ? `${caption}: ${selectedLabel}. ${changeLabel}` : selectedLabel"
@@ -260,6 +263,7 @@ function confirm() {
 
     <ResponsiveSheet
       v-model:visible="isDialogOpen"
+      :focus-return="() => trigger"
       :aria-label="t(fulfillment === 'delivery' ? 'order.timeSelect.dialogDelivery' : 'order.timeSelect.dialogPickup')"
       desktop-class="w-[min(92vw,440px)]"
     >
