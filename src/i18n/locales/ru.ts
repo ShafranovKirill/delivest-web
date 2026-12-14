@@ -175,6 +175,13 @@ export const ru = {
       cook_by_outside_hours: 'Выберите время в часы работы филиала',
       delivery_no_coordinates: 'Уточните адрес доставки на карте',
       incomplete_delivery_address: 'Укажите улицу и номер дома',
+      promo_certificate_invalid:
+        'Сертификат не найден или недействителен. Удалите промокод или введите другой.',
+      promo_certificate_changed:
+        'Условия сертификата изменились. Удалите промокод или введите другой.',
+      promo_certificate_unavailable: 'Не удалось проверить сертификат. Повторите попытку позже.',
+      promo_certificate_incompatible:
+        'Сертификат нельзя применить к этому заказу. Измените корзину или удалите промокод.',
       promo_unavailable: 'Акция только что закончилась. Корзина пересчитана',
       promo_not_found: 'Промокод не найден',
       promo_inactive: 'Промокод сейчас не действует',

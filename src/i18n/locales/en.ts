@@ -174,6 +174,13 @@ export const en: typeof ru = {
       cook_by_outside_hours: 'Choose a time during the branch’s opening hours',
       delivery_no_coordinates: 'Pick the delivery address on the map',
       incomplete_delivery_address: 'Enter the street and house number',
+      promo_certificate_invalid:
+        'Certificate not found or invalid. Remove the promo code or try another one.',
+      promo_certificate_changed:
+        'Certificate terms have changed. Remove the promo code or try another one.',
+      promo_certificate_unavailable: 'Unable to verify the certificate. Please try again later.',
+      promo_certificate_incompatible:
+        'This order is not eligible for the certificate. Change your cart or remove the promo code.',
       promo_unavailable: 'The promotion has just ended. The cart has been recalculated',
       promo_not_found: 'Promo code not found',
       promo_inactive: 'This promo code is not active right now',
