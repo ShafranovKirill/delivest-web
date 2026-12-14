@@ -77,10 +77,18 @@ function topMobileDialog() {
   return visible.value && mobile.value && dialog === dialogs.at(-1) ? dialog : null
 }
 
-function keepTabInSheet(event: KeyboardEvent) {
-  if (event.key !== 'Tab' || event.defaultPrevented) return
+function onSheetKeydown(event: KeyboardEvent) {
+  if ((event.key !== 'Tab' && event.key !== 'Escape') || event.defaultPrevented) return
   const dialog = topMobileDialog()
   if (!dialog) return
+
+  if (event.key === 'Escape') {
+    if (event.isComposing) return
+    event.preventDefault()
+    event.stopPropagation()
+    visible.value = false
+    return
+  }
 
   const focusable = Array.from(
     dialog.querySelectorAll<HTMLElement>(
@@ -108,17 +116,9 @@ function keepTabInSheet(event: KeyboardEvent) {
   }
 }
 
-function onSheetKeydown(event: KeyboardEvent) {
-  if (event.key !== 'Escape' || event.isComposing || event.defaultPrevented || !topMobileDialog())
-    return
-  event.preventDefault()
-  event.stopPropagation()
-  visible.value = false
-}
-
 function onSheetShow() {
   returnTarget = document.activeElement instanceof HTMLElement ? document.activeElement : null
-  document.addEventListener('keydown', keepTabInSheet, true)
+  document.addEventListener('keydown', onSheetKeydown, true)
   void nextTick(() => {
     const dialog = topMobileDialog()
     if (dialog && !dialog.contains(document.activeElement))
@@ -128,14 +128,14 @@ function onSheetShow() {
   })
 }
 
-function removeTabListener() {
-  document.removeEventListener('keydown', keepTabInSheet, true)
+function removeKeydownListener() {
+  document.removeEventListener('keydown', onSheetKeydown, true)
 }
 
 function onSheetAfterHide() {
   clearClosingRoot()
   if (visible.value) return
-  removeTabListener()
+  removeKeydownListener()
   if (document.activeElement === document.body) {
     const target =
       returnTarget?.isConnected && returnTarget !== document.body
@@ -146,7 +146,7 @@ function onSheetAfterHide() {
   returnTarget = null
 }
 
-onBeforeUnmount(removeTabListener)
+onBeforeUnmount(removeKeydownListener)
 
 let pointerId: number | null = null
 let startY = 0
@@ -225,7 +225,6 @@ function onHandleClick(event: MouseEvent) {
     :pt="dialogPt"
     @show="onSheetShow"
     @after-hide="onSheetAfterHide"
-    @keydown="onSheetKeydown"
   >
     <template v-if="$slots.header" #header><slot name="header" /></template>
     <button
