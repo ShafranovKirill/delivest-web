@@ -41,6 +41,21 @@ export const useOrderStore = defineStore('order', () => {
   const context = () => `${branchStore.activeBranch?.id ?? ''}:${authStore.sessionEpoch}`
   watch(context, () => resetOrderState(), { flush: 'sync' })
 
+  const notifiedCancellations = new Set<string>()
+
+  function consumeCancellationError(
+    order: Pick<Order, 'id' | 'status' | 'cancellation_error_code'>,
+  ) {
+    if (
+      order.status !== 'cancelled' ||
+      order.cancellation_error_code !== 'promo_certificate_invalid' ||
+      notifiedCancellations.has(order.id)
+    )
+      return
+    notifiedCancellations.add(order.id)
+    return order.cancellation_error_code
+  }
+
   function handleStepChange(step: string | number) {
     const numericStep = Number(step)
 
@@ -195,6 +210,7 @@ export const useOrderStore = defineStore('order', () => {
     activeStep,
     createdOrderId,
     errorMessage,
+    consumeCancellationError,
     handleStepChange,
     resetOrderState,
     clearCreatedOrder,

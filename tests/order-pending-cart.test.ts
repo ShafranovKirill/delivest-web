@@ -59,3 +59,17 @@ describe('pending order cart lifecycle', () => {
     expect(fetchCart).toHaveBeenCalledWith('branch-a', true)
   })
 })
+
+it('reports a rejected certificate once per cancelled order across repeated responses', () => {
+  const store = useOrderStore()
+  const rejected = {
+    id: 'a',
+    status: 'cancelled',
+    cancellation_error_code: 'promo_certificate_invalid',
+  } as const
+  expect(store.consumeCancellationError({ ...rejected, status: 'created' })).toBeUndefined()
+  expect(store.consumeCancellationError({ id: 'a', status: 'cancelled' })).toBeUndefined()
+  expect(store.consumeCancellationError(rejected)).toBe('promo_certificate_invalid')
+  expect(store.consumeCancellationError({ ...rejected })).toBeUndefined()
+  expect(store.consumeCancellationError({ ...rejected, id: 'b' })).toBe('promo_certificate_invalid')
+})

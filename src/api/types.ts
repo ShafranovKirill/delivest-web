@@ -2164,6 +2164,8 @@ export interface components {
          * @example 7b45ded3-881e-4270-bc93-0ad6a904ec53
          */
         branch_id: string
+        /** @enum {string} */
+        cancellation_error_code?: 'promo_certificate_invalid'
         /**
          * Format: uuid
          * @example 8f3b2c10-91ab-4cd2-81e2-123456789abc
@@ -2819,6 +2821,8 @@ export interface components {
       branch_id: string
       /** @description Клиент ещё может отменить заказ сам */
       can_cancel?: boolean
+      /** @enum {string} */
+      cancellation_error_code?: 'promo_certificate_invalid'
       comment?: string | null
       /** Format: date_time */
       cook_by?: string | null
