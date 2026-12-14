@@ -41,7 +41,9 @@ describe('checkout chunk recovery', () => {
     expect(offline.replace).not.toHaveBeenCalled()
 
     const online = browserFixture()
-    expect(recoverCheckoutChunk(new Error('order submission failed'), target, online.browser)).toBe(false)
+    expect(recoverCheckoutChunk(new Error('order submission failed'), target, online.browser)).toBe(
+      false,
+    )
     expect(online.replace).not.toHaveBeenCalled()
   })
 

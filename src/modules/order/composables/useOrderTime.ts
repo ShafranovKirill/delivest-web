@@ -177,19 +177,21 @@ export function useOrderTime(
   })
 
   const explicitIntakeOpen = computed(() =>
-    windows.value.some(({ start, end, explicit }) =>
-      explicit && start <= utcMinute.value && utcMinute.value < end,
+    windows.value.some(
+      ({ start, end, explicit }) => explicit && start <= utcMinute.value && utcMinute.value < end,
     ),
   )
-  const asapAvailable = computed(() =>
-    !!currentWindow.value && (explicitIntakeOpen.value || earliest.value < currentWindow.value.end),
+  const asapAvailable = computed(
+    () =>
+      !!currentWindow.value &&
+      (explicitIntakeOpen.value || earliest.value < currentWindow.value.end),
   )
   const asapLabel = computed(() => {
     const eta = wallClock(timezone.value, new Date(earliest.value * 60_000))
     const localMinute = clockMinutes(eta)
     const rounded = earliest.value + Math.ceil(localMinute / 10) * 10 - localMinute
-    const canRound = explicitIntakeOpen.value ||
-      (currentWindow.value && rounded < currentWindow.value.end)
+    const canRound =
+      explicitIntakeOpen.value || (currentWindow.value && rounded < currentWindow.value.end)
     return t('order.timeSelect.asapEta', {
       time: time(canRound ? wallClock(timezone.value, new Date(rounded * 60_000)) : eta),
     })

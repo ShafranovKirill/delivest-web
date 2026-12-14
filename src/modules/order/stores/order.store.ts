@@ -188,7 +188,13 @@ export const useOrderStore = defineStore('order', () => {
       }
       if (
         errorCode &&
-        ['preorder_unavailable', 'cook_by_in_past', 'cook_by_outside_hours', 'branch_closed', 'branch_paused'].includes(errorCode)
+        [
+          'preorder_unavailable',
+          'cook_by_in_past',
+          'cook_by_outside_hours',
+          'branch_closed',
+          'branch_paused',
+        ].includes(errorCode)
       ) {
         await Promise.all([
           branchStore.refreshBranches().catch(() => null),

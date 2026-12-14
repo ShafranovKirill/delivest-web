@@ -67,8 +67,12 @@ let returnTarget: HTMLElement | null = null
 
 function topMobileDialog() {
   const dialog = handle.value?.closest<HTMLElement>('[role="dialog"]')
-  const dialogs = Array.from(document.querySelectorAll<HTMLElement>('[role="dialog"][aria-modal="true"]'))
-    .filter((element) => element.getClientRects().length && !element.classList.contains('p-dialog-leave-active'))
+  const dialogs = Array.from(
+    document.querySelectorAll<HTMLElement>('[role="dialog"][aria-modal="true"]'),
+  ).filter(
+    (element) =>
+      element.getClientRects().length && !element.classList.contains('p-dialog-leave-active'),
+  )
   return visible.value && mobile.value && dialog === dialogs.at(-1) ? dialog : null
 }
 
@@ -77,21 +81,27 @@ function keepTabInSheet(event: KeyboardEvent) {
   const dialog = topMobileDialog()
   if (!dialog) return
 
-  const focusable = Array.from(dialog.querySelectorAll<HTMLElement>(
-    'button, a[href], input, select, textarea, [tabindex], [contenteditable="true"]',
-  )).filter((element) =>
-    element.tabIndex >= 0 &&
-    !element.matches(':disabled, [data-p-hidden-focusable]') &&
-    !element.closest('[inert], [hidden]') &&
-    element.getClientRects().length > 0 &&
-    getComputedStyle(element).visibility === 'visible',
+  const focusable = Array.from(
+    dialog.querySelectorAll<HTMLElement>(
+      'button, a[href], input, select, textarea, [tabindex], [contenteditable="true"]',
+    ),
+  ).filter(
+    (element) =>
+      element.tabIndex >= 0 &&
+      !element.matches(':disabled, [data-p-hidden-focusable]') &&
+      !element.closest('[inert], [hidden]') &&
+      element.getClientRects().length > 0 &&
+      getComputedStyle(element).visibility === 'visible',
   )
   const active = document.activeElement
   const first = focusable[0]
   const last = focusable.at(-1)
-  if (first && last && (
-    !focusable.includes(active as HTMLElement) || (event.shiftKey ? active === first : active === last)
-  )) {
+  if (
+    first &&
+    last &&
+    (!focusable.includes(active as HTMLElement) ||
+      (event.shiftKey ? active === first : active === last))
+  ) {
     event.preventDefault()
     ;(event.shiftKey ? last : first).focus()
   }
@@ -111,7 +121,9 @@ function onSheetShow() {
   void nextTick(() => {
     const dialog = topMobileDialog()
     if (dialog && !dialog.contains(document.activeElement))
-      (dialog.querySelector<HTMLElement>('[autofocus]') ?? handle.value)?.focus({ preventScroll: true })
+      (dialog.querySelector<HTMLElement>('[autofocus]') ?? handle.value)?.focus({
+        preventScroll: true,
+      })
   })
 }
 
@@ -124,8 +136,10 @@ function onSheetAfterHide() {
   if (visible.value) return
   removeTabListener()
   if (document.activeElement === document.body) {
-    const target = returnTarget?.isConnected && returnTarget !== document.body
-      ? returnTarget : props.focusReturn?.()
+    const target =
+      returnTarget?.isConnected && returnTarget !== document.body
+        ? returnTarget
+        : props.focusReturn?.()
     target?.focus({ preventScroll: true })
   }
   returnTarget = null

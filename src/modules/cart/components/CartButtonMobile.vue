@@ -24,6 +24,8 @@ const formattedTotal = computed(() => {
     @click="openCartModal"
   >
     <CartBasketIcon class="size-8 shrink-0 -translate-y-[1px]" />
-    <span class="font-sans text-[18px] font-bold tabular-nums whitespace-nowrap">{{ formattedTotal }}</span>
+    <span class="font-sans text-[18px] font-bold tabular-nums whitespace-nowrap">{{
+      formattedTotal
+    }}</span>
   </Button>
 </template>

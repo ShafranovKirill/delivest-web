@@ -3,11 +3,7 @@ const importFailure =
   /failed to fetch dynamically imported module|error loading dynamically imported module|importing a module script failed|unable to preload css/i
 
 export function recoverCheckoutChunk(error: unknown, href: string, browser: Window = window) {
-  if (
-    !browser.navigator.onLine ||
-    !(error instanceof Error) ||
-    !importFailure.test(error.message)
-  )
+  if (!browser.navigator.onLine || !(error instanceof Error) || !importFailure.test(error.message))
     return false
 
   try {
