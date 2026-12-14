@@ -172,6 +172,7 @@ export const en: typeof ru = {
       branch_closed: 'The branch is closed. Choose another time or branch',
       cook_by_in_past: 'Choose an order time in the future',
       cook_by_outside_hours: 'Choose a time during the branch’s opening hours',
+      preorder_unavailable: 'Preorder is unavailable for this time. Choose another time or branch',
       delivery_no_coordinates: 'Pick the delivery address on the map',
       incomplete_delivery_address: 'Enter the street and house number',
       promo_certificate_invalid:
@@ -648,9 +649,9 @@ export const en: typeof ru = {
     form: {
       backToCart: 'Back to cart',
       closed: {
-        today: 'The place opens today at {time}. Place a scheduled order',
-        tomorrow: 'The place opens tomorrow at {time}. Place a scheduled order',
-        later: 'The place opens {day} at {time}. Place a scheduled order',
+        today: 'The place opens today at {time}',
+        tomorrow: 'The place opens tomorrow at {time}',
+        later: 'The place opens {day} at {time}',
       },
       itemsSubtotal: 'Items',
       orderTotal: 'Total to pay',
@@ -729,7 +730,13 @@ export const en: typeof ru = {
       closedNow: 'Closed now — we will cook by the chosen time',
       deliveryLead: 'Delivery takes about {minutes} min',
       pickupLead: 'Cooking takes about {minutes} min',
-      noSlots: 'No free time in the coming days.',
+      noSlots: 'No order times are available right now.',
+      asapUnavailable: 'ASAP ordering is unavailable right now',
+      selectionExpired: 'Please confirm your order time again',
+      choosePreorderHint: 'Earliest available preorder time: {time}.',
+      placePreorder: 'Place a preorder',
+      choosePreorder: 'Choose a preorder time',
+      chooseTime: 'Choose an order time',
     },
     success: {
       title: 'Order created',

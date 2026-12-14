@@ -2744,6 +2744,7 @@ export interface components {
         | 'branch_closed'
         | 'cook_by_in_past'
         | 'cook_by_outside_hours'
+        | 'preorder_unavailable'
         | 'fulfillment_unavailable'
         | 'delivery_no_coordinates'
         | 'incomplete_delivery_address'
@@ -3024,6 +3025,9 @@ export interface components {
       phone_number?: string | null
       /** Format: float */
       manual_rating?: number | null
+      preorder_enabled?: boolean
+      preorder_when_closed?: boolean
+      preorder_days?: number
       /** @description Включённые способы получения заказа */
       fulfillment_methods?: ('delivery' | 'pickup' | 'dine_in')[]
       /** @enum {string} */
@@ -5249,6 +5253,9 @@ export interface operations {
                  * @example Тюмень
                  */
                 city?: string | null
+                preorder_enabled?: boolean
+                preorder_when_closed?: boolean
+                preorder_days?: number
                 /** @description Включённые способы получения заказа */
                 fulfillment_methods?: ('delivery' | 'pickup' | 'dine_in')[]
                 /** @description Режим приёма: normal, load (добавка к времени) или paused (заказы закрыты) */

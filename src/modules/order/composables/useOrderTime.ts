@@ -98,6 +98,18 @@ export function useOrderTime(
   })
 
   const isPaused = computed(() => branchStore.activeBranch?.branch_info?.intake?.mode === 'paused')
+  const preorderEnabled = computed(
+    () => branchStore.activeBranch?.branch_info?.preorder_enabled !== false,
+  )
+  const preorderWhenClosed = computed(
+    () => branchStore.activeBranch?.branch_info?.preorder_when_closed !== false,
+  )
+  const preorderDays = computed(() => {
+    const value = branchStore.activeBranch?.branch_info?.preorder_days
+    return typeof value === 'number' && Number.isInteger(value)
+      ? Math.min(30, Math.max(0, value))
+      : 2
+  })
 
   function dayLabel(day: WallClock, offset: number): string {
     if (offset === 0) return t('order.timeSelect.today')
@@ -111,13 +123,18 @@ export function useOrderTime(
     if (isPaused.value) return []
     const earliest = minuteCeiling(now.value) + leadMinutes.value
     if (!workingHours.value && !specialHours.value) {
-      return [{ start: earliest, end: clockMinutes(atMinutes(addDays(now.value, 3), 0)) }]
+      return [
+        {
+          start: earliest,
+          end: clockMinutes(atMinutes(addDays(now.value, Math.max(2, preorderDays.value) + 1), 0)),
+        },
+      ]
     }
     const result: Array<{ start: number; end: number }> = []
 
     // Yesterday may still be open after midnight; the third day may contain
     // hours carried over from the previous night.
-    for (let offset = -1; offset <= 2; offset++) {
+    for (let offset = -1; offset <= Math.max(2, preorderDays.value); offset++) {
       const day = addDays(now.value, offset)
       const window = workWindow(workingHours.value, day, DAY_MINUTES, specialHours.value, 'intake')
       if (!window) continue
@@ -133,8 +150,13 @@ export function useOrderTime(
     return result
   })
 
+  const openNow = computed(
+    () => !isPaused.value && isOpenAt(workingHours.value, now.value, specialHours.value, 'intake'),
+  )
+
   const days = computed<SlotDay[]>(() => {
-    return [0, 1, 2].map((offset) => {
+    if (!preorderEnabled.value || (!preorderWhenClosed.value && !openNow.value)) return []
+    return Array.from({ length: preorderDays.value + 1 }, (_, offset) => {
       const day = addDays(now.value, offset)
       const dayStart = clockMinutes(atMinutes(day, 0))
       const dayEnd = dayStart + DAY_MINUTES
@@ -174,9 +196,6 @@ export function useOrderTime(
     })
   })
 
-  const openNow = computed(
-    () => !isPaused.value && isOpenAt(workingHours.value, now.value, specialHours.value, 'intake'),
-  )
   const explicitIntakeOpen = computed(() =>
     hasExplicitIntakeAt(workingHours.value, now.value, specialHours.value),
   )

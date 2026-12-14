@@ -1,5 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { reactive, ref } from 'vue'
+import { createSSRApp, reactive, ref } from 'vue'
+import { renderToString } from 'vue/server-renderer'
+import OrderTimeSelect from '@/modules/order/components/OrderTimeSelect.vue'
 import { useOrderTime } from '@/modules/order/composables/useOrderTime'
 
 type Schedule = {
@@ -21,6 +23,9 @@ const branch = reactive<{
       working_hours: Record<string, Schedule> | null
       special_hours: Record<string, Schedule> | null
       intake: { mode: string; extra_minutes?: number }
+      preorder_enabled?: boolean
+      preorder_when_closed?: boolean
+      preorder_days?: number
     }
   }
 }>({
@@ -34,6 +39,13 @@ const branch = reactive<{
     },
   },
 })
+
+vi.mock('@/modules/shared/components/ui/ResponsiveSheet.vue', () => ({
+  default: { render: () => null },
+}))
+vi.mock('vue-i18n', () => ({
+  useI18n: () => ({ t: (key: string, params?: { time: string }) => params?.time ?? key }),
+}))
 
 vi.mock('@/modules/branch/stores/branch.store', () => ({ useBranchStore: () => branch }))
 vi.mock('@/i18n', () => ({
@@ -60,6 +72,9 @@ beforeEach(() => {
   branch.activeBranch.branch_info.working_hours = null
   branch.activeBranch.branch_info.special_hours = null
   branch.activeBranch.branch_info.intake.mode = 'open'
+  branch.activeBranch.branch_info.preorder_enabled = undefined
+  branch.activeBranch.branch_info.preorder_when_closed = undefined
+  branch.activeBranch.branch_info.preorder_days = undefined
 })
 afterEach(() => vi.useRealTimers())
 
@@ -217,5 +232,82 @@ describe('useOrderTime', () => {
     expect(result.asapAvailable.value).toBe(false)
     expect(result.isAvailable(null)).toBe(false)
     expect(result.fallback()).toBeNull()
+  })
+
+  it('keeps ASAP independent when preorders are disabled', () => {
+    branch.activeBranch.branch_info.preorder_enabled = false
+    const result = useOrderTime(ref('delivery'))
+    expect(result.days.value).toEqual([])
+    expect(result.asapAvailable.value).toBe(true)
+    expect(result.isAvailable(null)).toBe(true)
+    expect(result.isAvailable('2026-11-16T11:00:00')).toBe(false)
+  })
+
+  it('hides preorders while intake is closed when the setting is off', () => {
+    branch.activeBranch.branch_info.preorder_when_closed = false
+    branch.activeBranch.branch_info.working_hours = {
+      monday: open('11:00', '20:00'),
+      tuesday: open('11:00', '20:00'),
+    }
+    const result = useOrderTime(ref('delivery'))
+    expect(result.days.value).toEqual([])
+    expect(result.asapAvailable.value).toBe(false)
+    branch.activeBranch.branch_info.preorder_when_closed = true
+    expect(result.days.value[0]?.ranges).toEqual([{ start: '11:30', end: '19:59' }])
+  })
+
+  it('limits scheduled days ahead without changing ASAP', () => {
+    branch.activeBranch.branch_info.preorder_days = 0
+    const result = useOrderTime(ref('delivery'))
+    expect(result.days.value.map((day) => day.key)).toEqual(['2026-11-16'])
+    expect(result.isAvailable('2026-11-17T12:00:00')).toBe(false)
+    expect(result.asapAvailable.value).toBe(true)
+    branch.activeBranch.branch_info.preorder_days = 4
+    expect(result.days.value.map((day) => day.key)).toHaveLength(5)
+    expect(result.isAvailable('2026-11-20T12:00:00')).toBe(true)
+    expect(result.isAvailable('2026-11-21T12:00:00')).toBe(false)
+  })
+})
+
+describe('checkout time confirmation', () => {
+  async function renderSelection(modelValue: string | null) {
+    const update = vi.fn()
+    const html = await renderToString(
+      createSSRApp(OrderTimeSelect, {
+        fulfillment: 'delivery',
+        orderTime: useOrderTime(ref('delivery')),
+        modelValue,
+        'onUpdate:modelValue': update,
+      }),
+    )
+    expect(update).not.toHaveBeenCalled()
+    return html
+  }
+
+  it('offers the next day without selecting it for the customer', async () => {
+    branch.activeBranch.branch_info.working_hours = {
+      monday: closed,
+      tuesday: open('10:00', '22:00'),
+    }
+    const html = await renderSelection(null)
+    expect(html).toContain('order-time-preorder-action')
+    expect(html).toContain('order.timeSelect.tomorrow, 10:30')
+  })
+
+  it('does not offer a preorder when no times are available', async () => {
+    branch.activeBranch.branch_info.preorder_when_closed = false
+    branch.activeBranch.branch_info.working_hours = {
+      monday: closed,
+      tuesday: open('10:00', '22:00'),
+    }
+    const html = await renderSelection(null)
+    expect(html).toContain('order.timeSelect.noSlots')
+    expect(html).not.toContain('order-time-preorder-action')
+  })
+
+  it('asks for confirmation when a selected time has expired even if ASAP is available', async () => {
+    const html = await renderSelection('2026-11-16T09:00:00')
+    expect(html).toContain('order.timeSelect.selectionExpired')
+    expect(html).toContain('order-time-preorder-action')
   })
 })

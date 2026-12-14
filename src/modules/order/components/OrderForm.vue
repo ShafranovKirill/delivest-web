@@ -165,6 +165,14 @@ const orderTime = useOrderTime(
 )
 
 watch(
+  [() => branchStore.activeBranch?.id, fulfillmentType],
+  ([branchId, type], [previousBranchId, previousType]) => {
+    if ((branchId !== previousBranchId || type !== previousType) && form.cook_by !== null)
+      form.cook_by = ''
+  },
+)
+
+watch(
   authenticatedPhone,
   (phone) => {
     if (phone) form.customer_phone = phone

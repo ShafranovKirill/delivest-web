@@ -173,6 +173,7 @@ export const ru = {
       branch_closed: 'Филиал закрыт. Выберите другое время или филиал',
       cook_by_in_past: 'Выберите время заказа в будущем',
       cook_by_outside_hours: 'Выберите время в часы работы филиала',
+      preorder_unavailable: 'Предзаказ на это время недоступен. Выберите другое время или филиал',
       delivery_no_coordinates: 'Уточните адрес доставки на карте',
       incomplete_delivery_address: 'Укажите улицу и номер дома',
       promo_certificate_invalid:
@@ -648,9 +649,9 @@ export const ru = {
     form: {
       backToCart: 'Назад в корзину',
       closed: {
-        today: 'Заведение откроется сегодня в {time}. Оформите отложенный заказ',
-        tomorrow: 'Заведение откроется завтра в {time}. Оформите отложенный заказ',
-        later: 'Заведение откроется {day} в {time}. Оформите отложенный заказ',
+        today: 'Заведение откроется сегодня в {time}',
+        tomorrow: 'Заведение откроется завтра в {time}',
+        later: 'Заведение откроется {day} в {time}',
       },
       itemsSubtotal: 'Товары',
       orderTotal: 'К оплате',
@@ -729,7 +730,13 @@ export const ru = {
       closedNow: 'Сейчас закрыто — приготовим к выбранному времени',
       deliveryLead: 'Доставка в среднем {minutes} мин',
       pickupLead: 'Готовим в среднем {minutes} мин',
-      noSlots: 'В ближайшие дни нет свободного времени.',
+      noSlots: 'Сейчас нет доступного времени для заказа.',
+      asapUnavailable: 'Сейчас мы не принимаем заказы на ближайшее время',
+      selectionExpired: 'Выбранное время нужно подтвердить заново',
+      choosePreorderHint: 'Ближайшее время для предзаказа — {time}.',
+      placePreorder: 'Оформить предзаказ',
+      choosePreorder: 'Выбрать время предзаказа',
+      chooseTime: 'Выбрать время заказа',
     },
     success: {
       title: 'Заказ оформлен',

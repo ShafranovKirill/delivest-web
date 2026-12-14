@@ -1520,6 +1520,7 @@
               "branch_closed",
               "cook_by_in_past",
               "cook_by_outside_hours",
+              "preorder_unavailable",
               "fulfillment_unavailable",
               "delivery_no_coordinates",
               "incomplete_delivery_address",
@@ -1909,6 +1910,9 @@
           "address": { "example": "ул. Пушкина, д. 10", "nullable": true, "type": "string" },
           "phone_number": { "example": "+79990000000", "nullable": true, "type": "string" },
           "manual_rating": { "format": "float", "nullable": true, "type": "number" },
+          "preorder_enabled": { "type": "boolean" },
+          "preorder_when_closed": { "type": "boolean" },
+          "preorder_days": { "maximum": 30, "minimum": 0, "type": "integer" },
           "fulfillment_methods": {
             "description": "Включённые способы получения заказа",
             "items": { "enum": ["delivery", "pickup", "dine_in"], "type": "string" },
@@ -4993,6 +4997,9 @@
                                 "nullable": true,
                                 "type": "string"
                               },
+                              "preorder_enabled": { "type": "boolean" },
+                              "preorder_when_closed": { "type": "boolean" },
+                              "preorder_days": { "maximum": 30, "minimum": 0, "type": "integer" },
                               "fulfillment_methods": {
                                 "description": "Включённые способы получения заказа",
                                 "items": {
