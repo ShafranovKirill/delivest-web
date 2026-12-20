@@ -35,7 +35,7 @@ const customerLinks = computed(() => [
     </div>
 
     <div class="max-w-5xl mx-auto mt-6 flex justify-center">
-      <PoweredByDelivest />
+      <PoweredByDelivest placement="footer" />
     </div>
   </footer>
 </template>

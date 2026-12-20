@@ -1,12 +1,28 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { useFranchiseStore } from '@/modules/franchise/stores/franchise.store'
 
+const props = defineProps<{ placement: 'sidebar' | 'footer' }>()
 const { t } = useI18n()
+const franchiseStore = useFranchiseStore()
+
+const href = computed(() => {
+  const hostname = window.location.hostname
+  const url = new URL('https://delivest.ru/')
+  url.search = new URLSearchParams({
+    utm_source: hostname,
+    utm_medium: 'referral',
+    utm_campaign: franchiseStore.name.trim() || hostname,
+    utm_content: `delivest_${props.placement}`,
+  }).toString()
+  return url.toString()
+})
 </script>
 
 <template>
   <a
-    href="https://delivest.shafranov.tech"
+    :href="href"
     target="_blank"
     rel="noopener"
     class="group inline-flex items-center gap-2 rounded-full border border-gray-300 py-1 pl-1 pr-3 text-xs text-gray-500 transition-colors hover:border-gray-400 hover:text-gray-700"
