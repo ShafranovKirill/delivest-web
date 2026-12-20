@@ -68,7 +68,7 @@ const settingClass =
         <ThemeToggle labeled :class="settingClass" />
         <LocaleToggle :class="settingClass" />
       </div>
-      <PoweredByDelivest class="w-full justify-center" />
+      <PoweredByDelivest placement="sidebar" class="w-full justify-center" />
     </div>
   </Drawer>
 </template>
