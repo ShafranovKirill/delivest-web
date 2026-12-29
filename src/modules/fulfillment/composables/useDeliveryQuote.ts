@@ -8,6 +8,8 @@ import { DeliveryService } from '../api/delivery.service'
 import type { DeliveryAddress } from '../utils/deliveryAddress'
 import { isComplete, lngLatOf } from '../utils/deliveryAddress'
 
+export const DELIVERY_QUOTE_KEY = 'delivery-quote'
+
 export const useDeliveryQuote = (
   subtotalInput: Ref<number> | (() => number),
   address?: MaybeRefOrGetter<DeliveryAddress | null>,
@@ -31,14 +33,15 @@ export const useDeliveryQuote = (
     ),
   )
 
-  const quoteKey = () => [
-    'delivery-quote',
-    branchId.value,
-    branchStore.requiresCoordinates,
-    branchStore.requiresCoordinates ? (target.value?.latitude ?? null) : null,
-    branchStore.requiresCoordinates ? (target.value?.longitude ?? null) : null,
-    subtotal.value,
-  ] as const
+  const quoteKey = () =>
+    [
+      DELIVERY_QUOTE_KEY,
+      branchId.value,
+      branchStore.requiresCoordinates,
+      branchStore.requiresCoordinates ? (target.value?.latitude ?? null) : null,
+      branchStore.requiresCoordinates ? (target.value?.longitude ?? null) : null,
+      subtotal.value,
+    ] as const
   const query = useQuery({
     queryKey: computed(quoteKey),
     queryFn: ({ queryKey, signal }) => {

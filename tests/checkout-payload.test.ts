@@ -95,6 +95,7 @@ describe('checkout payload', () => {
       cart_id: 'cart',
       cart_revision: 'revision',
       expected_total: 59_000,
+      confirmed_payment_total: 62_000,
       persons: 0,
     })
   })
@@ -118,7 +119,7 @@ describe('checkout payload', () => {
     expect(new Set(Object.values(result.address ?? {}))).toEqual(new Set([null]))
   })
 
-  it('confirms the saved card total including delivery and bonuses alongside the cart total', () => {
+  it('confirms the displayed total for saved cards, new cards, and guests', () => {
     const input = {
       ...snapshot,
       authenticatedPhone: '+79991112233',
@@ -136,11 +137,35 @@ describe('checkout payload', () => {
 
     const newCard = payload({ ...input, savedPayment: { ...input.savedPayment, selectedId: null } })
     expect(newCard).toHaveProperty('save_payment_method', true)
-    expect(newCard).not.toHaveProperty('confirmed_payment_total')
+    expect(newCard).toHaveProperty('confirmed_payment_total', 62_000)
 
     const guest = payload(input, { ...cart, authenticated: false })
     expect(guest).not.toHaveProperty('saved_payment_method_id')
+    expect(guest).toHaveProperty('confirmed_payment_total', 62_000)
   })
+
+  it.each(['cash', 'card_offline', 'online'] as const)(
+    'sends the displayed total for %s payment with operator delivery',
+    (paymentMethod) => {
+      const result = payload(
+        {
+          ...snapshot,
+          draft: {
+            ...snapshot.draft,
+            payment_method: paymentMethod,
+            call_operator_for_address: true,
+          },
+        },
+        { ...cart, authenticated: false },
+      )
+      expect(result).toMatchObject({
+        payment_method: paymentMethod,
+        address_by_operator: true,
+        expected_total: 59_000,
+        confirmed_payment_total: 62_000,
+      })
+    },
+  )
 
   it('checks authentication and the phone before address, fulfillment, and time', () => {
     const invalid = {

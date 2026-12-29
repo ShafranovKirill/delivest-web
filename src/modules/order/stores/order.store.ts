@@ -15,6 +15,7 @@ import { ADDRESSES_KEY } from '@/modules/account/composables/useAddressesQuery'
 import { t } from '@/i18n'
 import { useAuthStore } from '@/modules/auth/stores/auth.store'
 import { useMetrikaAnalytics } from '@/modules/analytics/useMetrikaAnalytics'
+import { DELIVERY_QUOTE_KEY } from '@/modules/fulfillment'
 
 const PRICE_ERRORS = [
   'price_changed',
@@ -326,6 +327,9 @@ export const useOrderStore = defineStore('order', () => {
       }
       if (PRICE_ERRORS.includes(errorCode ?? '')) {
         await cartStore.fetchCart(branchId, true).catch(() => null)
+      }
+      if (errorCode === 'payment_amount_changed') {
+        void queryClient.invalidateQueries({ queryKey: [DELIVERY_QUOTE_KEY, branchId] })
       }
       throw error
     } finally {
