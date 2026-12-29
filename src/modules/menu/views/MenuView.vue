@@ -25,7 +25,7 @@ import ActiveOrders from '@/modules/order/components/active/ActiveOrders.vue'
 import { useFunnelAnalytics } from '@/modules/analytics/useFunnelAnalytics'
 import { useAuthStore } from '@/modules/auth/stores/auth.store'
 import NotificationCards from '@/modules/notifications/components/NotificationCards.vue'
-import { useCartStore } from '@/modules/cart/stores/cart.store.ts'
+import { useCartStore } from '@/modules/cart'
 import { useOpenCart } from '@/modules/cart/composables/useOpenCart'
 import { useBranchStore } from '@/modules/branch/stores/branch.store'
 import { pendingPrivateSession } from '@/api/storefront'
@@ -313,7 +313,7 @@ onMounted(() => {
     <ClosedBanner />
     <StoryStrip v-if="branchStore.activeBranch?.branch_info?.stocks_enabled" />
     <div v-if="fulfillmentStore.current" class="w-full max-w-7xl mx-auto px-4 pb-4">
-      <FulfillmentSummary />
+      <FulfillmentSummary :subtotal="cartStore.totalAmount" />
     </div>
     <ActiveOrders />
     <NotificationCards />

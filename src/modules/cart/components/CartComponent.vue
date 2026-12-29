@@ -14,14 +14,14 @@ import { useDesktopModalStore } from '@/modules/widgets/modal/desktop-modal/stor
 import { useMobileModalStore } from '@/modules/widgets/modal/mobile-modal/stores/modal.store.ts'
 import { useI18n } from 'vue-i18n'
 import { useCartHeadline } from '../composables/useCartHeadline'
-import { useDeliveryQuote } from '@/modules/fulfillment/composables/useDeliveryQuote'
+import { useDeliveryQuote } from '@/modules/fulfillment'
 
 const cartStore = useCartStore()
 const fulfillment = useFulfillmentStore()
 const router = useRouter()
 const route = useRoute()
 const { t } = useI18n()
-const delivery = useDeliveryQuote()
+const delivery = useDeliveryQuote(() => cartStore.totalAmount)
 const headline = useCartHeadline()
 
 const desktopModalStore = useDesktopModalStore()

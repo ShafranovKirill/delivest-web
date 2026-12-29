@@ -1,21 +1,20 @@
-import { computed, toValue, type MaybeRefOrGetter } from 'vue'
+import { computed, toValue, type MaybeRefOrGetter, type Ref } from 'vue'
 import { useQuery } from '@tanstack/vue-query'
 import { useI18n } from 'vue-i18n'
 import { useBranchStore } from '@/modules/branch/stores/branch.store'
 import { formatPrice } from '@/utils/money'
-import { useCartStore } from '@/modules/cart/stores/cart.store'
 import { useFulfillmentStore } from '../stores/fulfillment.store'
 import { DeliveryService } from '../api/delivery.service'
 import type { DeliveryAddress } from '../utils/deliveryAddress'
 import { isComplete, lngLatOf } from '../utils/deliveryAddress'
 
 export const useDeliveryQuote = (
+  subtotalInput: Ref<number> | (() => number),
   address?: MaybeRefOrGetter<DeliveryAddress | null>,
   enabled: MaybeRefOrGetter<boolean> = true,
 ) => {
   const { t } = useI18n()
   const branchStore = useBranchStore()
-  const cartStore = useCartStore()
   const fulfillmentStore = useFulfillmentStore()
 
   const target = computed(() =>
@@ -23,6 +22,7 @@ export const useDeliveryQuote = (
   )
 
   const branchId = computed(() => branchStore.activeBranch?.id ?? null)
+  const subtotal = computed(() => toValue(subtotalInput))
   const ready = computed(() =>
     Boolean(
       target.value &&
@@ -31,22 +31,22 @@ export const useDeliveryQuote = (
     ),
   )
 
+  const quoteKey = () => [
+    'delivery-quote',
+    branchId.value,
+    branchStore.requiresCoordinates,
+    branchStore.requiresCoordinates ? (target.value?.latitude ?? null) : null,
+    branchStore.requiresCoordinates ? (target.value?.longitude ?? null) : null,
+    subtotal.value,
+  ] as const
   const query = useQuery({
-    queryKey: computed(() => [
-      'delivery-quote',
-      branchId.value,
-      branchStore.requiresCoordinates,
-      branchStore.requiresCoordinates ? (target.value?.latitude ?? null) : null,
-      branchStore.requiresCoordinates ? (target.value?.longitude ?? null) : null,
-      cartStore.totalAmount,
-    ]),
-    queryFn: () =>
-      DeliveryService.quote(
-        branchId.value!,
-        branchStore.requiresCoordinates ? (target.value?.latitude ?? null) : null,
-        branchStore.requiresCoordinates ? (target.value?.longitude ?? null) : null,
-        cartStore.totalAmount,
-      ),
+    queryKey: computed(quoteKey),
+    queryFn: ({ queryKey, signal }) => {
+      const [, requestedBranch, , latitude, longitude, requestedSubtotal] = queryKey as ReturnType<
+        typeof quoteKey
+      >
+      return DeliveryService.quote(requestedBranch!, latitude, longitude, requestedSubtotal, signal)
+    },
     enabled: computed(() => Boolean(toValue(enabled) && branchId.value && ready.value)),
     staleTime: 60 * 1000,
   })
@@ -100,7 +100,7 @@ export const useDeliveryQuote = (
     isError: query.isError,
     isFetching: query.isFetching,
     retry: query.refetch,
-    subtotal: computed(() => cartStore.totalAmount),
+    subtotal,
     ready,
   }
 }

@@ -211,13 +211,6 @@
   },
   {
     "consumer": "fulfillment",
-    "target": "cart",
-    "reason": "Runtime cycle direction",
-    "owner": "fulfillment",
-    "remove_when": "Remove this direction or break the runtime cycle."
-  },
-  {
-    "consumer": "fulfillment",
     "target": "widgets",
     "reason": "Runtime cycle direction",
     "owner": "fulfillment",
@@ -1576,13 +1569,6 @@
   },
   {
     "consumer": "modules/cart/components/CartComponent.vue",
-    "target": "modules/fulfillment/composables/useDeliveryQuote.ts",
-    "reason": "Deep runtime import",
-    "owner": "cart",
-    "remove_when": "Replace with a narrow public module export or remove the dependency."
-  },
-  {
-    "consumer": "modules/cart/components/CartComponent.vue",
     "target": "modules/fulfillment/stores/fulfillment.store.ts",
     "reason": "Deep runtime import",
     "owner": "cart",
@@ -1675,13 +1661,6 @@
   {
     "consumer": "modules/cart/components/CartTotals.vue",
     "target": "modules/account/components/LoyaltyEarnings.vue",
-    "reason": "Deep runtime import",
-    "owner": "cart",
-    "remove_when": "Replace with a narrow public module export or remove the dependency."
-  },
-  {
-    "consumer": "modules/cart/components/CartTotals.vue",
-    "target": "modules/fulfillment/composables/useDeliveryQuote.ts",
     "reason": "Deep runtime import",
     "owner": "cart",
     "remove_when": "Replace with a narrow public module export or remove the dependency."
@@ -2051,13 +2030,6 @@
     "remove_when": "Replace with a narrow public module export or remove the dependency."
   },
   {
-    "consumer": "modules/fulfillment/composables/useDeliveryQuote.ts",
-    "target": "modules/cart/stores/cart.store.ts",
-    "reason": "Deep runtime import",
-    "owner": "fulfillment",
-    "remove_when": "Replace with a narrow public module export or remove the dependency."
-  },
-  {
     "consumer": "modules/fulfillment/composables/useDeliveryZones.ts",
     "target": "modules/branch/stores/branch.store.ts",
     "reason": "Deep runtime import",
@@ -2304,13 +2276,6 @@
   },
   {
     "consumer": "modules/menu/views/MenuView.vue",
-    "target": "modules/cart/stores/cart.store.ts",
-    "reason": "Deep runtime import",
-    "owner": "menu",
-    "remove_when": "Replace with a narrow public module export or remove the dependency."
-  },
-  {
-    "consumer": "modules/menu/views/MenuView.vue",
     "target": "modules/fulfillment/components/FulfillmentSummary.vue",
     "reason": "Deep runtime import",
     "owner": "menu",
@@ -2550,20 +2515,6 @@
   {
     "consumer": "modules/order/components/OrderForm.vue",
     "target": "modules/branch/utils/zonedTime.ts",
-    "reason": "Deep runtime import",
-    "owner": "order",
-    "remove_when": "Replace with a narrow public module export or remove the dependency."
-  },
-  {
-    "consumer": "modules/order/components/OrderForm.vue",
-    "target": "modules/cart/stores/cart.store.ts",
-    "reason": "Deep runtime import",
-    "owner": "order",
-    "remove_when": "Replace with a narrow public module export or remove the dependency."
-  },
-  {
-    "consumer": "modules/order/components/OrderForm.vue",
-    "target": "modules/fulfillment/composables/useDeliveryQuote.ts",
     "reason": "Deep runtime import",
     "owner": "order",
     "remove_when": "Replace with a narrow public module export or remove the dependency."

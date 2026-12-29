@@ -7,6 +7,12 @@ import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
 
 const script = fileURLToPath(new URL('../tools/athena-module-graph.mjs', import.meta.url))
+test('fulfillment has no cart imports, including type imports and reexports', () => {
+  const report = spawnSync(process.execPath, [script, '--report'], { encoding: 'utf8' })
+  assert.equal(report.status, 0)
+  const { edges } = JSON.parse(report.stdout)
+  assert.deepEqual(edges.filter((edge) => edge.fromModule === 'fulfillment' && edge.toModule === 'cart'), [])
+})
 test('graph accepts baseline and rejects new, stale, and restored violations', () => {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'athena-graph-'))
   const src = path.join(tmp, 'src')

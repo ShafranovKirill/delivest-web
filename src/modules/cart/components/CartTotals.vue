@@ -5,11 +5,11 @@ import { formatPrice } from '@/utils/money'
 import { computed } from 'vue'
 import { useCartStore } from '../stores/cart.store'
 import { useI18n } from 'vue-i18n'
-import { useDeliveryQuote } from '@/modules/fulfillment/composables/useDeliveryQuote'
+import { useDeliveryQuote } from '@/modules/fulfillment'
 
 const cartStore = useCartStore()
 const { t } = useI18n()
-const { quote, price: deliveryPrice } = useDeliveryQuote()
+const { quote, price: deliveryPrice } = useDeliveryQuote(() => cartStore.totalAmount)
 
 const total = computed(() => cartStore.totalAmount + (deliveryPrice.value ?? 0))
 </script>

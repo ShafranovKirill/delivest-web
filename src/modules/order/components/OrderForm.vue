@@ -22,9 +22,9 @@ import {
 import { useFulfillmentStore } from '@/modules/fulfillment/stores/fulfillment.store'
 import { useFulfillmentFlowStore } from '@/modules/fulfillment/stores/fulfillmentFlow.store'
 import { useAuthStore } from '@/modules/auth/stores/auth.store'
-import { useCartStore } from '@/modules/cart/stores/cart.store'
+import { useCartStore } from '@/modules/cart'
 import { useBranchStore } from '@/modules/branch/stores/branch.store'
-import { useDeliveryQuote } from '@/modules/fulfillment/composables/useDeliveryQuote'
+import { useDeliveryQuote } from '@/modules/fulfillment'
 import { useI18n } from 'vue-i18n'
 import { formatPrice } from '@/utils/money'
 import { useLoyaltyQuery } from '@/modules/account/composables/useLoyaltyQuery'
@@ -123,7 +123,7 @@ const authenticatedPhone = computed(() => {
   return authStore.isAuthenticated && phone && /^\+7\d{10}$/.test(phone) ? phone : null
 })
 
-const delivery = useDeliveryQuote()
+const delivery = useDeliveryQuote(() => cartStore.totalAmount)
 
 const deliveryBlocked = computed(
   () => isDelivery.value && !form.call_operator_for_address && delivery.blocked.value,

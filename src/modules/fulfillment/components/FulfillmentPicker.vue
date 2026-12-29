@@ -44,6 +44,7 @@ const route = useRoute()
 const fulfillment = useFulfillmentStore()
 const branchStore = useBranchStore()
 const franchiseStore = useFranchiseStore()
+const props = defineProps<{ subtotal: number }>()
 const mapUnavailable = ref(false)
 watch(
   [() => flowStore.isPickerOpen, () => flowStore.pickerMode, () => branchStore.activeBranch?.id],
@@ -95,6 +96,7 @@ watch(modes, (options) => {
     </template>
     <DeliveryPane
       v-if="flowStore.isPickerOpen && flowStore.pickerMode === 'delivery'"
+      :subtotal="props.subtotal"
       @map-unavailable="mapUnavailable = true"
     />
     <PickupPane

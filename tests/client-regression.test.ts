@@ -41,7 +41,8 @@ const setFulfillment = vi.fn()
 const startCall = vi.fn()
 const confirmCode = vi.fn()
 const checkCall = vi.fn()
-let quoteOptions: { queryKey: { value: unknown[] }; queryFn: () => Promise<unknown> } | undefined
+let quoteOptions: { queryKey: { value: unknown[] }; queryFn: (context: { queryKey: unknown[]; signal: AbortSignal }) => Promise<unknown> } | undefined
+const runQuote = () => quoteOptions!.queryFn({ queryKey: quoteOptions!.queryKey.value, signal: new AbortController().signal })
 const requestQuote = vi.fn()
 const quoteData = ref<{ status: string; price: number } | null>(null)
 const quoteFetching = ref(false)
@@ -140,18 +141,18 @@ describe('delivery quote freshness', () => {
     const cartStore = useCartStore()
     await cartStore.fetchCart('A')
     const address = ref({ latitude: 1, longitude: 2, city: 'A', street: 'Main', house: '7' })
-    const quote = useDeliveryQuote(() => address.value as never)
+    const quote = useDeliveryQuote(() => cartStore.totalAmount, () => address.value as never)
     expect(quoteOptions?.queryKey.value.at(-1)).toBe(200)
     expect(quote.subtotal.value).toBe(200)
     requestQuote.mockResolvedValue({ status: 'ok', price: 25 })
-    await quoteOptions?.queryFn()
-    expect(requestQuote).toHaveBeenLastCalledWith('A', null, null, 200)
+    await runQuote()
+    expect(requestQuote).toHaveBeenLastCalledWith('A', null, null, 200, expect.any(AbortSignal))
     getCart.mockResolvedValue(cart('A-cart', 3))
     await cartStore.fetchCart('A', true)
     expect(quoteOptions?.queryKey.value.at(-1)).toBe(300)
     expect(quote.subtotal.value).toBe(300)
-    await quoteOptions?.queryFn()
-    expect(requestQuote).toHaveBeenLastCalledWith('A', null, null, 300)
+    await runQuote()
+    expect(requestQuote).toHaveBeenLastCalledWith('A', null, null, 300, expect.any(AbortSignal))
   })
   it('hides a previous quote while a changed address or cart is pending', async () => {
     branch.requiresCoordinates = true
@@ -160,7 +161,7 @@ describe('delivery quote freshness', () => {
     await cartStore.fetchCart('A')
     const address = ref({ latitude: 1, longitude: 2, city: 'A', street: 'Main', house: '7' })
     quoteData.value = { status: 'ok', price: 100 }
-    const quote = useDeliveryQuote(() => address.value as never)
+    const quote = useDeliveryQuote(() => cartStore.totalAmount, () => address.value as never)
     const oldKey = JSON.stringify(quoteOptions?.queryKey.value)
     expect(quote.price.value).toBe(100)
     address.value = { latitude: 3, longitude: 4, city: 'B', street: 'Second', house: '9' }
@@ -181,18 +182,18 @@ describe('delivery quote freshness', () => {
       street: 'Main',
       house: '7',
     })
-    const quote = useDeliveryQuote(() => address.value as never)
+    const quote = useDeliveryQuote(() => 0, () => address.value as never)
     expect(quote.ready.value).toBe(true)
     expect(quoteOptions?.queryKey.value.slice(3, 5)).toEqual([null, null])
     requestQuote.mockResolvedValue({ status: 'ok', price: 100 })
-    await quoteOptions?.queryFn()
-    expect(requestQuote).toHaveBeenCalledWith('A', null, null, 0)
+    await runQuote()
+    expect(requestQuote).toHaveBeenCalledWith('A', null, null, 0, expect.any(AbortSignal))
   })
 
   it('hides a cached quote after a request error and a branch change', () => {
     const address = ref({ latitude: 1, longitude: 2, city: 'A', street: 'Main', house: '7' })
     quoteData.value = { status: 'ok', price: 100 }
-    const quote = useDeliveryQuote(() => address.value as never)
+    const quote = useDeliveryQuote(() => 0, () => address.value as never)
     expect(quote.price.value).toBe(100)
     quoteError.value = true
     expect(quote.quote.value).toBeNull()
