@@ -135,6 +135,24 @@ beforeEach(() => {
 })
 
 describe('delivery quote freshness', () => {
+  it('uses the current cart total in key, request, and returned subtotal', async () => {
+    getCart.mockResolvedValue(cart('A-cart', 2))
+    const cartStore = useCartStore()
+    await cartStore.fetchCart('A')
+    const address = ref({ latitude: 1, longitude: 2, city: 'A', street: 'Main', house: '7' })
+    const quote = useDeliveryQuote(() => address.value as never)
+    expect(quoteOptions?.queryKey.value.at(-1)).toBe(200)
+    expect(quote.subtotal.value).toBe(200)
+    requestQuote.mockResolvedValue({ status: 'ok', price: 25 })
+    await quoteOptions?.queryFn()
+    expect(requestQuote).toHaveBeenLastCalledWith('A', null, null, 200)
+    getCart.mockResolvedValue(cart('A-cart', 3))
+    await cartStore.fetchCart('A', true)
+    expect(quoteOptions?.queryKey.value.at(-1)).toBe(300)
+    expect(quote.subtotal.value).toBe(300)
+    await quoteOptions?.queryFn()
+    expect(requestQuote).toHaveBeenLastCalledWith('A', null, null, 300)
+  })
   it('hides a previous quote while a changed address or cart is pending', async () => {
     branch.requiresCoordinates = true
     getCart.mockResolvedValue(cart('A-cart', 1))
