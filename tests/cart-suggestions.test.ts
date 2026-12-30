@@ -1,12 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 
-const menu = ref<{ products: { id: string; popular: boolean; suggested: boolean }[] }[]>([])
+const menu = ref<{ products: { id: string; name: string; price: number; popular: boolean; suggested: boolean }[] }[]>([])
 const cartItems = ref<{ product_id: string; gift: boolean }[]>([])
 
-vi.mock('@/modules/menu/composables/useMenuQuery', () => ({
-  useMenuQuery: () => ({ data: menu }),
-}))
 vi.mock('@/modules/cart/stores/cart.store', () => ({
   useCartStore: () => ({
     get items() {
@@ -17,7 +14,8 @@ vi.mock('@/modules/cart/stores/cart.store', () => ({
 
 const { useCartSuggestions } = await import('@/modules/cart/composables/useCartSuggestions')
 
-const product = (id: string, popular = false, suggested = false) => ({ id, popular, suggested })
+const product = (id: string, popular = false, suggested = false) => ({ id, name: id, price: 100, popular, suggested })
+const suggestions = () => useCartSuggestions(computed(() => menu.value.flatMap((category) => category.products)))
 
 beforeEach(() => {
   menu.value = []
@@ -36,13 +34,13 @@ describe('useCartSuggestions', () => {
       { products: [product('popular', true), product('last', false, true)] },
     ]
 
-    const suggestions = useCartSuggestions()
+    const result = suggestions()
 
-    expect(suggestions.value.map(({ id }) => id)).toEqual([
+    expect(result.value.map(({ id }) => id)).toEqual([
       'popular',
       ...Array.from({ length: 11 }, (_, i) => `p${i}`),
     ])
-    expect(new Set(suggestions.value.map(({ id }) => id)).size).toBe(12)
+    expect(new Set(result.value.map(({ id }) => id)).size).toBe(12)
   })
 
   it('deduplicates before the limit so a repeated product does not displace a unique suggestion', () => {
@@ -56,7 +54,7 @@ describe('useCartSuggestions', () => {
       },
     ]
 
-    expect(useCartSuggestions().value.map(({ id }) => id)).toEqual([
+    expect(suggestions().value.map(({ id }) => id)).toEqual([
       'popular',
       ...Array.from({ length: 11 }, (_, i) => `p${i}`),
     ])
@@ -68,17 +66,17 @@ describe('useCartSuggestions', () => {
     ]
     cartItems.value = [{ product_id: 'popular', gift: false }]
 
-    expect(useCartSuggestions().value.map(({ id }) => id)).toEqual(['suggested'])
+    expect(suggestions().value.map(({ id }) => id)).toEqual(['suggested'])
   })
 
   it('keeps gifted products eligible and reacts when a paid item enters the cart', () => {
     menu.value = [{ products: [product('popular', true), product('suggested', false, true)] }]
     cartItems.value = [{ product_id: 'popular', gift: true }]
-    const suggestions = useCartSuggestions()
+    const result = suggestions()
 
-    expect(suggestions.value.map(({ id }) => id)).toEqual(['popular', 'suggested'])
+    expect(result.value.map(({ id }) => id)).toEqual(['popular', 'suggested'])
 
     cartItems.value = [{ product_id: 'popular', gift: false }]
-    expect(suggestions.value.map(({ id }) => id)).toEqual(['suggested'])
+    expect(result.value.map(({ id }) => id)).toEqual(['suggested'])
   })
 })

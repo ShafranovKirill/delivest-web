@@ -1,14 +1,10 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import PageShell from '@/modules/shared/components/ui/PageShell.vue'
-import EmptyState from '@/modules/shared/components/ui/EmptyState.vue'
-import SkeletonList from '@/modules/shared/components/ui/SkeletonList.vue'
-import AuthRequired from '@/modules/auth/components/AuthRequired.vue'
-import ActiveOrderCard from '@/modules/order/components/active/ActiveOrderCard.vue'
-import ActiveOrderModal from '@/modules/order/components/active/ActiveOrderModal.vue'
-import type { ActiveOrder } from '@/modules/order/api/order.service'
-import { useMyOrdersQuery } from '../composables/useMyOrdersQuery'
-import { useRepeatOrder } from '../composables/useRepeatOrder'
+import { PageShell, EmptyState, SkeletonList } from '@/modules/shared'
+import { AuthRequired } from '@/modules/auth'
+import { ActiveOrderCard, ActiveOrderModal, type ActiveOrder } from '@/modules/order'
+import { useMyOrdersQuery } from '@/modules/account'
+import { useRepeatOrder } from '@/composables/useRepeatOrder'
 import { useI18n } from 'vue-i18n'
 
 const { t } = useI18n()

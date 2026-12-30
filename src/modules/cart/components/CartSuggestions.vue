@@ -4,8 +4,8 @@ import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useToast } from 'primevue/usetoast'
 import { getApiErrorMessage } from '@/api/errors'
-import ProductImage from '@/modules/menu/components/product/ProductImage.vue'
-import type { MenuProduct } from '@/modules/menu/api/menu.service'
+import { ProductImage } from '@/modules/shared'
+import type { CatalogSuggestion } from '@/modules/shared'
 import { useCartStore } from '../stores/cart.store'
 import { useCartSuggestions } from '../composables/useCartSuggestions'
 
@@ -15,7 +15,7 @@ const cartStore = useCartStore()
 const suggestions = useCartSuggestions()
 const pendingId = ref<string | null>(null)
 
-async function add(product: MenuProduct) {
+async function add(product: CatalogSuggestion) {
   if (pendingId.value) return
   pendingId.value = product.id!
   try {

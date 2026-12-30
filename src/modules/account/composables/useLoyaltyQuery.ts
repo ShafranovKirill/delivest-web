@@ -1,10 +1,11 @@
 import { computed } from 'vue'
 import { useQuery } from '@tanstack/vue-query'
 import { useAuthStore } from '@/modules/auth/stores/auth.store'
-import { useBranchStore } from '@/modules/branch/stores/branch.store'
+import { useBranchStore } from '@/modules/branch'
 import { AccountService } from '../api/account.service'
+import { LOYALTY_KEY } from '@/modules/auth'
 
-export const LOYALTY_KEY = 'loyalty'
+export { LOYALTY_KEY }
 
 export const useLoyaltyQuery = () => {
   const authStore = useAuthStore()

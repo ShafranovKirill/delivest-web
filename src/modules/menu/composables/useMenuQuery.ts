@@ -2,7 +2,7 @@ import { useQuery } from '@tanstack/vue-query'
 import { storeToRefs } from 'pinia'
 import { computed } from 'vue'
 import { MenuService } from '../api/menu.service'
-import { useBranchStore } from '@/modules/branch/stores/branch.store'
+import { useBranchStore } from '@/modules/branch'
 import { i18n } from '@/i18n'
 
 export const useMenuQuery = () => {

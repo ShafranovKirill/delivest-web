@@ -1,4 +1,4 @@
-import type { FulfillmentType } from '@/modules/cart/api/cart.service'
+import type { FulfillmentType } from '@/modules/cart'
 import {
   emptyDeliveryAddress,
   toAddressPayload,

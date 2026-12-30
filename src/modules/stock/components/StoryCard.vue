@@ -4,7 +4,7 @@ import { useProximityImageSource } from '@/modules/shared/composables/useProximi
 import {
   productPhotoQueueKey,
   type ProductPhotoHandle,
-} from '@/modules/menu/utils/productPhotoQueue'
+} from '@/modules/shared'
 import { useI18n } from 'vue-i18n'
 import type { Stock } from '../api/stock.service'
 import { useSeenStories } from '../composables/useSeenStories'

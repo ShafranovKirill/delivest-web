@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { computed, onMounted, onUnmounted, provide, ref } from 'vue'
 import { useHead } from '@vueuse/head'
 import { useThemeStore } from '@/modules/settings/stores/theme.store'
 import { useLocaleStore } from '@/modules/settings/stores/locale.store'
@@ -11,7 +11,9 @@ import { useAuthStore } from '@/modules/auth/stores/auth.store'
 import { useRoute } from 'vue-router'
 import { useBranchStore } from '@/modules/branch/stores/branch.store'
 import { useStorefrontUpdates } from '@/modules/branch/composables/useStorefrontUpdates'
-import MaintenanceView from '@/modules/branch/views/MaintenanceView.vue'
+import MaintenanceView from '@/components/MaintenanceView.vue'
+import { useMenuQuery } from '@/modules/menu'
+import { catalogSuggestionsKey, cartEditCoordinatorKey, createCartEditCoordinator } from '@/modules/shared'
 
 useThemeStore()
 useBrandColor()
@@ -20,6 +22,22 @@ const franchiseStore = useFranchiseStore()
 const authStore = useAuthStore()
 const branchStore = useBranchStore()
 const route = useRoute()
+provide(cartEditCoordinatorKey, createCartEditCoordinator())
+provide(catalogSuggestionsKey, () => {
+  const { data: catalog } = useMenuQuery()
+  return computed(() =>
+    (catalog.value ?? []).flatMap((category) => category.products ?? []).flatMap((product) =>
+      product.id && product.name && product.price !== undefined ? [{
+      id: product.id,
+      name: product.name,
+      photo_url: product.photo_url,
+      price: product.price,
+      popular: product.popular,
+      suggested: product.suggested,
+      }] : [],
+    ),
+  )
+})
 useStorefrontUpdates()
 const maintenance = computed(() => {
   if (route.name === 'order-confirmation' || route.name === 'my-orders') return false

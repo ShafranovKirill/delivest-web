@@ -1,12 +1,13 @@
 <script setup lang="ts">
-import StarRewardBadge from '@/modules/account/components/StarRewardBadge.vue'
+import { StarRewardBadge } from '@/modules/shared'
+import { useBranchStore } from '@/modules/branch'
 import ProductLoadState from './ProductLoadState.vue'
 
 import ProductNutrition from '../ProductNutrition.vue'
 import { storeToRefs } from 'pinia'
 import Dialog from 'primevue/dialog'
 import Button from 'primevue/button'
-import ProductImage from '../ProductImage.vue'
+import { ProductImage } from '@/modules/shared'
 import { useMenuStore } from '@/modules/menu/stores/menu.store.ts'
 import AddToCartButton from '../button/AddToCartButton.vue'
 import ProductTagPills from '../tags/ProductTagPills.vue'
@@ -20,6 +21,8 @@ const { activeProduct } = storeToRefs(menuStore)
 const weightKey = computed(() =>
   activeProduct.value?.measure_unit === 'ml' ? 'common.milliliters' : 'common.grams',
 )
+
+const branchStore = useBranchStore()
 </script>
 
 <template>
@@ -87,7 +90,7 @@ const weightKey = computed(() =>
                 {{ activeProduct.description }}
               </p>
               <ProductNutrition :nutrition="activeProduct?.nutrition" />
-              <StarRewardBadge :amount="activeProduct?.stars_reward" />
+              <StarRewardBadge :enabled="branchStore.activeBranch?.branch_info?.loyalty?.enabled === true" :amount="activeProduct?.stars_reward" />
             </div>
 
             <div class="mt-6 flex flex-col gap-4">

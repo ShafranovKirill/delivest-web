@@ -1,7 +1,7 @@
 import { ref, computed, onMounted, onUnmounted, watch, type Ref } from 'vue'
-import { useBranchStore } from '@/modules/branch/stores/branch.store'
-import type { WorkingHoursMap } from '@/modules/branch/composables/useBranchSchedule'
-import { addDays, workWindow } from '@/modules/branch/utils/workWindow'
+import { useBranchStore } from '@/modules/branch'
+import type { WorkingHoursMap } from '@/modules/branch'
+import { addDays, workWindow } from '@/modules/branch'
 import {
   atMinutes,
   clockMinutes,
@@ -10,9 +10,9 @@ import {
   isoDate,
   wallClock,
   type WallClock,
-} from '@/modules/branch/utils/zonedTime'
+} from '@/modules/branch'
 import { intlLocale, t } from '@/i18n'
-import { mergeOrderWindows, orderTimeTimeline } from '@/modules/order/utils/orderTimeTimeline'
+import { mergeOrderWindows, orderTimeTimeline } from '../utils/orderTimeTimeline'
 
 export type Fulfillment = 'delivery' | 'pickup' | 'dine_in'
 

@@ -4,12 +4,9 @@ import type { InfiniteData } from '@tanstack/vue-query'
 import { queryClient } from '@/api/client'
 import { getSocket, reconnectSocket } from '@/api/socket'
 import { useAuthStore } from '@/modules/auth/stores/auth.store'
-import { identityQueryKey } from '@/modules/auth/private-query-cache'
-import { LOYALTY_KEY } from '@/modules/account/composables/useLoyaltyQuery'
-import { MY_ORDERS_KEY } from '@/modules/account/composables/useMyOrdersQuery'
-import type { OrdersPage } from '@/modules/account/api/account.service'
+import { identityQueryKey, LOYALTY_KEY, MY_ORDERS_KEY, ACTIVE_ORDERS_KEY } from '@/modules/auth'
+import type { OrdersPage } from '@/modules/shared'
 import type { ActiveOrder } from '../api/order.service'
-import { ACTIVE_ORDERS_KEY } from './useActiveOrdersQuery'
 
 type OrderEvent = { v?: number; order: ActiveOrder; active: boolean }
 

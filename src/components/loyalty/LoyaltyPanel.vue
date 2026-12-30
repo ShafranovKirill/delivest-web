@@ -1,17 +1,13 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { useMenuQuery } from '@/modules/menu/composables/useMenuQuery'
-import ProductImage from '@/modules/menu/components/product/ProductImage.vue'
-import { useAuthStore } from '@/modules/auth/stores/auth.store'
-import { useLoyaltyModalStore } from '../stores/loyalty.store'
+import { useMenuQuery } from '@/modules/menu'
+import { ProductImage, useStarsLabel, SvgArtwork } from '@/modules/shared'
+import { useAuthStore, AuthRequired } from '@/modules/auth'
+import { useLoyaltyModalStore, useLoyaltyQuery } from '@/modules/account'
 import { useI18n } from 'vue-i18n'
 import { useToast } from 'primevue/usetoast'
-import { useLoyaltyQuery } from '../composables/useLoyaltyQuery'
-import { useStarsLabel } from '../composables/useStarsLabel'
-import { useCartStore } from '@/modules/cart/stores/cart.store'
+import { useCartStore } from '@/modules/cart'
 import { getApiErrorMessage } from '@/api/errors'
-import AuthRequired from '@/modules/auth/components/AuthRequired.vue'
-import SvgArtwork from '@/modules/shared/components/ui/SvgArtwork.vue'
 import loyaltyWaves from '@/assets/illustrations/loyalty-waves.svg?raw'
 
 const { t } = useI18n()

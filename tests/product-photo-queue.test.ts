@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { ProductPhotoQueue } from '../src/modules/menu/utils/productPhotoQueue'
+import { ProductPhotoQueue } from '../src/modules/shared/utils/productPhotoQueue'
 
 function harness() {
   const frames = new Map<number, FrameRequestCallback>()

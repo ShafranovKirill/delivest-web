@@ -1,15 +1,18 @@
 <script setup lang="ts">
-import StarRewardBadge from '@/modules/account/components/StarRewardBadge.vue'
+import { StarRewardBadge } from '@/modules/shared'
+import { useBranchStore } from '@/modules/branch'
 
 import type { MenuProduct } from '../../api/menu.service'
-import ProductImage from './ProductImage.vue'
+import { ProductImage } from '@/modules/shared'
 import { useMenuStore } from '../../stores/menu.store'
 import AddToCartSwitch from './button/AddToCartSwitch.vue'
 import ProductTagBadges from './tags/ProductTagBadges.vue'
-import { CARD_IMAGE_SIZES } from '../../utils/productImageSources'
+import { CARD_IMAGE_SIZES } from '@/modules/shared'
 
 const props = defineProps<{ product: MenuProduct }>()
 const menuStore = useMenuStore()
+
+const branchStore = useBranchStore()
 </script>
 
 <template>
@@ -27,7 +30,7 @@ const menuStore = useMenuStore()
         <div class="pointer-events-none relative flex flex-col items-center w-full">
           <div class="absolute left-2 top-2 z-10 flex items-start gap-1">
             <ProductTagBadges :tags="product.tags ?? []" />
-            <StarRewardBadge :amount="product.stars_reward" compact />
+            <StarRewardBadge :enabled="branchStore.activeBranch?.branch_info?.loyalty?.enabled === true" :amount="product.stars_reward" compact />
           </div>
           <ProductImage
             coordinated

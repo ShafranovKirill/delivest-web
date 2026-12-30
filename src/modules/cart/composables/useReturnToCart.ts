@@ -1,6 +1,6 @@
 import { nextTick } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { useBranchStore } from '@/modules/branch/stores/branch.store'
+import { useBranchStore } from '@/modules/branch'
 import { useOpenCart } from './useOpenCart'
 
 export function useReturnToCart() {

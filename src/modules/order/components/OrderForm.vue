@@ -1,17 +1,18 @@
 <script setup lang="ts">
-import LoyaltyEarnings from '@/modules/account/components/LoyaltyEarnings.vue'
+import { LoyaltyEarnings } from '@/modules/shared'
 
-import { reactive, computed, ref, watch, nextTick } from 'vue'
+import { reactive, computed, ref, watch, nextTick, toRef } from 'vue'
 import { useToast } from 'primevue/usetoast'
 import Button from 'primevue/button'
 import OrderConsent from './OrderConsent.vue'
 import OrderTimeSelect from '@/modules/order/components/OrderTimeSelect.vue'
-import { useOrderTime } from '@/modules/order/composables/useOrderTime'
+import { useCheckoutTime } from '../composables/useCheckoutTime'
+import { useCheckoutDraft } from '../composables/useCheckoutDraft'
 import OrderPickRow from '@/modules/order/components/OrderPickRow.vue'
 import { captionClass, sectionClass } from '@/modules/order/utils/formLayout'
-import { useBranchOpening } from '@/modules/branch/composables/useBranchOpening'
-import { addDays } from '@/modules/branch/utils/workWindow'
-import { formatClock, sameDay } from '@/modules/branch/utils/zonedTime'
+import { useBranchOpening } from '@/modules/branch'
+import { addDays } from '@/modules/branch'
+import { formatClock, sameDay } from '@/modules/branch'
 import { intlLocale } from '@/i18n'
 import { formatAddress } from '@/modules/shared/utils/address'
 import {
@@ -23,11 +24,12 @@ import { useFulfillmentStore } from '@/modules/fulfillment/stores/fulfillment.st
 import { useFulfillmentFlowStore } from '@/modules/fulfillment/stores/fulfillmentFlow.store'
 import { useAuthStore } from '@/modules/auth/stores/auth.store'
 import { useCartStore } from '@/modules/cart'
-import { useBranchStore } from '@/modules/branch/stores/branch.store'
+import { useBranchStore } from '@/modules/branch'
 import { useDeliveryQuote } from '@/modules/fulfillment'
 import { useI18n } from 'vue-i18n'
 import { formatPrice } from '@/utils/money'
-import { useLoyaltyQuery } from '@/modules/account/composables/useLoyaltyQuery'
+import { useLoyaltyQuery } from '@/modules/account'
+import { starsFor } from '@/modules/account'
 import OrderComposition from './OrderComposition.vue'
 import MessageFilledIcon from '~icons/tabler/message-filled'
 import { useSavedPaymentMethods } from '../composables/useSavedPaymentMethods'
@@ -89,9 +91,6 @@ const form = reactive<CheckoutDraft>({
   cook_by: null,
   call_operator_for_address: false,
 })
-const draftKey = 'checkout-draft'
-const draftOwner = () => authStore.client?.id ?? 'guest'
-
 const loyalty = useLoyaltyQuery()
 
 const isDelivery = computed(
@@ -163,18 +162,12 @@ const fulfillmentType = computed<OrderFormValues['fulfillment_type']>(() =>
 const hasFulfillmentChoice = computed(() =>
   Boolean(fulfillmentStore.current || flowStore.manualDeliverySelected),
 )
-const orderTime = useOrderTime(
+const orderTime = useCheckoutTime(
+  computed(() => branchStore.activeBranch?.id),
   fulfillmentType,
   computed(() => (delivery.quote.value?.status === 'ok' ? delivery.quote.value.minutes : null)),
   computed(() => cartStore.cart?.prep_minutes ?? null),
-)
-
-watch(
-  [() => branchStore.activeBranch?.id, fulfillmentType],
-  ([branchId, type], [previousBranchId, previousType]) => {
-    if ((branchId !== previousBranchId || type !== previousType) && form.cook_by !== null)
-      form.cook_by = ''
-  },
+  toRef(form, 'cook_by'),
 )
 
 watch(
@@ -348,81 +341,23 @@ const closedNotice = computed(() => {
 const deliveryFee = computed(() => (isDelivery.value ? delivery.price.value : null))
 const loyaltyRate = computed(() => branchStore.activeBranch?.branch_info?.loyalty)
 const useStars = ref(false)
-let restoredCartId: string | null = null
-watch(
-  [() => authStore.sessionEpoch, () => authStore.client?.id],
-  () => {
-    restoredCartId = null
-    form.customer_name = authStore.client?.name ?? ''
-    form.customer_phone = authStore.client?.phone ?? '+7'
-    form.comment = ''
-    form.cook_by = null
-    form.cash_given = null
-    useStars.value = false
-    try {
-      sessionStorage.removeItem(draftKey)
-    } catch {
-      /* Storage is optional. */
-    }
+useCheckoutDraft({
+  owner: computed(() => authStore.client?.id ?? 'guest'),
+  sessionEpoch: computed(() => authStore.sessionEpoch),
+  authRequired: computed(() => authStore.isRequired),
+  cartId: computed(() => cartStore.cart?.id),
+  branchId: computed(() => branchStore.activeBranch?.id),
+  customerName: computed(() => authStore.client?.name ?? ''),
+  customerPhone: computed(() => authStore.client?.phone ?? '+7'),
+  form,
+  pickupKind,
+  restorePickupKind(branchId, kind) {
+    const choice = fulfillmentStore.current
+    if (choice?.type === 'pickup' && !choice.pickupKind && fulfillmentStore.methods.includes(kind))
+      fulfillmentStore.choose(branchId, { ...choice, pickupKind: kind })
   },
-  { flush: 'sync' },
-)
-watch(
-  [() => cartStore.cart?.id, () => branchStore.activeBranch?.id],
-  ([cartId, branchId]) => {
-    if (!authStore.isRequired || !cartId || !branchId || cartId === restoredCartId) return
-    restoredCartId = cartId
-    try {
-      const saved = JSON.parse(sessionStorage.getItem(draftKey) ?? 'null')
-      if (
-        saved?.owner === draftOwner() &&
-        saved?.branchId === branchId &&
-        saved?.cartId === cartId
-      ) {
-        const savedForm = { ...saved.form }
-        delete savedForm.call_operator_for_address
-        Object.assign(form, savedForm)
-        const choice = fulfillmentStore.current
-        if (
-          choice?.type === 'pickup' &&
-          !choice.pickupKind &&
-          (saved.pickupKind === 'pickup' || saved.pickupKind === 'dine_in') &&
-          fulfillmentStore.methods.includes(saved.pickupKind)
-        ) {
-          fulfillmentStore.choose(branchId, { ...choice, pickupKind: saved.pickupKind })
-        }
-        useStars.value = saved.useStars === true
-      } else if (saved) {
-        sessionStorage.removeItem(draftKey)
-      }
-    } catch {
-      // Checkout remains available when storage is unavailable.
-    }
-  },
-  { immediate: true },
-)
-watch(
-  [form, pickupKind, useStars],
-  () => {
-    if (!authStore.isRequired || !cartStore.cart?.id || !branchStore.activeBranch?.id) return
-    try {
-      sessionStorage.setItem(
-        draftKey,
-        JSON.stringify({
-          owner: draftOwner(),
-          branchId: branchStore.activeBranch?.id,
-          cartId: cartStore.cart?.id,
-          form,
-          pickupKind: pickupKind.value,
-          useStars: useStars.value,
-        }),
-      )
-    } catch {
-      // Checkout remains available when storage is unavailable.
-    }
-  },
-  { deep: true },
-)
+  useStars,
+})
 const maxStars = computed(() => {
   const rate = loyaltyRate.value
   if (!rate?.spend_enabled || !rate.max_percent || !loyalty.data.value?.enabled) return 0
@@ -440,6 +375,11 @@ const maxStars = computed(() => {
   )
 })
 const starsToSpend = computed(() => (useStars.value ? maxStars.value : 0))
+const earnedBaseStars = computed(() =>
+  starsToSpend.value > 0
+    ? starsFor(cartStore.totalAmount - starsToSpend.value * 100, 0, loyaltyRate.value)
+    : cartStore.baseStars,
+)
 const orderTotal = computed(
   () => cartStore.totalAmount - starsToSpend.value * 100 + (deliveryFee.value ?? 0),
 )
@@ -720,7 +660,12 @@ function handleSubmit() {
             <span>{{ t('order.form.orderTotal') }}</span>
             <span class="tabular-nums">{{ formatPrice(orderTotal) }}</span>
           </div>
-          <LoyaltyEarnings plain :spend-points="starsToSpend" />
+          <LoyaltyEarnings
+            plain
+            :base-stars="earnedBaseStars"
+            :product-stars="cartStore.productStars"
+            :enabled="loyaltyRate?.enabled === true"
+          />
         </div>
       </div>
 

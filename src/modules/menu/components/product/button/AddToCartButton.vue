@@ -2,7 +2,7 @@
 import { useMenuStore } from '@/modules/menu/stores/menu.store'
 import { formatPrice } from '@/utils/money'
 import { useToast } from 'primevue/usetoast'
-import { useCartStore } from '@/modules/cart/stores/cart.store'
+import { useCartStore } from '@/modules/cart'
 import { useFulfillmentFlowStore } from '@/modules/fulfillment/stores/fulfillmentFlow.store'
 import { getApiErrorMessage } from '@/api/errors'
 import type { MenuProduct } from '@/modules/menu/api/menu.service'

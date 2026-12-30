@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
-import { useStarsLabel } from '@/modules/account/composables/useStarsLabel'
+import { useStarsLabel } from '@/modules/shared'
 import { sectionClass } from '../utils/formLayout'
 
 defineProps<{ maxStars: number; useStars: boolean }>()

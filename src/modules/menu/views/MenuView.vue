@@ -14,32 +14,32 @@ import { useMenuStore } from '../stores/menu.store'
 import { useMenuQuery } from '../composables/useMenuQuery'
 import { useProductRoute } from '../composables/useProductRoute'
 
-import CartButtonMobile from '@/modules/cart/components/CartButtonMobile.vue'
+import { CartButtonMobile } from '@/modules/cart'
 import { useViewportStore } from '@/modules/shared/stores/viewport.store.ts'
 import StoryStrip from '@/modules/stock/components/StoryStrip.vue'
-import ClosedBanner from '@/modules/branch/components/ClosedBanner.vue'
+import { ClosedBanner } from '@/modules/branch'
 import StoryViewer from '@/modules/stock/components/StoryViewer.vue'
 import FulfillmentSummary from '@/modules/fulfillment/components/FulfillmentSummary.vue'
 import { useFulfillmentStore } from '@/modules/fulfillment/stores/fulfillment.store'
-import ActiveOrders from '@/modules/order/components/active/ActiveOrders.vue'
+import { ActiveOrders } from '@/modules/order'
 import { useFunnelAnalytics } from '@/modules/analytics/useFunnelAnalytics'
 import { useAuthStore } from '@/modules/auth/stores/auth.store'
 import NotificationCards from '@/modules/notifications/components/NotificationCards.vue'
 import { useCartStore } from '@/modules/cart'
-import { useOpenCart } from '@/modules/cart/composables/useOpenCart'
-import { useBranchStore } from '@/modules/branch/stores/branch.store'
+import { useOpenCart } from '@/modules/cart'
+import { useBranchStore } from '@/modules/branch'
 import { pendingPrivateSession } from '@/api/storefront'
 import MobileCategoryBar from '../components/category/MobileCategoryBar.vue'
 import DesktopCategoryBar from '../components/category/DesktopCategoryBar.vue'
 import SkeletonCategory from '../components/category/SkeletonCategory.vue'
 import CategoryComponent from '../components/category/CategoryComponent.vue'
 import ErrorComponent from '../components/category/ErrorComponent.vue'
-import { useLoyaltyModalStore } from '@/modules/account/stores/loyalty.store'
+import { useLoyaltyModalStore } from '@/modules/account'
 import { useI18n } from 'vue-i18n'
 import { menuDisplayState } from '../utils/menuDisplayState'
 import ProductModalPending from '../components/product/modal/ProductModalPending.vue'
-import { ProductPhotoQueue, productPhotoQueueKey } from '../utils/productPhotoQueue'
-import type { ProductPhotoHandle } from '../utils/productPhotoQueue'
+import { ProductPhotoQueue, productPhotoQueueKey } from '@/modules/shared'
+import type { ProductPhotoHandle } from '@/modules/shared'
 import { useStocksQuery } from '@/modules/stock/composables/useStocksQuery'
 
 let productModalModule: Promise<
@@ -65,7 +65,7 @@ const ProductModal = defineAsyncComponent({
   },
 })
 const LoyaltyModal = defineAsyncComponent(
-  () => import('@/modules/account/components/LoyaltyModal.vue'),
+  () => import('@/components/loyalty/LoyaltyModal.vue'),
 )
 const loyaltyModal = useLoyaltyModalStore()
 const { t, locale } = useI18n()

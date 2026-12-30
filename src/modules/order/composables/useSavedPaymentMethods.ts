@@ -1,6 +1,6 @@
 import { computed, ref, watch, type Ref } from 'vue'
 import { useAuthStore } from '@/modules/auth/stores/auth.store'
-import { useBranchStore } from '@/modules/branch/stores/branch.store'
+import { useBranchStore } from '@/modules/branch'
 import {
   SavedPaymentMethodsService,
   type SavedPaymentMethod,

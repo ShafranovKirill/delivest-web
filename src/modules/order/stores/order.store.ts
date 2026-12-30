@@ -1,21 +1,20 @@
 // order.store.ts
 import { defineStore } from 'pinia'
-import { computed, ref, shallowRef, watch } from 'vue'
+import { computed, ref, watch } from 'vue'
 import axios from 'axios'
-import { OrderService, type CreateOrderPayload, type Order } from '../api/order.service'
-import { useBranchStore } from '@/modules/branch/stores/branch.store'
+import { OrderService, type Order } from '../api/order.service'
+import { useBranchStore } from '@/modules/branch'
 import { useFranchiseStore } from '@/modules/franchise/stores/franchise.store'
-import { useCartStore } from '@/modules/cart/stores/cart.store'
+import { useCartStore } from '@/modules/cart'
 import { getApiErrorCode, getApiErrorMessage } from '@/api/errors'
 import { queryClient } from '@/api/client'
 import { buildCreateOrderPayload, type OrderFormValues } from '../utils/checkoutPayload'
-import { ACTIVE_ORDERS_KEY } from '../composables/useActiveOrdersQuery'
-import { MY_ORDERS_KEY } from '@/modules/account/composables/useMyOrdersQuery'
-import { ADDRESSES_KEY } from '@/modules/account/composables/useAddressesQuery'
+import { ACTIVE_ORDERS_KEY, MY_ORDERS_KEY, ADDRESSES_KEY } from '@/modules/auth'
 import { t } from '@/i18n'
 import { useAuthStore } from '@/modules/auth/stores/auth.store'
 import { useMetrikaAnalytics } from '@/modules/analytics/useMetrikaAnalytics'
 import { DELIVERY_QUOTE_KEY } from '@/modules/fulfillment'
+import { useCheckoutAttempt, type CheckoutAttempt } from '../composables/useCheckoutAttempt'
 
 const PRICE_ERRORS = [
   'price_changed',
@@ -25,36 +24,6 @@ const PRICE_ERRORS = [
   'promo_gift_not_available',
   'payment_amount_changed',
 ]
-
-interface CheckoutAttempt {
-  branchId: string
-  key: string
-  payload: CreateOrderPayload
-}
-
-interface StoredCheckoutAttempt extends CheckoutAttempt {
-  owner: string
-}
-
-const checkoutAttemptKey = 'checkout-attempt-v1'
-
-function readCheckoutAttempt(): StoredCheckoutAttempt | null {
-  try {
-    const saved = JSON.parse(sessionStorage.getItem(checkoutAttemptKey) ?? 'null')
-    if (
-      typeof saved?.owner === 'string' &&
-      typeof saved.branchId === 'string' &&
-      typeof saved.key === 'string' &&
-      saved.payload?.branch_id === saved.branchId &&
-      saved.payload?.cart_id === saved.key
-    ) {
-      return saved
-    }
-  } catch {
-    // Checkout can still retry within this page when storage is unavailable.
-  }
-  return null
-}
 
 function isUncertainCheckoutError(error: unknown) {
   if (!axios.isAxiosError(error)) return false
@@ -78,14 +47,9 @@ export const useOrderStore = defineStore('order', () => {
   const activeStep = ref<number>(1)
   const createdOrderId = ref<string | number | null>(null)
   const errorMessage = ref<string | null>(null)
-  const savedAttempt = shallowRef(readCheckoutAttempt())
   const branchId = () => branchStore.activeBranch?.id ?? branchStore.getBranchIdFromCookie()
   const owner = () => authStore.client?.id ?? 'guest'
-  const pendingAttempt = computed(() => {
-    const attempt = savedAttempt.value
-    if (attempt?.owner === owner() && attempt.branchId === branchId()) return attempt
-    return null
-  })
+  const { pendingAttempt, saveAttempt } = useCheckoutAttempt(owner, branchId)
   const sendingInitialRequest = ref(false)
   const needsVerification = computed(
     () => pendingAttempt.value !== null && !sendingInitialRequest.value,
@@ -95,17 +59,6 @@ export const useOrderStore = defineStore('order', () => {
   const context = () => `${branchId() ?? ''}:${authStore.sessionEpoch}:${owner()}`
   watch(context, resetOrderState, { flush: 'sync' })
   watch([() => authStore.sessionEpoch, owner], () => saveAttempt(null), { flush: 'sync' })
-
-  function saveAttempt(attempt: CheckoutAttempt | null) {
-    const saved = attempt ? { ...attempt, owner: owner() } : null
-    savedAttempt.value = saved
-    try {
-      if (saved) sessionStorage.setItem(checkoutAttemptKey, JSON.stringify(saved))
-      else sessionStorage.removeItem(checkoutAttemptKey)
-    } catch {
-      // The in-memory attempt remains available when storage is disabled.
-    }
-  }
 
   const notifiedCancellations = new Set<string>()
 

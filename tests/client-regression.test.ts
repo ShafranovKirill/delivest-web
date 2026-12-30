@@ -418,6 +418,22 @@ describe('cart response ownership', () => {
 })
 
 describe('checkout fulfillment synchronization', () => {
+  it('does not publish an old cart during logout and reloads after the session settles', async () => {
+    const old = deferred<ReturnType<typeof cart>>()
+    getCart.mockReturnValueOnce(old.promise).mockResolvedValueOnce(cart('guest-cart', 1))
+    const store = useCartStore()
+    store.initBranchSync()
+    const loading = store.fetchCart('A')
+    auth.sessionChanging = true
+    auth.sessionEpoch++
+    old.resolve(cart('signed-in-cart', 2))
+    await loading
+    expect(store.cart).toBeNull()
+    auth.client = null
+    auth.sessionChanging = false
+    await vi.waitFor(() => expect(store.cart?.id).toBe('guest-cart'))
+  })
+
   it.each(['branch', 'session', 'branch round trip'] as const)('fences a response across a %s change', async (change) => {
     const old = deferred<ReturnType<typeof cart>>()
     const fresh = deferred<ReturnType<typeof cart>>()

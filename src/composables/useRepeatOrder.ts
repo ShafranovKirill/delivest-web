@@ -2,9 +2,8 @@ import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useToast } from 'primevue/usetoast'
 import { getApiErrorMessage } from '@/api/errors'
-import type { ActiveOrder } from '@/modules/order/api/order.service'
-import { useCartStore } from '@/modules/cart/stores/cart.store'
-import { useOpenCart } from '@/modules/cart/composables/useOpenCart'
+import type { ActiveOrder } from '@/modules/order'
+import { useCartStore, useOpenCart } from '@/modules/cart'
 
 export function useRepeatOrder() {
   const { t } = useI18n()

@@ -5,7 +5,7 @@ import { useCartStore } from '../stores/cart.store'
 import { reasonsText } from '../utils/promoText'
 import { useI18n } from 'vue-i18n'
 import CartPromotionHints from './CartPromotionHints.vue'
-import { useBranchStore } from '@/modules/branch/stores/branch.store'
+import { useBranchStore } from '@/modules/branch'
 
 withDefaults(defineProps<{ hintsMode?: 'list' | 'carousel' }>(), { hintsMode: 'list' })
 

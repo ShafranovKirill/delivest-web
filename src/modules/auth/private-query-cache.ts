@@ -3,7 +3,7 @@ import type { QueryClient } from '@tanstack/vue-query'
 export const MY_ORDERS_KEY = ['my-orders'] as const
 export const ADDRESSES_KEY = ['addresses'] as const
 export const ACTIVE_ORDERS_KEY = ['active-orders'] as const
-const LOYALTY_KEY = 'loyalty'
+export const LOYALTY_KEY = 'loyalty'
 
 export function identityQueryKey(key: readonly string[], identityId: string | null | undefined) {
   return [...key, identityId ?? 'guest']

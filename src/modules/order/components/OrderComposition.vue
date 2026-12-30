@@ -1,16 +1,17 @@
 <script setup lang="ts">
-import StarRewardBadge from '@/modules/account/components/StarRewardBadge.vue'
+import { StarRewardBadge } from '@/modules/shared'
+import { useBranchStore } from '@/modules/branch'
 
 import OrderPickRow from './OrderPickRow.vue'
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { intlLocale } from '@/i18n'
 import { formatPrice } from '@/utils/money'
-import { useCartStore } from '@/modules/cart/stores/cart.store'
-import CartPromotions from '@/modules/cart/components/CartPromotions.vue'
-import PromoCodeInput from '@/modules/cart/components/PromoCodeInput.vue'
+import { useCartStore } from '@/modules/cart'
+import { CartPromotions } from '@/modules/cart'
+import { PromoCodeInput } from '@/modules/cart'
 import BasketFilledIcon from '~icons/tabler/basket-filled'
-import ProductImage from '@/modules/menu/components/product/ProductImage.vue'
+import { ProductImage } from '@/modules/shared'
 
 defineProps<{ compact?: boolean }>()
 const expanded = ref(false)
@@ -24,6 +25,8 @@ const goodsLabel = computed(() => {
   return t(`order.form.goods.${rule}`, { count })
 })
 
+
+const branchStore = useBranchStore()
 </script>
 
 <template>
@@ -59,7 +62,7 @@ const goodsLabel = computed(() => {
             + {{ modifier.name
             }}<template v-if="modifier.quantity > 1"> × {{ modifier.quantity }}</template>
           </p>
-          <StarRewardBadge :amount="item.stars_reward" :quantity="item.quantity" />
+          <StarRewardBadge :enabled="branchStore.activeBranch?.branch_info?.loyalty?.enabled === true" :amount="item.stars_reward" :quantity="item.quantity" />
           <p v-if="item.gift" class="text-xs font-medium text-green-700">
             {{ t('cart.promoGift') }}
           </p>

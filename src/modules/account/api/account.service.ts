@@ -1,12 +1,12 @@
 import { api } from '@/api/client'
 import type { components } from '@/api/types'
-import type { ActiveOrder } from '@/modules/order/api/order.service'
+import type { OrdersPage } from '@/modules/shared'
 
 export type ClientAddress = components['schemas']['ClientAddress']
 export type AddressPayload = components['schemas']['ClientAddressRequest']
 
 type Envelope<T> = { data: T }
-export type OrdersPage = { data: ActiveOrder[]; next_cursor: string | null }
+export type { OrdersPage }
 
 export type LoyaltyEntry = {
   id: string

@@ -1,4 +1,4 @@
-import type { Branch } from '@/modules/branch/api/branch.service'
+import type { Branch } from '@/modules/branch'
 
 type CourierBranch = Pick<Branch, 'id' | 'branch_info'>
 

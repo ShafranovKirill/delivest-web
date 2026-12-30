@@ -11,6 +11,8 @@ vi.mock('vue-router', () => ({
   isNavigationFailure: (result: { cancelled?: boolean } | undefined) => result?.cancelled === true,
 }))
 vi.mock('@/modules/branch/stores/branch.store', () => ({ useBranchStore: () => branch }))
+vi.mock('@/modules/cart', () => ({ useCartStore: () => ({ cart: null, items: [] }) }))
+vi.mock('@/modules/auth', () => ({ useAuthStore: () => ({ client: null, sessionEpoch: 0 }) }))
 vi.mock('@/modules/menu/api/menu.service', () => ({ MenuService: { getProduct } }))
 import { useMenuStore } from '../src/modules/menu/stores/menu.store'
 import { useProductRoute } from '../src/modules/menu/composables/useProductRoute'
