@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { computed, inject, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useProximityImageSource } from '@/modules/shared/composables/useProximityImageSource'
-import { productImageSrcset, type PhotoVariant } from '../../utils/productImageSources'
-import { useProductImageState } from '../../composables/useProductImageState'
-import { productPhotoQueueKey, type ProductPhotoHandle } from '../../utils/productPhotoQueue'
-import SvgArtwork from '@/modules/shared/components/ui/SvgArtwork.vue'
+import { productImageSrcset, type PhotoVariant } from '../utils/productImageSources'
+import { useProductImageState } from '../composables/useProductImageState'
+import { productPhotoQueueKey, type ProductPhotoHandle } from '../utils/productPhotoQueue'
+import SvgArtwork from './ui/SvgArtwork.vue'
 import placeholderArtwork from '@/assets/illustrations/product-placeholder.svg?raw'
 
 const props = withDefaults(

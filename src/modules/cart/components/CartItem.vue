@@ -1,26 +1,28 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, inject, ref } from 'vue'
 import { getApiErrorMessage } from '@/api/errors'
 import { useOpenPromoGiftChoice } from '../composables/useOpenPromoGiftChoice'
-import StarRewardBadge from '@/modules/account/components/StarRewardBadge.vue'
+import { StarRewardBadge } from '@/modules/shared'
 
 import { formatPrice } from '@/utils/money'
 import type { CartItem } from '@/modules/cart/api/cart.service.ts'
 import { useCartStore } from '../stores/cart.store.ts'
-import ProductImage from '@/modules/menu/components/product/ProductImage.vue'
+import { ProductImage } from '@/modules/shared'
 import { useI18n } from 'vue-i18n'
-import { useRouter } from 'vue-router'
-import { useBranchStore } from '@/modules/branch/stores/branch.store'
+import { isNavigationFailure, useRouter } from 'vue-router'
+import { useBranchStore } from '@/modules/branch'
 import { useDesktopModalStore } from '@/modules/widgets/modal/desktop-modal/stores/modal.store.ts'
 import { useMobileModalStore } from '@/modules/widgets/modal/mobile-modal/stores/modal.store.ts'
-import { useMenuStore } from '@/modules/menu/stores/menu.store'
-import { PRODUCT_QUERY_KEY } from '@/modules/menu/composables/useProductRoute'
+import { PRODUCT_QUERY_KEY, cartEditCoordinatorKey } from '@/modules/shared'
+import { useAuthStore } from '@/modules/auth'
 
 const props = defineProps<{
   item: CartItem
 }>()
 
 const cartStore = useCartStore()
+const authStore = useAuthStore()
+const editCoordinator = inject(cartEditCoordinatorKey, null)
 const openGiftChoice = useOpenPromoGiftChoice()
 const giftPromotion = computed(() =>
   props.item.gift
@@ -33,7 +35,6 @@ const giftPromotion = computed(() =>
 )
 const { t } = useI18n()
 const router = useRouter()
-const menuStore = useMenuStore()
 const branchStore = useBranchStore()
 const desktopModalStore = useDesktopModalStore()
 const mobileModalStore = useMobileModalStore()
@@ -56,13 +57,23 @@ function handleEdit() {
 
   desktopModalStore.closeModal()
   mobileModalStore.closeModal()
-  menuStore.returnToCart = true
-  menuStore.editingKey = props.item.key
-  router.push({
+  const intent = cartStore.cart?.id ? {
+    branchId: branchStore.activeBranch!.id,
+    cartId: cartStore.cart.id,
+    productId: props.item.product_id,
+    itemKey: props.item.key,
+    sessionEpoch: authStore.sessionEpoch,
+    ownerId: authStore.client?.id ?? 'guest',
+  } : null
+  if (intent) editCoordinator?.set(intent)
+  void router.push({
     name: 'menu',
     params: { slug },
     query: { [PRODUCT_QUERY_KEY]: props.item.product_id },
-  })
+  }).then(
+    (result) => { if (intent && isNavigationFailure(result)) editCoordinator?.clear(intent) },
+    () => { if (intent) editCoordinator?.clear(intent) },
+  )
 }
 
 function handleDecrease() {
@@ -111,7 +122,7 @@ function handleIncrease() {
           </template>
         </p>
 
-        <StarRewardBadge :amount="item.stars_reward" :quantity="item.quantity" class="mt-2" />
+        <StarRewardBadge :enabled="branchStore.activeBranch?.branch_info?.loyalty?.enabled === true" :amount="item.stars_reward" :quantity="item.quantity" class="mt-2" />
         <span
           v-if="item.stopped || item.unavailable"
           class="mt-1.5 inline-block rounded-full bg-red-50 px-2.5 py-1 text-xs font-semibold text-red-600"

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import LoyaltyCategoryButton from '@/modules/account/components/LoyaltyCategoryButton.vue'
+import { LoyaltyCategoryButton } from '@/modules/account'
 import { computed, ref, onMounted, watch, nextTick } from 'vue'
 import { useMenuQuery } from '../../composables/useMenuQuery'
 import { storeToRefs } from 'pinia'
@@ -7,7 +7,7 @@ import { useMenuStore } from '../../stores/menu.store'
 import SkeletonCategoryBar from './SkeletonCategoryBar.vue'
 import { useI18n } from 'vue-i18n'
 import { useResizeObserver } from '@vueuse/core'
-import { useBranchStore } from '@/modules/branch/stores/branch.store'
+import { useBranchStore } from '@/modules/branch'
 import { categoryDisplayName } from '../../utils/categoryDisplayName'
 
 const { data: menu, isLoading } = useMenuQuery()

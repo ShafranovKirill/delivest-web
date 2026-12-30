@@ -1,11 +1,14 @@
-import { computed, onScopeDispose, watch } from 'vue'
+import { computed, hasInjectionContext, inject, onScopeDispose, watch } from 'vue'
 import { isNavigationFailure, useRoute, useRouter } from 'vue-router'
 import { MenuService, type MenuProduct } from '../api/menu.service'
 import { useMenuStore } from '../stores/menu.store'
-import { useBranchStore } from '@/modules/branch/stores/branch.store'
+import { useBranchStore } from '@/modules/branch'
 import { createProductLoader } from './productLoader'
+import { PRODUCT_QUERY_KEY, cartEditCoordinatorKey, matchesCartEditIntent } from '@/modules/shared'
+import { useCartStore } from '@/modules/cart'
+import { useAuthStore } from '@/modules/auth'
 
-export const PRODUCT_QUERY_KEY = 'product'
+export { PRODUCT_QUERY_KEY }
 export function productKey(product: Pick<MenuProduct, 'id' | 'slug'>): string {
   return product.slug || product.id!
 }
@@ -15,6 +18,9 @@ export function useProductRoute() {
   const router = useRouter()
   const menuStore = useMenuStore()
   const branch = useBranchStore()
+  const cart = useCartStore()
+  const auth = useAuthStore()
+  const editCoordinator = hasInjectionContext() ? inject(cartEditCoordinatorKey, null) : null
   let pushedByUs = false
   let pushedKey: string | null = null
   let pushedBranch: string | undefined
@@ -58,6 +64,15 @@ export function useProductRoute() {
       return
     }
     if (closingPush) return
+    const edit = editCoordinator?.take()
+    if (edit && matchesCartEditIntent(edit, {
+      branchId, cartId: cart.cart?.id ?? '', productId: key,
+      sessionEpoch: auth.sessionEpoch, ownerId: auth.client?.id ?? 'guest',
+      itemKeys: cart.items.map((item) => item.key),
+    })) {
+      menuStore.returnToCart = true
+      menuStore.editingKey = edit.itemKey
+    }
     const product = menuStore.activeProduct
     if (shownBranch === branchId && menuStore.isProductModalOpen && product && [product.id, product.slug].includes(key)) return
     retry()

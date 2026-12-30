@@ -1,0 +1,12 @@
+# Корзина и доставка Vue
+
+`applies_to`: `src/modules/cart/`, `src/modules/fulfillment/` и их потребители.
+`read_when`: перед изменением суммы, адреса, ветки, quote или отображения доставки.
+
+Фактические точки входа: `src/modules/fulfillment/composables/useDeliveryQuote.ts`, `src/modules/cart/stores/cart.store.ts`, `tests/delivery-quote-summary.test.ts`. Сначала подтвердите их текущий контракт. `useDeliveryQuote` принимает реактивную сумму из публичного контракта вызывающего компонента. Одно вычисленное значение subtotal входит в query key и возвращается composable. Query function читает зафиксированные значения из query key и передаёт AbortSignal в `DeliveryService.quote`. При изменении корзины не замораживайте сумму снимком вне реактивного ключа. Ответ для старой ветки, адреса или суммы не должен разблокировать оформление с новой комбинацией. Проверяйте `pending`, `blocked`, отсутствие координат и ошибку запроса вместе с UI.
+
+Пример допустимого вызова: `useDeliveryQuote(() => cartStore.totalAmount)` в корзине либо передача `:subtotal="cartStore.totalAmount"` в компонент доставки из внешнего модуля. Fulfillment не импортирует Cart, включая type-only импорты. Ошибка: quote на сумму до удаления позиции оказывается виден после удаления. Обнаружение: быстро менять количество/адрес при задержанном ответе, сверить сумму и блокировку. Адресная проверка из корня `client/`: `pnpm exec vitest run tests/delivery-quote-summary.test.ts tests/manual-delivery-flow.test.ts`; затем `pnpm run type-check`. Взаимодействие в настоящем браузере и CI фиксируйте отдельными результатами, если их проводили. Сценарий позднего ответа при смене суммы — критерий review; не утверждайте, что текущий unit test уже покрывает его без чтения теста.
+
+В пилоте 02 корзина и оформление импортируют useDeliveryQuote из `@/modules/fulfillment`. Внутри модуля используйте прямые относительные пути. Не добавляйте скрытое чтение cart или импорт собственного index. Не редактируйте сгенерированный src/api/types.ts вручную.
+
+При смене филиала, суммы или координат [тест гонки](../tests/delivery-quote-race.test.ts) возвращается к тому же ключу A и завершает запросы в порядке A2, B, A1. До ответа A2 оформление блокируется, поздние ответы не меняют цену. Выполните `pnpm exec vitest run tests/delivery-quote-race.test.ts tests/client-regression.test.ts tests/checkout-payload.test.ts`. CI запускает `pnpm test:regression`, `node --test tests/athena-module-graph.test.mjs` и `node tools/athena-module-graph.mjs`. Граф проверяет обратное направление, включая типы и реэкспорты.

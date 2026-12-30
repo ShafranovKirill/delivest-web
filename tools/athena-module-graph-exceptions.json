@@ -1,0 +1,2536 @@
+[
+  {
+    "consumer": "account",
+    "target": "auth",
+    "reason": "Runtime cycle direction",
+    "owner": "account",
+    "remove_when": "Remove this direction or break the runtime cycle."
+  },
+  {
+    "consumer": "account",
+    "target": "branch",
+    "reason": "Runtime cycle direction",
+    "owner": "account",
+    "remove_when": "Remove this direction or break the runtime cycle."
+  },
+  {
+    "consumer": "account",
+    "target": "fulfillment",
+    "reason": "Runtime cycle direction",
+    "owner": "account",
+    "remove_when": "Remove this direction or break the runtime cycle."
+  },
+  {
+    "consumer": "analytics",
+    "target": "auth",
+    "reason": "Runtime cycle direction",
+    "owner": "analytics",
+    "remove_when": "Remove this direction or break the runtime cycle."
+  },
+  {
+    "consumer": "analytics",
+    "target": "branch",
+    "reason": "Runtime cycle direction",
+    "owner": "analytics",
+    "remove_when": "Remove this direction or break the runtime cycle."
+  },
+  {
+    "consumer": "analytics",
+    "target": "menu",
+    "reason": "Runtime cycle direction",
+    "owner": "analytics",
+    "remove_when": "Remove this direction or break the runtime cycle."
+  },
+  {
+    "consumer": "auth",
+    "target": "account",
+    "reason": "Runtime cycle direction",
+    "owner": "auth",
+    "remove_when": "Remove this direction or break the runtime cycle."
+  },
+  {
+    "consumer": "auth",
+    "target": "branch",
+    "reason": "Runtime cycle direction",
+    "owner": "auth",
+    "remove_when": "Remove this direction or break the runtime cycle."
+  },
+  {
+    "consumer": "auth",
+    "target": "pwa",
+    "reason": "Runtime cycle direction",
+    "owner": "auth",
+    "remove_when": "Remove this direction or break the runtime cycle."
+  },
+  {
+    "consumer": "auth",
+    "target": "widgets",
+    "reason": "Runtime cycle direction",
+    "owner": "auth",
+    "remove_when": "Remove this direction or break the runtime cycle."
+  },
+  {
+    "consumer": "branch",
+    "target": "analytics",
+    "reason": "Runtime cycle direction",
+    "owner": "branch",
+    "remove_when": "Remove this direction or break the runtime cycle."
+  },
+  {
+    "consumer": "branch",
+    "target": "auth",
+    "reason": "Runtime cycle direction",
+    "owner": "branch",
+    "remove_when": "Remove this direction or break the runtime cycle."
+  },
+  {
+    "consumer": "branch",
+    "target": "fulfillment",
+    "reason": "Runtime cycle direction",
+    "owner": "branch",
+    "remove_when": "Remove this direction or break the runtime cycle."
+  },
+  {
+    "consumer": "branch",
+    "target": "widgets",
+    "reason": "Runtime cycle direction",
+    "owner": "branch",
+    "remove_when": "Remove this direction or break the runtime cycle."
+  },
+  {
+    "consumer": "cart",
+    "target": "analytics",
+    "reason": "Runtime cycle direction",
+    "owner": "cart",
+    "remove_when": "Remove this direction or break the runtime cycle."
+  },
+  {
+    "consumer": "cart",
+    "target": "auth",
+    "reason": "Runtime cycle direction",
+    "owner": "cart",
+    "remove_when": "Remove this direction or break the runtime cycle."
+  },
+  {
+    "consumer": "cart",
+    "target": "branch",
+    "reason": "Runtime cycle direction",
+    "owner": "cart",
+    "remove_when": "Remove this direction or break the runtime cycle."
+  },
+  {
+    "consumer": "cart",
+    "target": "fulfillment",
+    "reason": "Runtime cycle direction",
+    "owner": "cart",
+    "remove_when": "Remove this direction or break the runtime cycle."
+  },
+  {
+    "consumer": "cart",
+    "target": "widgets",
+    "reason": "Runtime cycle direction",
+    "owner": "cart",
+    "remove_when": "Remove this direction or break the runtime cycle."
+  },
+  {
+    "consumer": "franchise",
+    "target": "settings",
+    "reason": "Runtime cycle direction",
+    "owner": "franchise",
+    "remove_when": "Remove this direction or break the runtime cycle."
+  },
+  {
+    "consumer": "fulfillment",
+    "target": "account",
+    "reason": "Runtime cycle direction",
+    "owner": "fulfillment",
+    "remove_when": "Remove this direction or break the runtime cycle."
+  },
+  {
+    "consumer": "fulfillment",
+    "target": "analytics",
+    "reason": "Runtime cycle direction",
+    "owner": "fulfillment",
+    "remove_when": "Remove this direction or break the runtime cycle."
+  },
+  {
+    "consumer": "fulfillment",
+    "target": "auth",
+    "reason": "Runtime cycle direction",
+    "owner": "fulfillment",
+    "remove_when": "Remove this direction or break the runtime cycle."
+  },
+  {
+    "consumer": "fulfillment",
+    "target": "branch",
+    "reason": "Runtime cycle direction",
+    "owner": "fulfillment",
+    "remove_when": "Remove this direction or break the runtime cycle."
+  },
+  {
+    "consumer": "fulfillment",
+    "target": "widgets",
+    "reason": "Runtime cycle direction",
+    "owner": "fulfillment",
+    "remove_when": "Remove this direction or break the runtime cycle."
+  },
+  {
+    "consumer": "menu",
+    "target": "account",
+    "reason": "Runtime cycle direction",
+    "owner": "menu",
+    "remove_when": "Remove this direction or break the runtime cycle."
+  },
+  {
+    "consumer": "menu",
+    "target": "analytics",
+    "reason": "Runtime cycle direction",
+    "owner": "menu",
+    "remove_when": "Remove this direction or break the runtime cycle."
+  },
+  {
+    "consumer": "menu",
+    "target": "auth",
+    "reason": "Runtime cycle direction",
+    "owner": "menu",
+    "remove_when": "Remove this direction or break the runtime cycle."
+  },
+  {
+    "consumer": "menu",
+    "target": "branch",
+    "reason": "Runtime cycle direction",
+    "owner": "menu",
+    "remove_when": "Remove this direction or break the runtime cycle."
+  },
+  {
+    "consumer": "menu",
+    "target": "cart",
+    "reason": "Runtime cycle direction",
+    "owner": "menu",
+    "remove_when": "Remove this direction or break the runtime cycle."
+  },
+  {
+    "consumer": "menu",
+    "target": "fulfillment",
+    "reason": "Runtime cycle direction",
+    "owner": "menu",
+    "remove_when": "Remove this direction or break the runtime cycle."
+  },
+  {
+    "consumer": "menu",
+    "target": "notifications",
+    "reason": "Runtime cycle direction",
+    "owner": "menu",
+    "remove_when": "Remove this direction or break the runtime cycle."
+  },
+  {
+    "consumer": "menu",
+    "target": "order",
+    "reason": "Runtime cycle direction",
+    "owner": "menu",
+    "remove_when": "Remove this direction or break the runtime cycle."
+  },
+  {
+    "consumer": "menu",
+    "target": "stock",
+    "reason": "Runtime cycle direction",
+    "owner": "menu",
+    "remove_when": "Remove this direction or break the runtime cycle."
+  },
+  {
+    "consumer": "notifications",
+    "target": "auth",
+    "reason": "Runtime cycle direction",
+    "owner": "notifications",
+    "remove_when": "Remove this direction or break the runtime cycle."
+  },
+  {
+    "consumer": "notifications",
+    "target": "branch",
+    "reason": "Runtime cycle direction",
+    "owner": "notifications",
+    "remove_when": "Remove this direction or break the runtime cycle."
+  },
+  {
+    "consumer": "notifications",
+    "target": "cart",
+    "reason": "Runtime cycle direction",
+    "owner": "notifications",
+    "remove_when": "Remove this direction or break the runtime cycle."
+  },
+  {
+    "consumer": "notifications",
+    "target": "pwa",
+    "reason": "Runtime cycle direction",
+    "owner": "notifications",
+    "remove_when": "Remove this direction or break the runtime cycle."
+  },
+  {
+    "consumer": "order",
+    "target": "account",
+    "reason": "Runtime cycle direction",
+    "owner": "order",
+    "remove_when": "Remove this direction or break the runtime cycle."
+  },
+  {
+    "consumer": "order",
+    "target": "analytics",
+    "reason": "Runtime cycle direction",
+    "owner": "order",
+    "remove_when": "Remove this direction or break the runtime cycle."
+  },
+  {
+    "consumer": "order",
+    "target": "auth",
+    "reason": "Runtime cycle direction",
+    "owner": "order",
+    "remove_when": "Remove this direction or break the runtime cycle."
+  },
+  {
+    "consumer": "order",
+    "target": "branch",
+    "reason": "Runtime cycle direction",
+    "owner": "order",
+    "remove_when": "Remove this direction or break the runtime cycle."
+  },
+  {
+    "consumer": "order",
+    "target": "cart",
+    "reason": "Runtime cycle direction",
+    "owner": "order",
+    "remove_when": "Remove this direction or break the runtime cycle."
+  },
+  {
+    "consumer": "order",
+    "target": "fulfillment",
+    "reason": "Runtime cycle direction",
+    "owner": "order",
+    "remove_when": "Remove this direction or break the runtime cycle."
+  },
+  {
+    "consumer": "order",
+    "target": "pwa",
+    "reason": "Runtime cycle direction",
+    "owner": "order",
+    "remove_when": "Remove this direction or break the runtime cycle."
+  },
+  {
+    "consumer": "order",
+    "target": "widgets",
+    "reason": "Runtime cycle direction",
+    "owner": "order",
+    "remove_when": "Remove this direction or break the runtime cycle."
+  },
+  {
+    "consumer": "pwa",
+    "target": "auth",
+    "reason": "Runtime cycle direction",
+    "owner": "pwa",
+    "remove_when": "Remove this direction or break the runtime cycle."
+  },
+  {
+    "consumer": "settings",
+    "target": "franchise",
+    "reason": "Runtime cycle direction",
+    "owner": "settings",
+    "remove_when": "Remove this direction or break the runtime cycle."
+  },
+  {
+    "consumer": "stock",
+    "target": "branch",
+    "reason": "Runtime cycle direction",
+    "owner": "stock",
+    "remove_when": "Remove this direction or break the runtime cycle."
+  },
+  {
+    "consumer": "stock",
+    "target": "menu",
+    "reason": "Runtime cycle direction",
+    "owner": "stock",
+    "remove_when": "Remove this direction or break the runtime cycle."
+  },
+  {
+    "consumer": "widgets",
+    "target": "auth",
+    "reason": "Runtime cycle direction",
+    "owner": "widgets",
+    "remove_when": "Remove this direction or break the runtime cycle."
+  },
+  {
+    "consumer": "widgets",
+    "target": "branch",
+    "reason": "Runtime cycle direction",
+    "owner": "widgets",
+    "remove_when": "Remove this direction or break the runtime cycle."
+  },
+  {
+    "consumer": "widgets",
+    "target": "cart",
+    "reason": "Runtime cycle direction",
+    "owner": "widgets",
+    "remove_when": "Remove this direction or break the runtime cycle."
+  },
+  {
+    "consumer": "widgets",
+    "target": "order",
+    "reason": "Runtime cycle direction",
+    "owner": "widgets",
+    "remove_when": "Remove this direction or break the runtime cycle."
+  },
+  {
+    "consumer": "App.vue",
+    "target": "modules/auth/stores/auth.store.ts",
+    "reason": "External deep runtime import",
+    "owner": "App.vue",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "App.vue",
+    "target": "modules/branch/composables/useStorefrontUpdates.ts",
+    "reason": "External deep runtime import",
+    "owner": "App.vue",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "App.vue",
+    "target": "modules/branch/stores/branch.store.ts",
+    "reason": "External deep runtime import",
+    "owner": "App.vue",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "App.vue",
+    "target": "modules/franchise/composables/useBrandColor.ts",
+    "reason": "External deep runtime import",
+    "owner": "App.vue",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "App.vue",
+    "target": "modules/franchise/stores/franchise.store.ts",
+    "reason": "External deep runtime import",
+    "owner": "App.vue",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "App.vue",
+    "target": "modules/settings/stores/locale.store.ts",
+    "reason": "External deep runtime import",
+    "owner": "App.vue",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "App.vue",
+    "target": "modules/settings/stores/theme.store.ts",
+    "reason": "External deep runtime import",
+    "owner": "App.vue",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "App.vue",
+    "target": "modules/shared/components/ui/AppToast.vue",
+    "reason": "External deep runtime import",
+    "owner": "App.vue",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "api/socket.ts",
+    "target": "modules/auth/api/auth-session.js",
+    "reason": "External deep runtime import",
+    "owner": "api",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "api/storefront.ts",
+    "target": "modules/analytics/metrika.ts",
+    "reason": "External deep type import",
+    "owner": "api",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "api/storefront.ts",
+    "target": "modules/branch/api/branch.service.ts",
+    "reason": "External deep type import",
+    "owner": "api",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "api/storefront.ts",
+    "target": "modules/cart/api/cart.service.ts",
+    "reason": "External deep type import",
+    "owner": "api",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "api/storefront.ts",
+    "target": "modules/franchise/api/franchise.service.ts",
+    "reason": "External deep type import",
+    "owner": "api",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "api/storefront.ts",
+    "target": "modules/menu/api/menu.service.ts",
+    "reason": "External deep type import",
+    "owner": "api",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "api/storefront.ts",
+    "target": "modules/order/api/order.service.ts",
+    "reason": "External deep type import",
+    "owner": "api",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "api/storefront.ts",
+    "target": "modules/stock/api/stock.service.ts",
+    "reason": "External deep type import",
+    "owner": "api",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "layouts/MainLayout.vue",
+    "target": "modules/analytics/useFunnelAnalytics.ts",
+    "reason": "External deep runtime import",
+    "owner": "layouts",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "layouts/MainLayout.vue",
+    "target": "modules/analytics/useMetrikaAnalytics.ts",
+    "reason": "External deep runtime import",
+    "owner": "layouts",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "layouts/MainLayout.vue",
+    "target": "modules/analytics/useMobileCampaign.ts",
+    "reason": "External deep runtime import",
+    "owner": "layouts",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "layouts/MainLayout.vue",
+    "target": "modules/analytics/useSourceClaim.ts",
+    "reason": "External deep runtime import",
+    "owner": "layouts",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "layouts/MainLayout.vue",
+    "target": "modules/analytics/useTopMailAnalytics.ts",
+    "reason": "External deep runtime import",
+    "owner": "layouts",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "layouts/MainLayout.vue",
+    "target": "modules/auth/components/AuthModal.vue",
+    "reason": "External deep runtime import",
+    "owner": "layouts",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "layouts/MainLayout.vue",
+    "target": "modules/auth/components/ProfileDialog.vue",
+    "reason": "External deep runtime import",
+    "owner": "layouts",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "layouts/MainLayout.vue",
+    "target": "modules/auth/stores/auth.store.ts",
+    "reason": "External deep runtime import",
+    "owner": "layouts",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "layouts/MainLayout.vue",
+    "target": "modules/branch/components/BranchSelectModal.vue",
+    "reason": "External deep runtime import",
+    "owner": "layouts",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "layouts/MainLayout.vue",
+    "target": "modules/branch/stores/branch.store.ts",
+    "reason": "External deep runtime import",
+    "owner": "layouts",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "layouts/MainLayout.vue",
+    "target": "modules/fulfillment/components/AddressPrompt.vue",
+    "reason": "External deep runtime import",
+    "owner": "layouts",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "layouts/MainLayout.vue",
+    "target": "modules/fulfillment/components/FulfillmentPicker.vue",
+    "reason": "External deep runtime import",
+    "owner": "layouts",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "layouts/MainLayout.vue",
+    "target": "modules/order/composables/useLiveOrders.ts",
+    "reason": "External deep runtime import",
+    "owner": "layouts",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "layouts/MainLayout.vue",
+    "target": "modules/shared/stores/viewport.store.ts",
+    "reason": "External deep runtime import",
+    "owner": "layouts",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "layouts/MainLayout.vue",
+    "target": "modules/widgets/contacts/components/ContactModal.vue",
+    "reason": "External deep runtime import",
+    "owner": "layouts",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "layouts/MainLayout.vue",
+    "target": "modules/widgets/footer/MainFooter.vue",
+    "reason": "External deep runtime import",
+    "owner": "layouts",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "layouts/MainLayout.vue",
+    "target": "modules/widgets/header/MainHeader.vue",
+    "reason": "External deep runtime import",
+    "owner": "layouts",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "layouts/MainLayout.vue",
+    "target": "modules/widgets/header/TopBar.vue",
+    "reason": "External deep runtime import",
+    "owner": "layouts",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "layouts/MainLayout.vue",
+    "target": "modules/widgets/modal/desktop-modal/components/UniversalDesktopModal.vue",
+    "reason": "External deep runtime import",
+    "owner": "layouts",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "layouts/MainLayout.vue",
+    "target": "modules/widgets/modal/mobile-modal/components/UniversalMobileModal.vue",
+    "reason": "External deep runtime import",
+    "owner": "layouts",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "layouts/MainLayout.vue",
+    "target": "modules/widgets/sidebar/MainSidebar.vue",
+    "reason": "External deep runtime import",
+    "owner": "layouts",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "main.ts",
+    "target": "modules/auth/api/auth.interceptor.ts",
+    "reason": "External deep runtime import",
+    "owner": "main.ts",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "main.ts",
+    "target": "modules/auth/stores/auth.store.ts",
+    "reason": "External deep runtime import",
+    "owner": "main.ts",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "main.ts",
+    "target": "modules/franchise/composables/useBrandLogo.ts",
+    "reason": "External deep runtime import",
+    "owner": "main.ts",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "main.ts",
+    "target": "modules/franchise/stores/franchise.store.ts",
+    "reason": "External deep runtime import",
+    "owner": "main.ts",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "main.ts",
+    "target": "modules/franchise/utils/brandLogoPreload.ts",
+    "reason": "External deep runtime import",
+    "owner": "main.ts",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "main.ts",
+    "target": "modules/pwa/registerServiceWorker.ts",
+    "reason": "External deep runtime import",
+    "owner": "main.ts",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "router/index.ts",
+    "target": "modules/account/views/AddressesView.vue",
+    "reason": "External deep runtime import",
+    "owner": "router",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "router/index.ts",
+    "target": "modules/branch/views/BranchInfoView.vue",
+    "reason": "External deep runtime import",
+    "owner": "router",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "router/index.ts",
+    "target": "modules/branch/views/SelectBranchView.vue",
+    "reason": "External deep runtime import",
+    "owner": "router",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "router/index.ts",
+    "target": "modules/franchise/views/LegalDocumentView.vue",
+    "reason": "External deep runtime import",
+    "owner": "router",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "router/index.ts",
+    "target": "modules/menu/views/MenuView.vue",
+    "reason": "External deep runtime import",
+    "owner": "router",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "router/index.ts",
+    "target": "modules/notifications/views/NotificationChannelsView.vue",
+    "reason": "External deep runtime import",
+    "owner": "router",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "router/index.ts",
+    "target": "modules/order/views/CheckoutView.vue",
+    "reason": "External deep runtime import",
+    "owner": "router",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "router/index.ts",
+    "target": "modules/stock/views/StockView.vue",
+    "reason": "External deep runtime import",
+    "owner": "router",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "router/index.ts",
+    "target": "modules/widgets/contacts/views/ContactsView.vue",
+    "reason": "External deep runtime import",
+    "owner": "router",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "router/middleware/branch.middleware.ts",
+    "target": "modules/branch/stores/branch.store.ts",
+    "reason": "External deep runtime import",
+    "owner": "router",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "router/primeSession.ts",
+    "target": "modules/auth/private-query-cache.ts",
+    "reason": "External deep runtime import",
+    "owner": "router",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "router/primeSession.ts",
+    "target": "modules/auth/stores/auth.store.ts",
+    "reason": "External deep runtime import",
+    "owner": "router",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "router/primeSession.ts",
+    "target": "modules/branch/stores/branch.store.ts",
+    "reason": "External deep runtime import",
+    "owner": "router",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "router/primeSession.ts",
+    "target": "modules/cart/stores/cart.store.ts",
+    "reason": "External deep runtime import",
+    "owner": "router",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "router/primeSession.ts",
+    "target": "modules/order/api/order.service.ts",
+    "reason": "External deep runtime import",
+    "owner": "router",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/account/components/AddressCard.vue",
+    "target": "modules/shared/utils/address.ts",
+    "reason": "Deep runtime import",
+    "owner": "account",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/account/components/AddressEditorDialog.vue",
+    "target": "modules/franchise/stores/franchise.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "account",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/account/components/AddressEditorDialog.vue",
+    "target": "modules/fulfillment/components/MapDialog.vue",
+    "reason": "Deep runtime import",
+    "owner": "account",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/account/components/AddressEditorDialog.vue",
+    "target": "modules/fulfillment/components/PaneSkeleton.vue",
+    "reason": "Deep runtime import",
+    "owner": "account",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/account/components/AddressEditorDialog.vue",
+    "target": "modules/fulfillment/utils/deliveryAddress.ts",
+    "reason": "Deep runtime import",
+    "owner": "account",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/account/components/AddressEditorDialog.vue",
+    "target": "modules/fulfillment/utils/panes.ts",
+    "reason": "Deep runtime import",
+    "owner": "account",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/account/components/AddressFormDialog.vue",
+    "target": "modules/shared/components/AddressFields.vue",
+    "reason": "Deep runtime import",
+    "owner": "account",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/account/components/AddressFormDialog.vue",
+    "target": "modules/shared/components/ui/ResponsiveSheet.vue",
+    "reason": "Deep runtime import",
+    "owner": "account",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/account/components/AddressFormDialog.vue",
+    "target": "modules/shared/utils/addressForm.ts",
+    "reason": "Deep runtime import",
+    "owner": "account",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/account/components/LoyaltyCategoryButton.vue",
+    "target": "modules/auth/stores/auth.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "account",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/account/composables/useAddressesQuery.ts",
+    "target": "modules/auth/private-query-cache.ts",
+    "reason": "Deep runtime import",
+    "owner": "account",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/account/composables/useAddressesQuery.ts",
+    "target": "modules/auth/stores/auth.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "account",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/account/composables/useLoyaltyQuery.ts",
+    "target": "modules/auth/stores/auth.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "account",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/account/composables/useMyOrdersQuery.ts",
+    "target": "modules/auth/private-query-cache.ts",
+    "reason": "Deep runtime import",
+    "owner": "account",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/account/composables/useMyOrdersQuery.ts",
+    "target": "modules/auth/stores/auth.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "account",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/account/views/AddressesView.vue",
+    "target": "modules/auth/components/AuthRequired.vue",
+    "reason": "Deep runtime import",
+    "owner": "account",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/account/views/AddressesView.vue",
+    "target": "modules/auth/stores/auth.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "account",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/account/views/AddressesView.vue",
+    "target": "modules/franchise/stores/franchise.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "account",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/account/views/AddressesView.vue",
+    "target": "modules/shared/components/ui/EmptyState.vue",
+    "reason": "Deep runtime import",
+    "owner": "account",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/account/views/AddressesView.vue",
+    "target": "modules/shared/components/ui/PageShell.vue",
+    "reason": "Deep runtime import",
+    "owner": "account",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/account/views/AddressesView.vue",
+    "target": "modules/shared/components/ui/SkeletonList.vue",
+    "reason": "Deep runtime import",
+    "owner": "account",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/analytics/useFunnelAnalytics.ts",
+    "target": "modules/auth/stores/auth.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "analytics",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/analytics/useFunnelAnalytics.ts",
+    "target": "modules/branch/stores/branch.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "analytics",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/analytics/useMetrikaAnalytics.ts",
+    "target": "modules/auth/stores/auth.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "analytics",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/analytics/useMetrikaAnalytics.ts",
+    "target": "modules/branch/stores/branch.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "analytics",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/analytics/useMetrikaAnalytics.ts",
+    "target": "modules/cart/api/cart.service.ts",
+    "reason": "Deep type import",
+    "owner": "analytics",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/analytics/useMetrikaAnalytics.ts",
+    "target": "modules/menu/stores/menu.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "analytics",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/analytics/useMobileCampaign.ts",
+    "target": "modules/auth/stores/auth.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "analytics",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/analytics/useSourceClaim.ts",
+    "target": "modules/auth/stores/auth.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "analytics",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/analytics/useSourceClaim.ts",
+    "target": "modules/branch/stores/branch.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "analytics",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/analytics/useTopMailAnalytics.ts",
+    "target": "modules/branch/stores/branch.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "analytics",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/auth/components/AuthCallStep.vue",
+    "target": "modules/widgets/contacts/utils/tel-format.ts",
+    "reason": "Deep runtime import",
+    "owner": "auth",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/auth/components/AuthConsent.vue",
+    "target": "modules/franchise/composables/useLegalLinks.ts",
+    "reason": "Deep runtime import",
+    "owner": "auth",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/auth/components/AuthFlashStep.vue",
+    "target": "modules/widgets/contacts/utils/tel-format.ts",
+    "reason": "Deep runtime import",
+    "owner": "auth",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/auth/components/AuthModal.vue",
+    "target": "modules/shared/components/ui/ResponsiveSheet.vue",
+    "reason": "Deep runtime import",
+    "owner": "auth",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/auth/components/AuthPhoneStep.vue",
+    "target": "modules/shared/components/PhoneInput.vue",
+    "reason": "Deep runtime import",
+    "owner": "auth",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/auth/components/AuthPhoneStep.vue",
+    "target": "modules/shared/utils/phoneFormat.ts",
+    "reason": "Deep runtime import",
+    "owner": "auth",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/auth/components/AuthPhoneStep.vue",
+    "target": "modules/widgets/contacts/utils/tel-format.ts",
+    "reason": "Deep runtime import",
+    "owner": "auth",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/auth/components/AuthRequired.vue",
+    "target": "modules/shared/components/ui/EmptyState.vue",
+    "reason": "Deep runtime import",
+    "owner": "auth",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/auth/components/ProfileDialog.vue",
+    "target": "modules/account/composables/useLoyaltyQuery.ts",
+    "reason": "Deep runtime import",
+    "owner": "auth",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/auth/components/ProfileDialog.vue",
+    "target": "modules/branch/composables/useBranchNavigation.ts",
+    "reason": "Deep runtime import",
+    "owner": "auth",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/auth/components/ProfileDialog.vue",
+    "target": "modules/shared/components/ui/ResponsiveSheet.vue",
+    "reason": "Deep runtime import",
+    "owner": "auth",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/auth/components/ProfileDialog.vue",
+    "target": "modules/widgets/contacts/utils/tel-format.ts",
+    "reason": "Deep runtime import",
+    "owner": "auth",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/auth/components/SidebarUserPanel.vue",
+    "target": "modules/account/composables/useLoyaltyQuery.ts",
+    "reason": "Deep runtime import",
+    "owner": "auth",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/auth/components/SidebarUserPanel.vue",
+    "target": "modules/widgets/contacts/utils/tel-format.ts",
+    "reason": "Deep runtime import",
+    "owner": "auth",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/auth/components/SidebarUserPanel.vue",
+    "target": "modules/widgets/sidebar/SidebarNav.vue",
+    "reason": "Deep runtime import",
+    "owner": "auth",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/auth/components/SidebarUserPanel.vue",
+    "target": "modules/widgets/sidebar/sidebar.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "auth",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/auth/composables/useAccountLinks.ts",
+    "target": "modules/branch/stores/branch.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "auth",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/auth/stores/auth.store.ts",
+    "target": "modules/franchise/stores/franchise.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "auth",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/auth/stores/auth.store.ts",
+    "target": "modules/pwa/utils/subscription.ts",
+    "reason": "Deep runtime import",
+    "owner": "auth",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/branch/components/BranchInfoBar.vue",
+    "target": "modules/franchise/stores/franchise.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "branch",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/branch/components/BranchInfoBarMobile.vue",
+    "target": "modules/franchise/stores/franchise.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "branch",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/branch/components/BranchInfoBarMobile.vue",
+    "target": "modules/widgets/sidebar/sidebar.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "branch",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/branch/components/BranchSelectModal.vue",
+    "target": "modules/shared/components/ui/ResponsiveSheet.vue",
+    "reason": "Deep runtime import",
+    "owner": "branch",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/branch/components/BranchSelectModal.vue",
+    "target": "modules/shared/components/ui/SkeletonList.vue",
+    "reason": "Deep runtime import",
+    "owner": "branch",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/branch/components/BranchSelectRow.vue",
+    "target": "modules/fulfillment/components/FulfillmentIllustration.vue",
+    "reason": "Deep runtime import",
+    "owner": "branch",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/branch/components/ClosedBanner.vue",
+    "target": "modules/shared/components/ui/SvgArtwork.vue",
+    "reason": "Deep runtime import",
+    "owner": "branch",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/branch/components/ClosedCafeIllustration.vue",
+    "target": "modules/shared/components/ui/SvgArtwork.vue",
+    "reason": "Deep runtime import",
+    "owner": "branch",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/branch/composables/useStorefrontUpdates.ts",
+    "target": "modules/analytics/useMetrikaAnalytics.ts",
+    "reason": "Deep runtime import",
+    "owner": "branch",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/branch/composables/useStorefrontUpdates.ts",
+    "target": "modules/auth/stores/auth.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "branch",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/branch/composables/useStorefrontUpdates.ts",
+    "target": "modules/franchise/api/franchise.service.ts",
+    "reason": "Deep runtime import",
+    "owner": "branch",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/branch/composables/useStorefrontUpdates.ts",
+    "target": "modules/franchise/stores/franchise.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "branch",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/branch/stores/branch.store.ts",
+    "target": "modules/franchise/stores/franchise.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "branch",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/branch/views/BranchInfoView.vue",
+    "target": "modules/fulfillment/components/map/BaseMap.vue",
+    "reason": "Deep runtime import",
+    "owner": "branch",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/branch/views/BranchInfoView.vue",
+    "target": "modules/shared/components/ui/EmptyState.vue",
+    "reason": "Deep runtime import",
+    "owner": "branch",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/branch/views/BranchInfoView.vue",
+    "target": "modules/shared/components/ui/PageIllustration.vue",
+    "reason": "Deep runtime import",
+    "owner": "branch",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/branch/views/BranchInfoView.vue",
+    "target": "modules/shared/components/ui/PageShell.vue",
+    "reason": "Deep runtime import",
+    "owner": "branch",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/branch/views/BranchInfoView.vue",
+    "target": "modules/shared/components/ui/SurfaceCard.vue",
+    "reason": "Deep runtime import",
+    "owner": "branch",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/branch/views/BranchInfoView.vue",
+    "target": "modules/widgets/contacts/utils/tel-format.ts",
+    "reason": "Deep runtime import",
+    "owner": "branch",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/branch/views/SelectBranchView.vue",
+    "target": "modules/franchise/components/BrandLogo.vue",
+    "reason": "Deep runtime import",
+    "owner": "branch",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/branch/views/SelectBranchView.vue",
+    "target": "modules/shared/components/ui/SkeletonList.vue",
+    "reason": "Deep runtime import",
+    "owner": "branch",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/cart/components/CartComponent.vue",
+    "target": "modules/fulfillment/stores/fulfillment.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "cart",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/cart/components/CartComponent.vue",
+    "target": "modules/widgets/modal/desktop-modal/stores/modal.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "cart",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/cart/components/CartComponent.vue",
+    "target": "modules/widgets/modal/mobile-modal/stores/modal.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "cart",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/cart/components/CartItem.vue",
+    "target": "modules/widgets/modal/desktop-modal/stores/modal.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "cart",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/cart/components/CartItem.vue",
+    "target": "modules/widgets/modal/mobile-modal/stores/modal.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "cart",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/cart/components/CutleryIllustration.vue",
+    "target": "modules/shared/components/ui/SvgArtwork.vue",
+    "reason": "Deep runtime import",
+    "owner": "cart",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/cart/composables/useOpenCart.ts",
+    "target": "modules/shared/stores/viewport.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "cart",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/cart/composables/useOpenCart.ts",
+    "target": "modules/widgets/modal/desktop-modal/stores/modal.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "cart",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/cart/composables/useOpenCart.ts",
+    "target": "modules/widgets/modal/mobile-modal/stores/modal.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "cart",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/cart/composables/useOpenPromoGiftChoice.ts",
+    "target": "modules/shared/stores/viewport.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "cart",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/cart/composables/useOpenPromoGiftChoice.ts",
+    "target": "modules/widgets/modal/desktop-modal/stores/modal.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "cart",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/cart/composables/useOpenPromoGiftChoice.ts",
+    "target": "modules/widgets/modal/mobile-modal/stores/modal.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "cart",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/cart/stores/cart.store.ts",
+    "target": "modules/analytics/useFunnelAnalytics.ts",
+    "reason": "Deep runtime import",
+    "owner": "cart",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/cart/stores/cart.store.ts",
+    "target": "modules/auth/stores/auth.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "cart",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/cart/stores/cart.store.ts",
+    "target": "modules/franchise/stores/franchise.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "cart",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/franchise/composables/useBrandLogo.ts",
+    "target": "modules/settings/stores/theme.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "franchise",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/franchise/views/LegalDocumentView.vue",
+    "target": "modules/shared/components/ErrorComponent.vue",
+    "reason": "Deep runtime import",
+    "owner": "franchise",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/franchise/views/LegalDocumentView.vue",
+    "target": "modules/shared/components/ui/PageShell.vue",
+    "reason": "Deep runtime import",
+    "owner": "franchise",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/franchise/views/LegalDocumentView.vue",
+    "target": "modules/shared/components/ui/SkeletonText.vue",
+    "reason": "Deep runtime import",
+    "owner": "franchise",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/fulfillment/components/AddressPrompt.vue",
+    "target": "modules/auth/stores/auth.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "fulfillment",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/fulfillment/components/AddressPrompt.vue",
+    "target": "modules/branch/stores/branch.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "fulfillment",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/fulfillment/components/AddressPrompt.vue",
+    "target": "modules/shared/components/ui/ResponsiveSheet.vue",
+    "reason": "Deep runtime import",
+    "owner": "fulfillment",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/fulfillment/components/FulfillmentIllustration.vue",
+    "target": "modules/shared/components/ui/SvgArtwork.vue",
+    "reason": "Deep runtime import",
+    "owner": "fulfillment",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/fulfillment/components/FulfillmentPicker.vue",
+    "target": "modules/branch/stores/branch.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "fulfillment",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/fulfillment/components/FulfillmentPicker.vue",
+    "target": "modules/franchise/stores/franchise.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "fulfillment",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/fulfillment/components/FulfillmentSummary.vue",
+    "target": "modules/branch/stores/branch.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "fulfillment",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/fulfillment/components/FulfillmentSummary.vue",
+    "target": "modules/shared/utils/address.ts",
+    "reason": "Deep runtime import",
+    "owner": "fulfillment",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/fulfillment/components/MapDialog.vue",
+    "target": "modules/shared/components/ui/ResponsiveSheet.vue",
+    "reason": "Deep runtime import",
+    "owner": "fulfillment",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/fulfillment/components/MapDialog.vue",
+    "target": "modules/shared/stores/viewport.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "fulfillment",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/fulfillment/components/PaneSkeleton.vue",
+    "target": "modules/branch/stores/branch.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "fulfillment",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/fulfillment/components/PaneSkeleton.vue",
+    "target": "modules/franchise/stores/franchise.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "fulfillment",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/fulfillment/components/delivery/AddressEditor.vue",
+    "target": "modules/branch/stores/branch.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "fulfillment",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/fulfillment/components/delivery/AddressEditor.vue",
+    "target": "modules/franchise/stores/franchise.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "fulfillment",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/fulfillment/components/delivery/DeliveryPane.vue",
+    "target": "modules/analytics/useFunnelAnalytics.ts",
+    "reason": "Deep runtime import",
+    "owner": "fulfillment",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/fulfillment/components/delivery/DeliveryPane.vue",
+    "target": "modules/auth/stores/auth.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "fulfillment",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/fulfillment/components/delivery/DeliveryPane.vue",
+    "target": "modules/branch/stores/branch.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "fulfillment",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/fulfillment/components/delivery/DeliveryPane.vue",
+    "target": "modules/franchise/stores/franchise.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "fulfillment",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/fulfillment/components/delivery/SavedAddresses.vue",
+    "target": "modules/account/api/account.service.ts",
+    "reason": "Deep type import",
+    "owner": "fulfillment",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/fulfillment/components/delivery/SavedAddresses.vue",
+    "target": "modules/shared/utils/address.ts",
+    "reason": "Deep runtime import",
+    "owner": "fulfillment",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/fulfillment/components/delivery/SavedAddressesButton.vue",
+    "target": "modules/account/api/account.service.ts",
+    "reason": "Deep type import",
+    "owner": "fulfillment",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/fulfillment/components/delivery/SavedAddressesButton.vue",
+    "target": "modules/shared/utils/address.ts",
+    "reason": "Deep runtime import",
+    "owner": "fulfillment",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/fulfillment/components/pickup/PickupBranchCard.vue",
+    "target": "modules/branch/api/branch.service.ts",
+    "reason": "Deep type import",
+    "owner": "fulfillment",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/fulfillment/components/pickup/PickupBranchCard.vue",
+    "target": "modules/branch/composables/useBranchSchedule.ts",
+    "reason": "Deep runtime import",
+    "owner": "fulfillment",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/fulfillment/components/pickup/PickupBranchCard.vue",
+    "target": "modules/widgets/contacts/utils/tel-format.ts",
+    "reason": "Deep runtime import",
+    "owner": "fulfillment",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/fulfillment/components/pickup/PickupBranchList.vue",
+    "target": "modules/branch/api/branch.service.ts",
+    "reason": "Deep type import",
+    "owner": "fulfillment",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/fulfillment/components/pickup/PickupPane.vue",
+    "target": "modules/analytics/useFunnelAnalytics.ts",
+    "reason": "Deep runtime import",
+    "owner": "fulfillment",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/fulfillment/components/pickup/PickupPane.vue",
+    "target": "modules/branch/api/branch.service.ts",
+    "reason": "Deep type import",
+    "owner": "fulfillment",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/fulfillment/components/pickup/PickupPane.vue",
+    "target": "modules/branch/stores/branch.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "fulfillment",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/fulfillment/components/pickup/PickupPane.vue",
+    "target": "modules/franchise/stores/franchise.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "fulfillment",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/fulfillment/composables/useAddressEditor.ts",
+    "target": "modules/account/api/account.service.ts",
+    "reason": "Deep type import",
+    "owner": "fulfillment",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/fulfillment/composables/useAddressEditor.ts",
+    "target": "modules/branch/stores/branch.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "fulfillment",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/fulfillment/composables/useDeliveryAddresses.ts",
+    "target": "modules/account/composables/useAddressesQuery.ts",
+    "reason": "Deep runtime import",
+    "owner": "fulfillment",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/fulfillment/composables/useDeliveryQuote.ts",
+    "target": "modules/branch/stores/branch.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "fulfillment",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/fulfillment/composables/useDeliveryZones.ts",
+    "target": "modules/branch/stores/branch.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "fulfillment",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/fulfillment/stores/fulfillment.store.ts",
+    "target": "modules/auth/stores/auth.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "fulfillment",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/fulfillment/stores/fulfillment.store.ts",
+    "target": "modules/branch/stores/branch.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "fulfillment",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/fulfillment/stores/fulfillmentFlow.store.ts",
+    "target": "modules/auth/stores/auth.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "fulfillment",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/fulfillment/stores/fulfillmentFlow.store.ts",
+    "target": "modules/branch/stores/branch.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "fulfillment",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/fulfillment/utils/branchLocation.ts",
+    "target": "modules/branch/api/branch.service.ts",
+    "reason": "Deep type import",
+    "owner": "fulfillment",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/fulfillment/utils/deliveryAddress.ts",
+    "target": "modules/account/api/account.service.ts",
+    "reason": "Deep type import",
+    "owner": "fulfillment",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/fulfillment/utils/fulfillmentMethods.ts",
+    "target": "modules/branch/api/branch.service.ts",
+    "reason": "Deep type import",
+    "owner": "fulfillment",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/fulfillment/utils/savedMarkers.ts",
+    "target": "modules/account/api/account.service.ts",
+    "reason": "Deep type import",
+    "owner": "fulfillment",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/fulfillment/utils/savedMarkers.ts",
+    "target": "modules/shared/utils/address.ts",
+    "reason": "Deep runtime import",
+    "owner": "fulfillment",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/menu/components/product/button/AddToCartButton.vue",
+    "target": "modules/fulfillment/stores/fulfillmentFlow.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "menu",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/menu/components/product/button/AddToCartSwitch.vue",
+    "target": "modules/fulfillment/stores/fulfillmentFlow.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "menu",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/menu/components/product/modal/MobileProductModal.vue",
+    "target": "modules/shared/components/ui/ResponsiveSheet.vue",
+    "reason": "Deep runtime import",
+    "owner": "menu",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/menu/components/product/modal/ProductModal.vue",
+    "target": "modules/shared/stores/viewport.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "menu",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/menu/components/product/modal/ProductModalSkeleton.vue",
+    "target": "modules/shared/components/ui/SvgArtwork.vue",
+    "reason": "Deep runtime import",
+    "owner": "menu",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/menu/views/MenuView.vue",
+    "target": "modules/analytics/useFunnelAnalytics.ts",
+    "reason": "Deep runtime import",
+    "owner": "menu",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/menu/views/MenuView.vue",
+    "target": "modules/auth/stores/auth.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "menu",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/menu/views/MenuView.vue",
+    "target": "modules/fulfillment/components/FulfillmentSummary.vue",
+    "reason": "Deep runtime import",
+    "owner": "menu",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/menu/views/MenuView.vue",
+    "target": "modules/fulfillment/stores/fulfillment.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "menu",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/menu/views/MenuView.vue",
+    "target": "modules/notifications/components/NotificationCards.vue",
+    "reason": "Deep runtime import",
+    "owner": "menu",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/menu/views/MenuView.vue",
+    "target": "modules/shared/stores/viewport.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "menu",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/menu/views/MenuView.vue",
+    "target": "modules/stock/components/StoryStrip.vue",
+    "reason": "Deep runtime import",
+    "owner": "menu",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/menu/views/MenuView.vue",
+    "target": "modules/stock/components/StoryViewer.vue",
+    "reason": "Deep runtime import",
+    "owner": "menu",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/menu/views/MenuView.vue",
+    "target": "modules/stock/composables/useStocksQuery.ts",
+    "reason": "Deep runtime import",
+    "owner": "menu",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/notifications/components/NotificationCards.vue",
+    "target": "modules/branch/composables/useBranchNavigation.ts",
+    "reason": "Deep runtime import",
+    "owner": "notifications",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/notifications/components/NotificationCards.vue",
+    "target": "modules/cart/stores/cart.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "notifications",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/notifications/composables/useNotifications.ts",
+    "target": "modules/auth/stores/auth.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "notifications",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/notifications/composables/useNotifications.ts",
+    "target": "modules/branch/stores/branch.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "notifications",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/notifications/views/NotificationChannelsView.vue",
+    "target": "modules/auth/components/AuthRequired.vue",
+    "reason": "Deep runtime import",
+    "owner": "notifications",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/notifications/views/NotificationChannelsView.vue",
+    "target": "modules/branch/composables/useBranchNavigation.ts",
+    "reason": "Deep runtime import",
+    "owner": "notifications",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/notifications/views/NotificationChannelsView.vue",
+    "target": "modules/pwa/composables/useLoyaltyPush.ts",
+    "reason": "Deep runtime import",
+    "owner": "notifications",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/notifications/views/NotificationChannelsView.vue",
+    "target": "modules/shared/components/ui/PageShell.vue",
+    "reason": "Deep runtime import",
+    "owner": "notifications",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/order/components/CheckoutAddressSection.vue",
+    "target": "modules/fulfillment/components/delivery/DeliveryAddressForm.vue",
+    "reason": "Deep runtime import",
+    "owner": "order",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/order/components/CheckoutAddressSection.vue",
+    "target": "modules/fulfillment/utils/deliveryAddress.ts",
+    "reason": "Deep type import",
+    "owner": "order",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/order/components/CheckoutContactSection.vue",
+    "target": "modules/shared/components/PhoneInput.vue",
+    "reason": "Deep runtime import",
+    "owner": "order",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/order/components/CheckoutPaymentSection.vue",
+    "target": "modules/shared/components/ui/ResponsiveSheet.vue",
+    "reason": "Deep runtime import",
+    "owner": "order",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/order/components/OrderConsent.vue",
+    "target": "modules/franchise/composables/useLegalLinks.ts",
+    "reason": "Deep runtime import",
+    "owner": "order",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/order/components/OrderForm.vue",
+    "target": "modules/auth/stores/auth.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "order",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/order/components/OrderForm.vue",
+    "target": "modules/fulfillment/stores/fulfillment.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "order",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/order/components/OrderForm.vue",
+    "target": "modules/fulfillment/stores/fulfillmentFlow.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "order",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/order/components/OrderForm.vue",
+    "target": "modules/fulfillment/utils/deliveryAddress.ts",
+    "reason": "Deep runtime import",
+    "owner": "order",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/order/components/OrderForm.vue",
+    "target": "modules/shared/utils/address.ts",
+    "reason": "Deep runtime import",
+    "owner": "order",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/order/components/OrderSuccess.vue",
+    "target": "modules/auth/stores/auth.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "order",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/order/components/OrderSuccess.vue",
+    "target": "modules/widgets/contacts/stores/constacts.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "order",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/order/components/OrderSummary.vue",
+    "target": "modules/shared/components/ui/SurfaceCard.vue",
+    "reason": "Deep runtime import",
+    "owner": "order",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/order/components/OrderTimeSelect.vue",
+    "target": "modules/shared/components/ui/ResponsiveSheet.vue",
+    "reason": "Deep runtime import",
+    "owner": "order",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/order/components/active/ActiveOrderModal.vue",
+    "target": "modules/auth/stores/auth.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "order",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/order/components/active/ActiveOrderModal.vue",
+    "target": "modules/pwa/components/OrderPushPrompt.vue",
+    "reason": "Deep runtime import",
+    "owner": "order",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/order/components/active/ActiveOrderModal.vue",
+    "target": "modules/shared/components/ui/ResponsiveSheet.vue",
+    "reason": "Deep runtime import",
+    "owner": "order",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/order/components/active/ActiveOrderModal.vue",
+    "target": "modules/shared/utils/address.ts",
+    "reason": "Deep runtime import",
+    "owner": "order",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/order/components/active/ActiveOrderModal.vue",
+    "target": "modules/widgets/contacts/stores/constacts.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "order",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/order/components/active/OrderCourierCard.vue",
+    "target": "modules/shared/components/ui/SurfaceCard.vue",
+    "reason": "Deep runtime import",
+    "owner": "order",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/order/components/active/OrderReceiptIllustration.vue",
+    "target": "modules/shared/components/ui/SvgArtwork.vue",
+    "reason": "Deep runtime import",
+    "owner": "order",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/order/components/success/OrderSuccessDetails.vue",
+    "target": "modules/auth/stores/auth.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "order",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/order/components/success/OrderSuccessDetails.vue",
+    "target": "modules/shared/components/ui/SurfaceCard.vue",
+    "reason": "Deep runtime import",
+    "owner": "order",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/order/components/success/OrderSuccessHero.vue",
+    "target": "modules/shared/utils/address.ts",
+    "reason": "Deep runtime import",
+    "owner": "order",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/order/composables/useActiveOrdersQuery.ts",
+    "target": "modules/auth/private-query-cache.ts",
+    "reason": "Deep runtime import",
+    "owner": "order",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/order/composables/useActiveOrdersQuery.ts",
+    "target": "modules/auth/stores/auth.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "order",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/order/composables/useCheckoutFulfillmentSync.ts",
+    "target": "modules/auth/stores/auth.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "order",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/order/composables/useLiveOrders.ts",
+    "target": "modules/auth/stores/auth.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "order",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/order/composables/useOrderSuccessQuery.ts",
+    "target": "modules/auth/stores/auth.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "order",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/order/composables/useSavedPaymentMethods.ts",
+    "target": "modules/auth/stores/auth.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "order",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/order/stores/order.store.ts",
+    "target": "modules/analytics/useMetrikaAnalytics.ts",
+    "reason": "Deep runtime import",
+    "owner": "order",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/order/stores/order.store.ts",
+    "target": "modules/auth/stores/auth.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "order",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/order/stores/order.store.ts",
+    "target": "modules/franchise/stores/franchise.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "order",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/order/utils/checkoutPayload.ts",
+    "target": "modules/fulfillment/utils/deliveryAddress.ts",
+    "reason": "Deep runtime import",
+    "owner": "order",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/order/views/CheckoutView.vue",
+    "target": "modules/analytics/useFunnelAnalytics.ts",
+    "reason": "Deep runtime import",
+    "owner": "order",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/order/views/CheckoutView.vue",
+    "target": "modules/auth/components/AuthRequired.vue",
+    "reason": "Deep runtime import",
+    "owner": "order",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/order/views/CheckoutView.vue",
+    "target": "modules/auth/stores/auth.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "order",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/order/views/CheckoutView.vue",
+    "target": "modules/shared/components/ui/EmptyState.vue",
+    "reason": "Deep runtime import",
+    "owner": "order",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/order/views/CheckoutView.vue",
+    "target": "modules/shared/components/ui/PageShell.vue",
+    "reason": "Deep runtime import",
+    "owner": "order",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/order/views/CheckoutView.vue",
+    "target": "modules/shared/components/ui/SkeletonList.vue",
+    "reason": "Deep runtime import",
+    "owner": "order",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/pwa/components/InstallGuideDialog.vue",
+    "target": "modules/shared/components/ui/ResponsiveSheet.vue",
+    "reason": "Deep runtime import",
+    "owner": "pwa",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/pwa/composables/useLoyaltyPush.ts",
+    "target": "modules/auth/stores/auth.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "pwa",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/pwa/composables/useLoyaltyPush.ts",
+    "target": "modules/settings/stores/locale.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "pwa",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/pwa/composables/useOrderPush.ts",
+    "target": "modules/auth/stores/auth.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "pwa",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/pwa/composables/useOrderPush.ts",
+    "target": "modules/settings/stores/locale.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "pwa",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/settings/stores/theme.store.ts",
+    "target": "modules/franchise/stores/franchise.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "settings",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/stock/components/StoryCard.vue",
+    "target": "modules/shared/composables/useProximityImageSource.ts",
+    "reason": "Deep runtime import",
+    "owner": "stock",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/stock/components/StoryViewer.vue",
+    "target": "modules/branch/stores/branch.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "stock",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/stock/components/StoryViewer.vue",
+    "target": "modules/menu/composables/useProductRoute.ts",
+    "reason": "Deep runtime import",
+    "owner": "stock",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/stock/composables/useRunningPromotionsQuery.ts",
+    "target": "modules/branch/stores/branch.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "stock",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/stock/composables/useStocksQuery.ts",
+    "target": "modules/branch/stores/branch.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "stock",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/stock/views/StockView.vue",
+    "target": "modules/shared/components/ui/EmptyState.vue",
+    "reason": "Deep runtime import",
+    "owner": "stock",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/stock/views/StockView.vue",
+    "target": "modules/shared/components/ui/PageIllustration.vue",
+    "reason": "Deep runtime import",
+    "owner": "stock",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/stock/views/StockView.vue",
+    "target": "modules/shared/components/ui/PageShell.vue",
+    "reason": "Deep runtime import",
+    "owner": "stock",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/stock/views/StockView.vue",
+    "target": "modules/shared/components/ui/SkeletonList.vue",
+    "reason": "Deep runtime import",
+    "owner": "stock",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/widgets/contacts/components/ContactEmailCard.vue",
+    "target": "modules/franchise/stores/franchise.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "widgets",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/widgets/contacts/components/ContactModal.vue",
+    "target": "modules/shared/components/ui/ResponsiveSheet.vue",
+    "reason": "Deep runtime import",
+    "owner": "widgets",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/widgets/contacts/components/ContactPlaceCard.vue",
+    "target": "modules/branch/composables/useBranchNavigation.ts",
+    "reason": "Deep runtime import",
+    "owner": "widgets",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/widgets/contacts/components/ContactPlaceCard.vue",
+    "target": "modules/branch/stores/branch.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "widgets",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/widgets/contacts/components/ContactPlaceCard.vue",
+    "target": "modules/branch/stores/map.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "widgets",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/widgets/contacts/components/ContactRequisitesCard.vue",
+    "target": "modules/franchise/stores/franchise.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "widgets",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/widgets/contacts/components/ContactSectionHeader.vue",
+    "target": "modules/shared/components/ui/SvgArtwork.vue",
+    "reason": "Deep runtime import",
+    "owner": "widgets",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/widgets/contacts/stores/constacts.store.ts",
+    "target": "modules/branch/stores/branch.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "widgets",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/widgets/contacts/views/ContactsView.vue",
+    "target": "modules/shared/components/ui/PageIllustration.vue",
+    "reason": "Deep runtime import",
+    "owner": "widgets",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/widgets/contacts/views/ContactsView.vue",
+    "target": "modules/shared/components/ui/PageShell.vue",
+    "reason": "Deep runtime import",
+    "owner": "widgets",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/widgets/footer/FooterBrand.vue",
+    "target": "modules/franchise/components/BrandLogo.vue",
+    "reason": "Deep runtime import",
+    "owner": "widgets",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/widgets/footer/FooterLegal.vue",
+    "target": "modules/franchise/stores/franchise.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "widgets",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/widgets/footer/MainFooter.vue",
+    "target": "modules/branch/composables/useBranchNavigation.ts",
+    "reason": "Deep runtime import",
+    "owner": "widgets",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/widgets/footer/MainFooter.vue",
+    "target": "modules/branch/stores/branch.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "widgets",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/widgets/footer/MainFooter.vue",
+    "target": "modules/franchise/composables/useLegalLinks.ts",
+    "reason": "Deep runtime import",
+    "owner": "widgets",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/widgets/header/MainHeader.vue",
+    "target": "modules/auth/components/UserButton.vue",
+    "reason": "Deep runtime import",
+    "owner": "widgets",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/widgets/header/MainHeader.vue",
+    "target": "modules/branch/components/BranchInfoBar.vue",
+    "reason": "Deep runtime import",
+    "owner": "widgets",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/widgets/header/MainHeader.vue",
+    "target": "modules/branch/stores/branch.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "widgets",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/widgets/header/MainHeader.vue",
+    "target": "modules/cart/components/CartButtonDesktop.vue",
+    "reason": "Deep runtime import",
+    "owner": "widgets",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/widgets/header/MainHeader.vue",
+    "target": "modules/cart/composables/useReturnToCart.ts",
+    "reason": "Deep runtime import",
+    "owner": "widgets",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/widgets/header/MainHeader.vue",
+    "target": "modules/franchise/components/BrandLogo.vue",
+    "reason": "Deep runtime import",
+    "owner": "widgets",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/widgets/header/MainHeader.vue",
+    "target": "modules/franchise/stores/franchise.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "widgets",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/widgets/header/MainHeader.vue",
+    "target": "modules/order/stores/order.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "widgets",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/widgets/header/MainHeader.vue",
+    "target": "modules/shared/stores/viewport.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "widgets",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/widgets/header/TopBar.vue",
+    "target": "modules/auth/components/AccountMenu.vue",
+    "reason": "Deep runtime import",
+    "owner": "widgets",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/widgets/header/TopBar.vue",
+    "target": "modules/branch/composables/useBranchNavigation.ts",
+    "reason": "Deep runtime import",
+    "owner": "widgets",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/widgets/header/TopBar.vue",
+    "target": "modules/branch/stores/branch.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "widgets",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/widgets/header/TopBar.vue",
+    "target": "modules/settings/components/LocaleToggle.vue",
+    "reason": "Deep runtime import",
+    "owner": "widgets",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/widgets/header/TopBar.vue",
+    "target": "modules/settings/components/ThemeToggle.vue",
+    "reason": "Deep runtime import",
+    "owner": "widgets",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/widgets/modal/mobile-modal/components/UniversalMobileModal.vue",
+    "target": "modules/shared/components/ui/ResponsiveSheet.vue",
+    "reason": "Deep runtime import",
+    "owner": "widgets",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/widgets/powered-by/PoweredByDelivest.vue",
+    "target": "modules/franchise/stores/franchise.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "widgets",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/widgets/sidebar/MainSidebar.vue",
+    "target": "modules/auth/components/SidebarUserPanel.vue",
+    "reason": "Deep runtime import",
+    "owner": "widgets",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/widgets/sidebar/MainSidebar.vue",
+    "target": "modules/branch/components/BranchInfoBarMobile.vue",
+    "reason": "Deep runtime import",
+    "owner": "widgets",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/widgets/sidebar/MainSidebar.vue",
+    "target": "modules/branch/stores/branch.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "widgets",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/widgets/sidebar/MainSidebar.vue",
+    "target": "modules/franchise/components/BrandLogo.vue",
+    "reason": "Deep runtime import",
+    "owner": "widgets",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/widgets/sidebar/MainSidebar.vue",
+    "target": "modules/settings/components/LocaleToggle.vue",
+    "reason": "Deep runtime import",
+    "owner": "widgets",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/widgets/sidebar/MainSidebar.vue",
+    "target": "modules/settings/components/ThemeToggle.vue",
+    "reason": "Deep runtime import",
+    "owner": "widgets",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/widgets/sidebar/MainSidebar.vue",
+    "target": "modules/shared/stores/viewport.store.ts",
+    "reason": "Deep runtime import",
+    "owner": "widgets",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  },
+  {
+    "consumer": "modules/widgets/sidebar/SidebarNav.vue",
+    "target": "modules/branch/composables/useBranchNavigation.ts",
+    "reason": "Deep runtime import",
+    "owner": "widgets",
+    "remove_when": "Replace with a narrow public module export or remove the dependency."
+  }
+]

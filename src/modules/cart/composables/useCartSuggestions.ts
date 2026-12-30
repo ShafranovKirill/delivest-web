@@ -1,11 +1,13 @@
-import { computed } from 'vue'
-import { useMenuQuery } from '@/modules/menu/composables/useMenuQuery'
+import { computed, hasInjectionContext, inject, ref, type Ref } from 'vue'
+import { catalogSuggestionsKey, type CatalogSuggestion } from '@/modules/shared'
 import { useCartStore } from '../stores/cart.store'
 
 const LIMIT = 12
 
-export function useCartSuggestions() {
-  const { data: menu } = useMenuQuery()
+export function useCartSuggestions(catalogSource?: Ref<CatalogSuggestion[]>) {
+  const catalog = catalogSource ?? (hasInjectionContext()
+    ? inject(catalogSuggestionsKey, () => ref([]))()
+    : ref<CatalogSuggestion[]>([]))
   const cartStore = useCartStore()
 
   const inCart = computed(
@@ -15,8 +17,7 @@ export function useCartSuggestions() {
   return computed(() => {
     const seen = new Set<string>()
 
-    return (menu.value ?? [])
-      .flatMap((category) => category.products ?? [])
+    return catalog.value
       .filter((product) => {
         const id = product.id
         if (

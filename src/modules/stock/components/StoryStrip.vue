@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, inject, nextTick, onBeforeUnmount, ref, watch } from 'vue'
-import { productPhotoQueueKey } from '@/modules/menu/utils/productPhotoQueue'
+import { productPhotoQueueKey } from '@/modules/shared'
 import { useStocksQuery } from '../composables/useStocksQuery'
 import { useStoryRoute } from '../composables/useStoryRoute'
 import StoryCard from './StoryCard.vue'

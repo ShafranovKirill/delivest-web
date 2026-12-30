@@ -12,9 +12,9 @@ const { t } = useI18n()
 const branchStore = useBranchStore()
 const fulfillmentStore = useFulfillmentStore()
 const flowStore = useFulfillmentFlowStore()
-const props = defineProps<{ withQuote?: boolean }>()
+const props = defineProps<{ subtotal: number; withQuote?: boolean }>()
 
-const { hint, blocked } = useDeliveryQuote()
+const { hint, blocked } = useDeliveryQuote(() => props.subtotal)
 
 const summary = computed(() => {
   const choice = fulfillmentStore.current

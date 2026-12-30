@@ -30,6 +30,7 @@ const form: OrderFormValues = {
   payment_method: 'online',
   cash_given: null,
   spend_points: 0,
+  confirmed_payment_total: 59000,
   comment: '',
   cook_by: null,
   address: null,
@@ -99,6 +100,10 @@ describe('pending order cart lifecycle', () => {
       payment: { confirmation_url: 'https://example.test/confirm' },
     })
     expect(createOrder.mock.calls[2]).toEqual(createOrder.mock.calls[0])
+    expect(createOrder.mock.calls[2]?.[0]).toMatchObject({
+      expected_total: 59000,
+      confirmed_payment_total: 59000,
+    })
     expect(storage.size).toBe(0)
 
     restored.resetOrderState()
@@ -161,6 +166,23 @@ describe('pending order cart lifecycle', () => {
     await expect(store.createOrder(form)).rejects.toBe(maintenance)
     expect(createOrder).toHaveBeenCalledOnce()
     expect(store.needsVerification).toBe(false)
+  })
+
+  it('refreshes the same delivery quote after a changed payment amount', async () => {
+    const headers = new AxiosHeaders()
+    const changed = new AxiosError('changed', 'ERR_BAD_RESPONSE', undefined, undefined, {
+      status: 409,
+      statusText: 'Conflict',
+      headers,
+      config: { headers },
+      data: { error: 'payment_amount_changed' },
+    })
+    createOrder.mockRejectedValueOnce(changed)
+
+    await expect(useOrderStore().createOrder(form)).rejects.toBe(changed)
+    expect(fetchCart).toHaveBeenCalledWith('branch-a', true)
+    expect(invalidateQueries).toHaveBeenCalledWith({ queryKey: ['delivery-quote', 'branch-a'] })
+    expect(createOrder).toHaveBeenCalledOnce()
   })
 })
 

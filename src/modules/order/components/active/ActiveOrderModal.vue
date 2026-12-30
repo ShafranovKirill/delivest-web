@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import OrderEarnings from '@/modules/account/components/OrderEarnings.vue'
+import { OrderEarnings } from '@/modules/account'
 
 import { computed, ref, watch } from 'vue'
 import { useMutation, useQueryClient } from '@tanstack/vue-query'
@@ -21,7 +21,7 @@ import OrderPushPrompt from '@/modules/pwa/components/OrderPushPrompt.vue'
 import OrderReceiptIllustration from './OrderReceiptIllustration.vue'
 import { formatAddress, type AddressParts } from '@/modules/shared/utils/address'
 import { useI18n } from 'vue-i18n'
-import { useBranchStore } from '@/modules/branch/stores/branch.store'
+import { useBranchStore } from '@/modules/branch'
 import { courierDetailsEnabled } from './courierVisibility'
 import { useAuthStore } from '@/modules/auth/stores/auth.store'
 import { isCurrentPaymentRequest, type PaymentRequestContext } from './paymentRequestContext'

@@ -17,6 +17,7 @@ import { lngLatOf } from '../../utils/deliveryAddress'
 import type { AddressNotice } from './addressNotice'
 
 const { t } = useI18n()
+const props = defineProps<{ subtotal: number }>()
 const emit = defineEmits<{ mapUnavailable: [] }>()
 const branchStore = useBranchStore()
 const fulfillmentStore = useFulfillmentStore()
@@ -64,7 +65,7 @@ watch(
   { deep: true },
 )
 
-const delivery = useDeliveryQuote(address, () => !manualMode.value)
+const delivery = useDeliveryQuote(() => props.subtotal, address, () => !manualMode.value)
 const zones = useDeliveryZones(() => !manualMode.value)
 const canUseOperator = computed(
   () => branchStore.operatorAddress && fulfillmentStore.methods.includes('delivery'),

@@ -2,12 +2,11 @@
 import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
 import { useI18n } from 'vue-i18n'
-import { useActiveOrdersQuery } from '@/modules/order/composables/useActiveOrdersQuery'
-import { useBranchStore } from '../stores/branch.store'
-import { useFranchiseStore } from '@/modules/franchise/stores/franchise.store'
-import BrandLogo from '@/modules/franchise/components/BrandLogo.vue'
+import { useActiveOrdersQuery } from '@/modules/order'
+import { useBranchStore } from '@/modules/branch'
+import { useFranchiseStore, BrandLogo } from '@/modules/franchise'
 
-import SvgArtwork from '@/modules/shared/components/ui/SvgArtwork.vue'
+import { SvgArtwork } from '@/modules/shared'
 import maintenanceArtwork from '@/assets/illustrations/maintenance-cafe.svg?raw'
 
 const { t } = useI18n()

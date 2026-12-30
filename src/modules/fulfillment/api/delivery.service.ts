@@ -12,6 +12,7 @@ export const DeliveryService = {
     latitude: number | null,
     longitude: number | null,
     subtotal: number,
+    signal?: AbortSignal,
   ): Promise<DeliveryQuote> {
     const { data } = await api.get<Envelope<DeliveryQuote>>('/client/delivery/quote', {
       params: {
@@ -20,6 +21,7 @@ export const DeliveryService = {
         longitude: longitude ?? undefined,
         subtotal,
       },
+      signal,
     })
     return data.data
   },

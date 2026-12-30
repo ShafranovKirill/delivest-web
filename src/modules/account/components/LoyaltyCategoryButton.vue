@@ -2,7 +2,7 @@
 import { useI18n } from 'vue-i18n'
 import { computed } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
-import { useBranchStore } from '@/modules/branch/stores/branch.store'
+import { useBranchStore } from '@/modules/branch'
 import { useAuthStore } from '@/modules/auth/stores/auth.store'
 import { useLoyaltyQuery } from '../composables/useLoyaltyQuery'
 import { useLoyaltyModalStore } from '../stores/loyalty.store'

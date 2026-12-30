@@ -1,15 +1,17 @@
 <script setup lang="ts">
-import LoyaltyEarnings from '@/modules/account/components/LoyaltyEarnings.vue'
+import { LoyaltyEarnings } from '@/modules/shared'
 
 import { formatPrice } from '@/utils/money'
 import { computed } from 'vue'
 import { useCartStore } from '../stores/cart.store'
+import { useBranchStore } from '@/modules/branch'
 import { useI18n } from 'vue-i18n'
-import { useDeliveryQuote } from '@/modules/fulfillment/composables/useDeliveryQuote'
+import { useDeliveryQuote } from '@/modules/fulfillment'
 
 const cartStore = useCartStore()
+const branchStore = useBranchStore()
 const { t } = useI18n()
-const { quote, price: deliveryPrice } = useDeliveryQuote()
+const { quote, price: deliveryPrice } = useDeliveryQuote(() => cartStore.totalAmount)
 
 const total = computed(() => cartStore.totalAmount + (deliveryPrice.value ?? 0))
 </script>
@@ -45,6 +47,11 @@ const total = computed(() => cartStore.totalAmount + (deliveryPrice.value ?? 0))
       <span>{{ t('common.total') }}</span>
       <span class="tabular-nums">{{ formatPrice(total) }}</span>
     </div>
-    <LoyaltyEarnings class="mt-2" />
+    <LoyaltyEarnings
+      class="mt-2"
+      :base-stars="cartStore.baseStars"
+      :product-stars="cartStore.productStars"
+      :enabled="branchStore.activeBranch?.branch_info?.loyalty?.enabled === true"
+    />
   </div>
 </template>

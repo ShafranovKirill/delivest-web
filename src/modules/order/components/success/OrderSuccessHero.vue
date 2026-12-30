@@ -3,7 +3,7 @@
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { Order, OrderStatus } from '../../api/order.service'
-import { useBranchStore } from '@/modules/branch/stores/branch.store'
+import { useBranchStore } from '@/modules/branch'
 import { formatAddress, type AddressParts } from '@/modules/shared/utils/address'
 import { orderStatusIcon, orderStatusLabel } from '../../utils/orderStatus'
 import CutleryIcon from '~icons/tabler/tools-kitchen-2'

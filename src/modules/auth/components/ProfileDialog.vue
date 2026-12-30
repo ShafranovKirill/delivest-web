@@ -7,7 +7,7 @@ import { useBranchNavigation } from '@/modules/branch/composables/useBranchNavig
 import { formatPhoneNumber } from '@/modules/widgets/contacts/utils/tel-format'
 import { useI18n } from 'vue-i18n'
 import { useLoyaltyQuery } from '@/modules/account/composables/useLoyaltyQuery'
-import { useStarsLabel } from '@/modules/account/composables/useStarsLabel'
+import { useStarsLabel } from '@/modules/shared'
 
 const authStore = useAuthStore()
 const links = useAccountLinks()

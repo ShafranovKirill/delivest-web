@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { CARD_IMAGE_SIZES, productImageSrcset } from '../src/modules/menu/utils/productImageSources'
+import { CARD_IMAGE_SIZES, productImageSrcset } from '../src/modules/shared/utils/productImageSources'
 import { effectScope, ref } from 'vue'
-import { useProductImageState } from '../src/modules/menu/composables/useProductImageState'
+import { useProductImageState } from '../src/modules/shared/composables/useProductImageState'
 
 describe('product image sources', () => {
   it('keeps legacy photo_url as the only source when variants are absent or invalid', () => {

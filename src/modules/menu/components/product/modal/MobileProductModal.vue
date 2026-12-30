@@ -1,9 +1,10 @@
 <script setup lang="ts">
-import StarRewardBadge from '@/modules/account/components/StarRewardBadge.vue'
+import { StarRewardBadge } from '@/modules/shared'
+import { useBranchStore } from '@/modules/branch'
 import ProductLoadState from './ProductLoadState.vue'
 
 import ProductNutrition from '../ProductNutrition.vue'
-import ProductImage from '../ProductImage.vue'
+import { ProductImage } from '@/modules/shared'
 import ModifierPicker from '../ModifierPicker.vue'
 import { useMenuStore } from '@/modules/menu/stores/menu.store.ts'
 import { storeToRefs } from 'pinia'
@@ -22,6 +23,8 @@ const weightKey = computed(() =>
 )
 const groups = computed(() => activeProduct.value?.modifier_groups ?? [])
 const selected = ref<string[]>([])
+
+const branchStore = useBranchStore()
 </script>
 
 <template>
@@ -76,7 +79,7 @@ const selected = ref<string[]>([])
             {{ activeProduct.description }}
           </p>
           <ProductNutrition :nutrition="activeProduct?.nutrition" />
-          <StarRewardBadge :amount="activeProduct?.stars_reward" />
+          <StarRewardBadge :enabled="branchStore.activeBranch?.branch_info?.loyalty?.enabled === true" :amount="activeProduct?.stars_reward" />
           <ModifierPicker
             v-if="groups.length && !activeProduct?.stopped"
             :key="activeProduct?.id"

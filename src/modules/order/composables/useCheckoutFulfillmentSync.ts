@@ -1,8 +1,8 @@
 import { computed, shallowRef, ref, watch, type Ref } from 'vue'
 import { useAuthStore } from '@/modules/auth/stores/auth.store'
-import { useBranchStore } from '@/modules/branch/stores/branch.store'
-import type { FulfillmentType } from '@/modules/cart/api/cart.service'
-import { useCartStore } from '@/modules/cart/stores/cart.store'
+import { useBranchStore } from '@/modules/branch'
+import type { FulfillmentType } from '@/modules/cart'
+import { useCartStore } from '@/modules/cart'
 
 export function useCheckoutFulfillmentSync(
   fulfillment: Readonly<Ref<FulfillmentType>>,

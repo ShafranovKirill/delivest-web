@@ -21,10 +21,12 @@ import AuthModal from '@/modules/auth/components/AuthModal.vue'
 import ProfileDialog from '@/modules/auth/components/ProfileDialog.vue'
 import AddressPrompt from '@/modules/fulfillment/components/AddressPrompt.vue'
 import FulfillmentPicker from '@/modules/fulfillment/components/FulfillmentPicker.vue'
+import { useCartStore } from '@/modules/cart'
 import { useLiveOrders } from '@/modules/order/composables/useLiveOrders'
 
 const viewportStore = useViewportStore()
 const branchStore = useBranchStore()
+const cartStore = useCartStore()
 const authStore = useAuthStore()
 const analytics = useFunnelAnalytics()
 const route = useRoute()
@@ -61,7 +63,7 @@ useLiveOrders()
   <AuthModal />
   <ProfileDialog />
   <AddressPrompt />
-  <FulfillmentPicker />
+  <FulfillmentPicker :subtotal="cartStore.totalAmount" />
   <UniversalMobileModal v-if="viewportStore.isMobile" />
   <UniversalDesktopModal v-if="!viewportStore.isMobile" />
 </template>

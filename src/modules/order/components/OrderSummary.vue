@@ -1,15 +1,16 @@
 <script setup lang="ts">
-import StarRewardBadge from '@/modules/account/components/StarRewardBadge.vue'
+import { StarRewardBadge } from '@/modules/shared'
+import { useBranchStore } from '@/modules/branch'
 
 import { formatPrice } from '@/utils/money'
-import { useCartStore } from '@/modules/cart/stores/cart.store'
+import { useCartStore } from '@/modules/cart'
 import SurfaceCard from '@/modules/shared/components/ui/SurfaceCard.vue'
-import CartPromotions from '@/modules/cart/components/CartPromotions.vue'
-import CartTotals from '@/modules/cart/components/CartTotals.vue'
-import ProductImage from '@/modules/menu/components/product/ProductImage.vue'
-import PromoCodeInput from '@/modules/cart/components/PromoCodeInput.vue'
-import CartSuggestions from '@/modules/cart/components/CartSuggestions.vue'
-import { useCartHeadline } from '@/modules/cart/composables/useCartHeadline'
+import { CartPromotions } from '@/modules/cart'
+import { CartTotals } from '@/modules/cart'
+import { ProductImage } from '@/modules/shared'
+import { PromoCodeInput } from '@/modules/cart'
+import { CartSuggestions } from '@/modules/cart'
+import { useCartHeadline } from '@/modules/cart'
 import { useI18n } from 'vue-i18n'
 
 withDefaults(defineProps<{ compact?: boolean }>(), { compact: false })
@@ -18,6 +19,8 @@ const emit = defineEmits<{ (e: 'next'): void }>()
 const cartStore = useCartStore()
 const { t } = useI18n()
 const headline = useCartHeadline()
+
+const branchStore = useBranchStore()
 </script>
 
 <template>
@@ -48,7 +51,7 @@ const headline = useCartHeadline()
           >
             + {{ modifier.name }}
           </span>
-          <StarRewardBadge :amount="item.stars_reward" :quantity="item.quantity" />
+          <StarRewardBadge :enabled="branchStore.activeBranch?.branch_info?.loyalty?.enabled === true" :amount="item.stars_reward" :quantity="item.quantity" />
           <span v-if="item.gift" class="block text-xs font-medium text-green-700">
             <i class="pi pi-gift text-xs" /> {{ t('order.giftCount', { count: item.quantity }) }}
           </span>

@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import ResponsiveSheet from '@/modules/shared/components/ui/ResponsiveSheet.vue'
-import { useViewportStore } from '@/modules/shared/stores/viewport.store'
+import { ResponsiveSheet } from '@/modules/shared'
+import { useViewportStore } from '@/modules/shared'
 import { useI18n } from 'vue-i18n'
-import { useLoyaltyModalStore } from '../stores/loyalty.store'
+import { useLoyaltyModalStore } from '@/modules/account'
 import LoyaltyPanel from './LoyaltyPanel.vue'
 const modal = useLoyaltyModalStore()
 const viewportStore = useViewportStore()

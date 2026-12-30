@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
-import { useStarsLabel } from '../composables/useStarsLabel'
+import { useStarsLabel } from '@/modules/shared'
 defineProps<{ amount?: number; status: string }>()
 const { t } = useI18n()
 const label = useStarsLabel()

@@ -5,7 +5,7 @@ import { useCartStore } from '../stores/cart.store'
 import { getApiErrorMessage } from '@/api/errors'
 import { reasonsText, rejectedText } from '../utils/promoText'
 import { useI18n } from 'vue-i18n'
-import { useBranchStore } from '@/modules/branch/stores/branch.store'
+import { useBranchStore } from '@/modules/branch'
 
 const cartStore = useCartStore()
 const branchStore = useBranchStore()

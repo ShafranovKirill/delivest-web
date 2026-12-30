@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import LoyaltyCategoryButton from '@/modules/account/components/LoyaltyCategoryButton.vue'
+import { LoyaltyCategoryButton } from '@/modules/account'
 import { computed, ref } from 'vue'
 import { useMenuQuery } from '../../composables/useMenuQuery'
 import { useMobCatBarScroll } from '../../composables/useMobCatBarScroll'

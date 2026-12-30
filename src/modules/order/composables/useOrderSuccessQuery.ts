@@ -1,7 +1,7 @@
 import { computed, type Ref } from 'vue'
 import { useQuery } from '@tanstack/vue-query'
 import { useAuthStore } from '@/modules/auth/stores/auth.store'
-import { useBranchStore } from '@/modules/branch/stores/branch.store'
+import { useBranchStore } from '@/modules/branch'
 import type { Order } from '../api/order.service'
 import { OrderService } from '../api/order.service'
 

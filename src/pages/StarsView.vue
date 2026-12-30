@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import LoyaltyPanel from '../components/LoyaltyPanel.vue'
+import LoyaltyPanel from '@/components/loyalty/LoyaltyPanel.vue'
 </script>
 
 <template>

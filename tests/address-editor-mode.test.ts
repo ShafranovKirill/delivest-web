@@ -72,7 +72,7 @@ describe('fulfillment picker map layout', () => {
     flow.pickerMode = mode
     branch.mapAddress = enabled
     franchise.addressMap = integration
-    const html = await renderToString(createSSRApp(FulfillmentPicker))
+    const html = await renderToString(createSSRApp(FulfillmentPicker, { subtotal: 0 }))
     expect(html).toContain(`data-compact="${compact}"`)
   })
 
@@ -81,7 +81,7 @@ describe('fulfillment picker map layout', () => {
     franchise.addressMap = true
     branch.branches[0]!.branch_info.latitude = null
     branch.branches[0]!.branch_info.longitude = null
-    const html = await renderToString(createSSRApp(FulfillmentPicker))
+    const html = await renderToString(createSSRApp(FulfillmentPicker, { subtotal: 0 }))
     expect(html).toContain('data-compact="true"')
     branch.branches[0]!.branch_info.latitude = 55.75
     branch.branches[0]!.branch_info.longitude = 37.61

@@ -1,4 +1,4 @@
-import type { FulfillmentType } from '@/modules/cart/api/cart.service'
+import type { FulfillmentType } from '@/modules/cart'
 import {
   emptyDeliveryAddress,
   toAddressPayload,
@@ -29,7 +29,7 @@ export interface OrderFormValues extends CheckoutDraft {
   address: DeliveryAddress | null
   save_payment_method?: boolean
   saved_payment_method_id?: string
-  confirmed_payment_total?: number
+  confirmed_payment_total: number
 }
 
 interface CheckoutSnapshot {
@@ -85,6 +85,7 @@ export function prepareCheckout(snapshot: CheckoutSnapshot): CheckoutPreparation
     customer_phone: customerPhone,
     cash_given: null,
     spend_points: snapshot.spendPoints,
+    confirmed_payment_total: snapshot.orderTotal,
     fulfillment_type: fulfillment,
     address: delivery && !byOperator ? snapshot.deliveryAddress : null,
     call_operator_for_address: byOperator,
@@ -92,7 +93,6 @@ export function prepareCheckout(snapshot: CheckoutSnapshot): CheckoutPreparation
   if (draft.payment_method === 'online' && savedPayment.available) {
     if (savedPayment.selectedId) {
       values.saved_payment_method_id = savedPayment.selectedId
-      values.confirmed_payment_total = snapshot.orderTotal
     } else if (savedPayment.saveNew) {
       values.save_payment_method = true
     }
@@ -132,11 +132,11 @@ export function buildCreateOrderPayload(
     cart_id: cart.cartId,
     cart_revision: cart.cartRevision,
     expected_total: cart.expectedTotal,
+    confirmed_payment_total: form.confirmed_payment_total,
   }
   if (form.payment_method === 'online' && cart.authenticated) {
-    if (form.saved_payment_method_id && form.confirmed_payment_total !== undefined) {
+    if (form.saved_payment_method_id) {
       payload.saved_payment_method_id = form.saved_payment_method_id
-      payload.confirmed_payment_total = form.confirmed_payment_total
     } else if (form.save_payment_method === true) {
       payload.save_payment_method = true
     }
