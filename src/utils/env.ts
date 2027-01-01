@@ -5,7 +5,8 @@ declare global {
 }
 
 export const getEnv = <T = string>(key: string, defaultValue?: T): T => {
-  const value = window._env?.[key] ?? (import.meta.env[key] as string)
+  const value = (typeof window !== 'undefined' ? window._env?.[key] : undefined) ??
+    (import.meta.env[key] as string)
 
   if (value === undefined || value === '') {
     if (defaultValue !== undefined) {
