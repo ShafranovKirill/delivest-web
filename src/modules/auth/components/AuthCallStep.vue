@@ -3,7 +3,7 @@ import { computed } from 'vue'
 import Button from 'primevue/button'
 import { useToast } from 'primevue/usetoast'
 import { copyText } from '@/utils/clipboard'
-import { formatPhoneNumber } from '@/modules/widgets/contacts/utils/tel-format'
+import { formatPhoneNumber } from '@/modules/shared'
 import { useI18n } from 'vue-i18n'
 
 const props = defineProps<{ callNumber: string; phone: string; secondsLeft: number }>()

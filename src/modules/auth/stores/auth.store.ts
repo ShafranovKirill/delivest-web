@@ -4,7 +4,13 @@ import { queryClient } from '@/api/client'
 import type { ClientProfile, ClientSession } from '../api/auth.service'
 import { useFranchiseStore } from '@/modules/franchise/stores/franchise.store'
 import { clearPrivateQueries } from '../private-query-cache'
-import { beginPushIdentityChange } from '@/modules/pwa/utils/subscription'
+
+let protectPushIdentity: (token: string | null, onFailure: () => void) => Promise<void> =
+  async () => { throw new Error('Push identity protection unavailable') }
+
+export function installPushIdentityProtection(protect: typeof protectPushIdentity) {
+  protectPushIdentity = protect
+}
 
 export const useAuthStore = defineStore(
   'auth',
@@ -41,7 +47,7 @@ export const useAuthStore = defineStore(
       const epoch = sessionEpoch.value
       try {
         if (previousId && previousId !== session.client?.id) {
-          await beginPushIdentityChange(accessToken.value, () => {
+          await protectPushIdentity(accessToken.value, () => {
             pushCleanupError.value = true
           })
         }
@@ -63,7 +69,7 @@ export const useAuthStore = defineStore(
       const epoch = sessionEpoch.value
       try {
         if (client.value) {
-          await beginPushIdentityChange(accessToken.value, () => {
+          await protectPushIdentity(accessToken.value, () => {
             pushCleanupError.value = true
           })
         }

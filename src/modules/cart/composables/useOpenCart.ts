@@ -1,8 +1,8 @@
 import { useI18n } from 'vue-i18n'
 import CartComponent from '../components/CartComponent.vue'
 import { useViewportStore } from '@/modules/shared/stores/viewport.store'
-import { useMobileModalStore } from '@/modules/widgets/modal/mobile-modal/stores/modal.store'
-import { useDesktopModalStore } from '@/modules/widgets/modal/desktop-modal/stores/modal.store'
+import { useMobileModalStore } from '@/modules/shared'
+import { useDesktopModalStore } from '@/modules/shared'
 
 export function useOpenCart() {
   const { t } = useI18n()

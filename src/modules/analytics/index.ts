@@ -1,0 +1,1 @@
+export { useMetrikaAnalytics } from './useMetrikaAnalytics'

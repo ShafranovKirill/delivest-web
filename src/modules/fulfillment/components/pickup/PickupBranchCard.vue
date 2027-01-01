@@ -4,7 +4,7 @@ import Button from 'primevue/button'
 import { useI18n } from 'vue-i18n'
 import type { Branch } from '@/modules/branch/api/branch.service'
 import { useBranchSchedule } from '@/modules/branch/composables/useBranchSchedule'
-import { formatPhoneNumber } from '@/modules/widgets/contacts/utils/tel-format'
+import { formatPhoneNumber } from '@/modules/shared'
 
 const props = defineProps<{
   branch: Branch

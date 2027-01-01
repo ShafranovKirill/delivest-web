@@ -3,8 +3,8 @@ import { computed, watch } from 'vue'
 import { useSidebarStore } from './sidebar.store'
 import { useViewportStore } from '@/modules/shared/stores/viewport.store'
 import SidebarNav from './SidebarNav.vue'
-import BranchInfoBarMobile from '@/modules/branch/components/BranchInfoBarMobile.vue'
-import SidebarUserPanel from '@/modules/auth/components/SidebarUserPanel.vue'
+import BranchInfoBarMobile from './BranchInfoBarMobile.vue'
+import SidebarUserPanel from './SidebarUserPanel.vue'
 import ThemeToggle from '@/modules/settings/components/ThemeToggle.vue'
 import LocaleToggle from '@/modules/settings/components/LocaleToggle.vue'
 import BrandLogo from '@/modules/franchise/components/BrandLogo.vue'
@@ -13,6 +13,7 @@ import { useI18n } from 'vue-i18n'
 import { useBranchStore } from '@/modules/branch/stores/branch.store'
 
 const sidebarStore = useSidebarStore()
+defineProps<{ loyaltyBalance: number | null }>()
 const viewportStore = useViewportStore()
 const { t } = useI18n()
 const branchStore = useBranchStore()
@@ -58,7 +59,7 @@ const settingClass =
 
     <div class="flex flex-col gap-3">
       <BranchInfoBarMobile />
-      <SidebarUserPanel />
+      <SidebarUserPanel :loyalty-balance="loyaltyBalance" />
     </div>
 
     <SidebarNav :items="mainLinks" />

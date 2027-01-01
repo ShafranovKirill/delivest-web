@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import InputOtp from 'primevue/inputotp'
-import { formatPhoneNumber } from '@/modules/widgets/contacts/utils/tel-format'
+import { formatPhoneNumber } from '@/modules/shared'
 import { useI18n } from 'vue-i18n'
 
 const props = defineProps<{

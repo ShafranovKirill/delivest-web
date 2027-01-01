@@ -31,3 +31,7 @@ test('checkout runtime imports contain no cycle of three or more modules', () =>
   for (const start of checkout) walk(start, start, [start])
   assert.deepEqual([...cycles], [])
 })
+
+test('storefront composition leaves no runtime cycle, including lazy routes and reexports', () => {
+  assert.deepEqual(analyze().cycles, [])
+})

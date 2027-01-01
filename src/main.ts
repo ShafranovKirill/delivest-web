@@ -16,9 +16,11 @@ import { i18n } from './i18n'
 import { useFranchiseStore } from './modules/franchise/stores/franchise.store'
 import { registerServiceWorker } from './modules/pwa/registerServiceWorker'
 import { watch } from 'vue'
-import { useAuthStore } from './modules/auth/stores/auth.store'
+import { installPushIdentityProtection, useAuthStore } from './modules/auth'
+import { beginPushIdentityChange } from './modules/pwa'
 import { primeSession } from './router/primeSession'
 import { useBrandLogo } from './modules/franchise/composables/useBrandLogo'
+import { useThemeStore } from './modules/settings'
 import { preloadBrandLogo } from './modules/franchise/utils/brandLogoPreload'
 
 const app = createApp(App)
@@ -44,14 +46,19 @@ pinia.use(piniaPluginPersistedstate)
 app.use(pinia)
 app.use(ToastService)
 installAuthInterceptor(api)
+installPushIdentityProtection(beginPushIdentityChange)
 registerServiceWorker()
 const auth = useAuthStore(pinia)
+const franchise = useFranchiseStore(pinia)
 watch(() => [auth.sessionEpoch, auth.client?.id, auth.accessToken, auth.sessionChanging], () => {
   if (!auth.sessionChanging) primeSession()
 }, { flush: 'sync' })
 
 void router.isReady().then(async () => {
-  if (!useFranchiseStore(pinia).franchise) await useFranchiseStore(pinia).init()
+  if (!franchise.franchise) await franchise.init()
 }).catch(error => console.error('[Storefront] Route initialization failed:', error))
-  .then(() => preloadBrandLogo(useBrandLogo().value))
+  .then(() => {
+    useThemeStore(pinia).setDefaultTheme(franchise.defaultTheme)
+    return preloadBrandLogo(useBrandLogo().value)
+  })
   .finally(() => app.mount('#app'))

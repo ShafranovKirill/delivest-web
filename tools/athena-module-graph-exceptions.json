@@ -1,383 +1,5 @@
 [
   {
-    "consumer": "account",
-    "target": "auth",
-    "reason": "Runtime cycle direction",
-    "owner": "account",
-    "remove_when": "Remove this direction or break the runtime cycle."
-  },
-  {
-    "consumer": "account",
-    "target": "branch",
-    "reason": "Runtime cycle direction",
-    "owner": "account",
-    "remove_when": "Remove this direction or break the runtime cycle."
-  },
-  {
-    "consumer": "account",
-    "target": "fulfillment",
-    "reason": "Runtime cycle direction",
-    "owner": "account",
-    "remove_when": "Remove this direction or break the runtime cycle."
-  },
-  {
-    "consumer": "analytics",
-    "target": "auth",
-    "reason": "Runtime cycle direction",
-    "owner": "analytics",
-    "remove_when": "Remove this direction or break the runtime cycle."
-  },
-  {
-    "consumer": "analytics",
-    "target": "branch",
-    "reason": "Runtime cycle direction",
-    "owner": "analytics",
-    "remove_when": "Remove this direction or break the runtime cycle."
-  },
-  {
-    "consumer": "analytics",
-    "target": "menu",
-    "reason": "Runtime cycle direction",
-    "owner": "analytics",
-    "remove_when": "Remove this direction or break the runtime cycle."
-  },
-  {
-    "consumer": "auth",
-    "target": "account",
-    "reason": "Runtime cycle direction",
-    "owner": "auth",
-    "remove_when": "Remove this direction or break the runtime cycle."
-  },
-  {
-    "consumer": "auth",
-    "target": "branch",
-    "reason": "Runtime cycle direction",
-    "owner": "auth",
-    "remove_when": "Remove this direction or break the runtime cycle."
-  },
-  {
-    "consumer": "auth",
-    "target": "pwa",
-    "reason": "Runtime cycle direction",
-    "owner": "auth",
-    "remove_when": "Remove this direction or break the runtime cycle."
-  },
-  {
-    "consumer": "auth",
-    "target": "widgets",
-    "reason": "Runtime cycle direction",
-    "owner": "auth",
-    "remove_when": "Remove this direction or break the runtime cycle."
-  },
-  {
-    "consumer": "branch",
-    "target": "analytics",
-    "reason": "Runtime cycle direction",
-    "owner": "branch",
-    "remove_when": "Remove this direction or break the runtime cycle."
-  },
-  {
-    "consumer": "branch",
-    "target": "auth",
-    "reason": "Runtime cycle direction",
-    "owner": "branch",
-    "remove_when": "Remove this direction or break the runtime cycle."
-  },
-  {
-    "consumer": "branch",
-    "target": "fulfillment",
-    "reason": "Runtime cycle direction",
-    "owner": "branch",
-    "remove_when": "Remove this direction or break the runtime cycle."
-  },
-  {
-    "consumer": "branch",
-    "target": "widgets",
-    "reason": "Runtime cycle direction",
-    "owner": "branch",
-    "remove_when": "Remove this direction or break the runtime cycle."
-  },
-  {
-    "consumer": "cart",
-    "target": "analytics",
-    "reason": "Runtime cycle direction",
-    "owner": "cart",
-    "remove_when": "Remove this direction or break the runtime cycle."
-  },
-  {
-    "consumer": "cart",
-    "target": "auth",
-    "reason": "Runtime cycle direction",
-    "owner": "cart",
-    "remove_when": "Remove this direction or break the runtime cycle."
-  },
-  {
-    "consumer": "cart",
-    "target": "branch",
-    "reason": "Runtime cycle direction",
-    "owner": "cart",
-    "remove_when": "Remove this direction or break the runtime cycle."
-  },
-  {
-    "consumer": "cart",
-    "target": "fulfillment",
-    "reason": "Runtime cycle direction",
-    "owner": "cart",
-    "remove_when": "Remove this direction or break the runtime cycle."
-  },
-  {
-    "consumer": "cart",
-    "target": "widgets",
-    "reason": "Runtime cycle direction",
-    "owner": "cart",
-    "remove_when": "Remove this direction or break the runtime cycle."
-  },
-  {
-    "consumer": "franchise",
-    "target": "settings",
-    "reason": "Runtime cycle direction",
-    "owner": "franchise",
-    "remove_when": "Remove this direction or break the runtime cycle."
-  },
-  {
-    "consumer": "fulfillment",
-    "target": "account",
-    "reason": "Runtime cycle direction",
-    "owner": "fulfillment",
-    "remove_when": "Remove this direction or break the runtime cycle."
-  },
-  {
-    "consumer": "fulfillment",
-    "target": "analytics",
-    "reason": "Runtime cycle direction",
-    "owner": "fulfillment",
-    "remove_when": "Remove this direction or break the runtime cycle."
-  },
-  {
-    "consumer": "fulfillment",
-    "target": "auth",
-    "reason": "Runtime cycle direction",
-    "owner": "fulfillment",
-    "remove_when": "Remove this direction or break the runtime cycle."
-  },
-  {
-    "consumer": "fulfillment",
-    "target": "branch",
-    "reason": "Runtime cycle direction",
-    "owner": "fulfillment",
-    "remove_when": "Remove this direction or break the runtime cycle."
-  },
-  {
-    "consumer": "fulfillment",
-    "target": "widgets",
-    "reason": "Runtime cycle direction",
-    "owner": "fulfillment",
-    "remove_when": "Remove this direction or break the runtime cycle."
-  },
-  {
-    "consumer": "menu",
-    "target": "account",
-    "reason": "Runtime cycle direction",
-    "owner": "menu",
-    "remove_when": "Remove this direction or break the runtime cycle."
-  },
-  {
-    "consumer": "menu",
-    "target": "analytics",
-    "reason": "Runtime cycle direction",
-    "owner": "menu",
-    "remove_when": "Remove this direction or break the runtime cycle."
-  },
-  {
-    "consumer": "menu",
-    "target": "auth",
-    "reason": "Runtime cycle direction",
-    "owner": "menu",
-    "remove_when": "Remove this direction or break the runtime cycle."
-  },
-  {
-    "consumer": "menu",
-    "target": "branch",
-    "reason": "Runtime cycle direction",
-    "owner": "menu",
-    "remove_when": "Remove this direction or break the runtime cycle."
-  },
-  {
-    "consumer": "menu",
-    "target": "cart",
-    "reason": "Runtime cycle direction",
-    "owner": "menu",
-    "remove_when": "Remove this direction or break the runtime cycle."
-  },
-  {
-    "consumer": "menu",
-    "target": "fulfillment",
-    "reason": "Runtime cycle direction",
-    "owner": "menu",
-    "remove_when": "Remove this direction or break the runtime cycle."
-  },
-  {
-    "consumer": "menu",
-    "target": "notifications",
-    "reason": "Runtime cycle direction",
-    "owner": "menu",
-    "remove_when": "Remove this direction or break the runtime cycle."
-  },
-  {
-    "consumer": "menu",
-    "target": "order",
-    "reason": "Runtime cycle direction",
-    "owner": "menu",
-    "remove_when": "Remove this direction or break the runtime cycle."
-  },
-  {
-    "consumer": "menu",
-    "target": "stock",
-    "reason": "Runtime cycle direction",
-    "owner": "menu",
-    "remove_when": "Remove this direction or break the runtime cycle."
-  },
-  {
-    "consumer": "notifications",
-    "target": "auth",
-    "reason": "Runtime cycle direction",
-    "owner": "notifications",
-    "remove_when": "Remove this direction or break the runtime cycle."
-  },
-  {
-    "consumer": "notifications",
-    "target": "branch",
-    "reason": "Runtime cycle direction",
-    "owner": "notifications",
-    "remove_when": "Remove this direction or break the runtime cycle."
-  },
-  {
-    "consumer": "notifications",
-    "target": "cart",
-    "reason": "Runtime cycle direction",
-    "owner": "notifications",
-    "remove_when": "Remove this direction or break the runtime cycle."
-  },
-  {
-    "consumer": "notifications",
-    "target": "pwa",
-    "reason": "Runtime cycle direction",
-    "owner": "notifications",
-    "remove_when": "Remove this direction or break the runtime cycle."
-  },
-  {
-    "consumer": "order",
-    "target": "account",
-    "reason": "Runtime cycle direction",
-    "owner": "order",
-    "remove_when": "Remove this direction or break the runtime cycle."
-  },
-  {
-    "consumer": "order",
-    "target": "analytics",
-    "reason": "Runtime cycle direction",
-    "owner": "order",
-    "remove_when": "Remove this direction or break the runtime cycle."
-  },
-  {
-    "consumer": "order",
-    "target": "auth",
-    "reason": "Runtime cycle direction",
-    "owner": "order",
-    "remove_when": "Remove this direction or break the runtime cycle."
-  },
-  {
-    "consumer": "order",
-    "target": "branch",
-    "reason": "Runtime cycle direction",
-    "owner": "order",
-    "remove_when": "Remove this direction or break the runtime cycle."
-  },
-  {
-    "consumer": "order",
-    "target": "cart",
-    "reason": "Runtime cycle direction",
-    "owner": "order",
-    "remove_when": "Remove this direction or break the runtime cycle."
-  },
-  {
-    "consumer": "order",
-    "target": "fulfillment",
-    "reason": "Runtime cycle direction",
-    "owner": "order",
-    "remove_when": "Remove this direction or break the runtime cycle."
-  },
-  {
-    "consumer": "order",
-    "target": "pwa",
-    "reason": "Runtime cycle direction",
-    "owner": "order",
-    "remove_when": "Remove this direction or break the runtime cycle."
-  },
-  {
-    "consumer": "order",
-    "target": "widgets",
-    "reason": "Runtime cycle direction",
-    "owner": "order",
-    "remove_when": "Remove this direction or break the runtime cycle."
-  },
-  {
-    "consumer": "pwa",
-    "target": "auth",
-    "reason": "Runtime cycle direction",
-    "owner": "pwa",
-    "remove_when": "Remove this direction or break the runtime cycle."
-  },
-  {
-    "consumer": "settings",
-    "target": "franchise",
-    "reason": "Runtime cycle direction",
-    "owner": "settings",
-    "remove_when": "Remove this direction or break the runtime cycle."
-  },
-  {
-    "consumer": "stock",
-    "target": "branch",
-    "reason": "Runtime cycle direction",
-    "owner": "stock",
-    "remove_when": "Remove this direction or break the runtime cycle."
-  },
-  {
-    "consumer": "stock",
-    "target": "menu",
-    "reason": "Runtime cycle direction",
-    "owner": "stock",
-    "remove_when": "Remove this direction or break the runtime cycle."
-  },
-  {
-    "consumer": "widgets",
-    "target": "auth",
-    "reason": "Runtime cycle direction",
-    "owner": "widgets",
-    "remove_when": "Remove this direction or break the runtime cycle."
-  },
-  {
-    "consumer": "widgets",
-    "target": "branch",
-    "reason": "Runtime cycle direction",
-    "owner": "widgets",
-    "remove_when": "Remove this direction or break the runtime cycle."
-  },
-  {
-    "consumer": "widgets",
-    "target": "cart",
-    "reason": "Runtime cycle direction",
-    "owner": "widgets",
-    "remove_when": "Remove this direction or break the runtime cycle."
-  },
-  {
-    "consumer": "widgets",
-    "target": "order",
-    "reason": "Runtime cycle direction",
-    "owner": "widgets",
-    "remove_when": "Remove this direction or break the runtime cycle."
-  },
-  {
     "consumer": "App.vue",
     "target": "modules/auth/stores/auth.store.ts",
     "reason": "External deep runtime import",
@@ -415,13 +37,6 @@
   {
     "consumer": "App.vue",
     "target": "modules/settings/stores/locale.store.ts",
-    "reason": "External deep runtime import",
-    "owner": "App.vue",
-    "remove_when": "Replace with a narrow public module export or remove the dependency."
-  },
-  {
-    "consumer": "App.vue",
-    "target": "modules/settings/stores/theme.store.ts",
     "reason": "External deep runtime import",
     "owner": "App.vue",
     "remove_when": "Replace with a narrow public module export or remove the dependency."
@@ -645,13 +260,6 @@
   },
   {
     "consumer": "main.ts",
-    "target": "modules/auth/stores/auth.store.ts",
-    "reason": "External deep runtime import",
-    "owner": "main.ts",
-    "remove_when": "Replace with a narrow public module export or remove the dependency."
-  },
-  {
-    "consumer": "main.ts",
     "target": "modules/franchise/composables/useBrandLogo.ts",
     "reason": "External deep runtime import",
     "owner": "main.ts",
@@ -681,13 +289,6 @@
   {
     "consumer": "router/index.ts",
     "target": "modules/account/views/AddressesView.vue",
-    "reason": "External deep runtime import",
-    "owner": "router",
-    "remove_when": "Replace with a narrow public module export or remove the dependency."
-  },
-  {
-    "consumer": "router/index.ts",
-    "target": "modules/branch/views/BranchInfoView.vue",
     "reason": "External deep runtime import",
     "owner": "router",
     "remove_when": "Replace with a narrow public module export or remove the dependency."
@@ -966,13 +567,6 @@
     "remove_when": "Replace with a narrow public module export or remove the dependency."
   },
   {
-    "consumer": "modules/analytics/useMetrikaAnalytics.ts",
-    "target": "modules/menu/stores/menu.store.ts",
-    "reason": "Deep runtime import",
-    "owner": "analytics",
-    "remove_when": "Replace with a narrow public module export or remove the dependency."
-  },
-  {
     "consumer": "modules/analytics/useMobileCampaign.ts",
     "target": "modules/auth/stores/auth.store.ts",
     "reason": "Deep runtime import",
@@ -1001,22 +595,8 @@
     "remove_when": "Replace with a narrow public module export or remove the dependency."
   },
   {
-    "consumer": "modules/auth/components/AuthCallStep.vue",
-    "target": "modules/widgets/contacts/utils/tel-format.ts",
-    "reason": "Deep runtime import",
-    "owner": "auth",
-    "remove_when": "Replace with a narrow public module export or remove the dependency."
-  },
-  {
     "consumer": "modules/auth/components/AuthConsent.vue",
     "target": "modules/franchise/composables/useLegalLinks.ts",
-    "reason": "Deep runtime import",
-    "owner": "auth",
-    "remove_when": "Replace with a narrow public module export or remove the dependency."
-  },
-  {
-    "consumer": "modules/auth/components/AuthFlashStep.vue",
-    "target": "modules/widgets/contacts/utils/tel-format.ts",
     "reason": "Deep runtime import",
     "owner": "auth",
     "remove_when": "Replace with a narrow public module export or remove the dependency."
@@ -1043,22 +623,8 @@
     "remove_when": "Replace with a narrow public module export or remove the dependency."
   },
   {
-    "consumer": "modules/auth/components/AuthPhoneStep.vue",
-    "target": "modules/widgets/contacts/utils/tel-format.ts",
-    "reason": "Deep runtime import",
-    "owner": "auth",
-    "remove_when": "Replace with a narrow public module export or remove the dependency."
-  },
-  {
     "consumer": "modules/auth/components/AuthRequired.vue",
     "target": "modules/shared/components/ui/EmptyState.vue",
-    "reason": "Deep runtime import",
-    "owner": "auth",
-    "remove_when": "Replace with a narrow public module export or remove the dependency."
-  },
-  {
-    "consumer": "modules/auth/components/ProfileDialog.vue",
-    "target": "modules/account/composables/useLoyaltyQuery.ts",
     "reason": "Deep runtime import",
     "owner": "auth",
     "remove_when": "Replace with a narrow public module export or remove the dependency."
@@ -1078,41 +644,6 @@
     "remove_when": "Replace with a narrow public module export or remove the dependency."
   },
   {
-    "consumer": "modules/auth/components/ProfileDialog.vue",
-    "target": "modules/widgets/contacts/utils/tel-format.ts",
-    "reason": "Deep runtime import",
-    "owner": "auth",
-    "remove_when": "Replace with a narrow public module export or remove the dependency."
-  },
-  {
-    "consumer": "modules/auth/components/SidebarUserPanel.vue",
-    "target": "modules/account/composables/useLoyaltyQuery.ts",
-    "reason": "Deep runtime import",
-    "owner": "auth",
-    "remove_when": "Replace with a narrow public module export or remove the dependency."
-  },
-  {
-    "consumer": "modules/auth/components/SidebarUserPanel.vue",
-    "target": "modules/widgets/contacts/utils/tel-format.ts",
-    "reason": "Deep runtime import",
-    "owner": "auth",
-    "remove_when": "Replace with a narrow public module export or remove the dependency."
-  },
-  {
-    "consumer": "modules/auth/components/SidebarUserPanel.vue",
-    "target": "modules/widgets/sidebar/SidebarNav.vue",
-    "reason": "Deep runtime import",
-    "owner": "auth",
-    "remove_when": "Replace with a narrow public module export or remove the dependency."
-  },
-  {
-    "consumer": "modules/auth/components/SidebarUserPanel.vue",
-    "target": "modules/widgets/sidebar/sidebar.store.ts",
-    "reason": "Deep runtime import",
-    "owner": "auth",
-    "remove_when": "Replace with a narrow public module export or remove the dependency."
-  },
-  {
     "consumer": "modules/auth/composables/useAccountLinks.ts",
     "target": "modules/branch/stores/branch.store.ts",
     "reason": "Deep runtime import",
@@ -1127,29 +658,8 @@
     "remove_when": "Replace with a narrow public module export or remove the dependency."
   },
   {
-    "consumer": "modules/auth/stores/auth.store.ts",
-    "target": "modules/pwa/utils/subscription.ts",
-    "reason": "Deep runtime import",
-    "owner": "auth",
-    "remove_when": "Replace with a narrow public module export or remove the dependency."
-  },
-  {
     "consumer": "modules/branch/components/BranchInfoBar.vue",
     "target": "modules/franchise/stores/franchise.store.ts",
-    "reason": "Deep runtime import",
-    "owner": "branch",
-    "remove_when": "Replace with a narrow public module export or remove the dependency."
-  },
-  {
-    "consumer": "modules/branch/components/BranchInfoBarMobile.vue",
-    "target": "modules/franchise/stores/franchise.store.ts",
-    "reason": "Deep runtime import",
-    "owner": "branch",
-    "remove_when": "Replace with a narrow public module export or remove the dependency."
-  },
-  {
-    "consumer": "modules/branch/components/BranchInfoBarMobile.vue",
-    "target": "modules/widgets/sidebar/sidebar.store.ts",
     "reason": "Deep runtime import",
     "owner": "branch",
     "remove_when": "Replace with a narrow public module export or remove the dependency."
@@ -1169,13 +679,6 @@
     "remove_when": "Replace with a narrow public module export or remove the dependency."
   },
   {
-    "consumer": "modules/branch/components/BranchSelectRow.vue",
-    "target": "modules/fulfillment/components/FulfillmentIllustration.vue",
-    "reason": "Deep runtime import",
-    "owner": "branch",
-    "remove_when": "Replace with a narrow public module export or remove the dependency."
-  },
-  {
     "consumer": "modules/branch/components/ClosedBanner.vue",
     "target": "modules/shared/components/ui/SvgArtwork.vue",
     "reason": "Deep runtime import",
@@ -1185,20 +688,6 @@
   {
     "consumer": "modules/branch/components/ClosedCafeIllustration.vue",
     "target": "modules/shared/components/ui/SvgArtwork.vue",
-    "reason": "Deep runtime import",
-    "owner": "branch",
-    "remove_when": "Replace with a narrow public module export or remove the dependency."
-  },
-  {
-    "consumer": "modules/branch/composables/useStorefrontUpdates.ts",
-    "target": "modules/analytics/useMetrikaAnalytics.ts",
-    "reason": "Deep runtime import",
-    "owner": "branch",
-    "remove_when": "Replace with a narrow public module export or remove the dependency."
-  },
-  {
-    "consumer": "modules/branch/composables/useStorefrontUpdates.ts",
-    "target": "modules/auth/stores/auth.store.ts",
     "reason": "Deep runtime import",
     "owner": "branch",
     "remove_when": "Replace with a narrow public module export or remove the dependency."
@@ -1220,13 +709,6 @@
   {
     "consumer": "modules/branch/stores/branch.store.ts",
     "target": "modules/franchise/stores/franchise.store.ts",
-    "reason": "Deep runtime import",
-    "owner": "branch",
-    "remove_when": "Replace with a narrow public module export or remove the dependency."
-  },
-  {
-    "consumer": "modules/branch/views/BranchInfoView.vue",
-    "target": "modules/fulfillment/components/map/BaseMap.vue",
     "reason": "Deep runtime import",
     "owner": "branch",
     "remove_when": "Replace with a narrow public module export or remove the dependency."
@@ -1260,13 +742,6 @@
     "remove_when": "Replace with a narrow public module export or remove the dependency."
   },
   {
-    "consumer": "modules/branch/views/BranchInfoView.vue",
-    "target": "modules/widgets/contacts/utils/tel-format.ts",
-    "reason": "Deep runtime import",
-    "owner": "branch",
-    "remove_when": "Replace with a narrow public module export or remove the dependency."
-  },
-  {
     "consumer": "modules/branch/views/SelectBranchView.vue",
     "target": "modules/franchise/components/BrandLogo.vue",
     "reason": "Deep runtime import",
@@ -1288,34 +763,6 @@
     "remove_when": "Replace with a narrow public module export or remove the dependency."
   },
   {
-    "consumer": "modules/cart/components/CartComponent.vue",
-    "target": "modules/widgets/modal/desktop-modal/stores/modal.store.ts",
-    "reason": "Deep runtime import",
-    "owner": "cart",
-    "remove_when": "Replace with a narrow public module export or remove the dependency."
-  },
-  {
-    "consumer": "modules/cart/components/CartComponent.vue",
-    "target": "modules/widgets/modal/mobile-modal/stores/modal.store.ts",
-    "reason": "Deep runtime import",
-    "owner": "cart",
-    "remove_when": "Replace with a narrow public module export or remove the dependency."
-  },
-  {
-    "consumer": "modules/cart/components/CartItem.vue",
-    "target": "modules/widgets/modal/desktop-modal/stores/modal.store.ts",
-    "reason": "Deep runtime import",
-    "owner": "cart",
-    "remove_when": "Replace with a narrow public module export or remove the dependency."
-  },
-  {
-    "consumer": "modules/cart/components/CartItem.vue",
-    "target": "modules/widgets/modal/mobile-modal/stores/modal.store.ts",
-    "reason": "Deep runtime import",
-    "owner": "cart",
-    "remove_when": "Replace with a narrow public module export or remove the dependency."
-  },
-  {
     "consumer": "modules/cart/components/CutleryIllustration.vue",
     "target": "modules/shared/components/ui/SvgArtwork.vue",
     "reason": "Deep runtime import",
@@ -1330,36 +777,8 @@
     "remove_when": "Replace with a narrow public module export or remove the dependency."
   },
   {
-    "consumer": "modules/cart/composables/useOpenCart.ts",
-    "target": "modules/widgets/modal/desktop-modal/stores/modal.store.ts",
-    "reason": "Deep runtime import",
-    "owner": "cart",
-    "remove_when": "Replace with a narrow public module export or remove the dependency."
-  },
-  {
-    "consumer": "modules/cart/composables/useOpenCart.ts",
-    "target": "modules/widgets/modal/mobile-modal/stores/modal.store.ts",
-    "reason": "Deep runtime import",
-    "owner": "cart",
-    "remove_when": "Replace with a narrow public module export or remove the dependency."
-  },
-  {
     "consumer": "modules/cart/composables/useOpenPromoGiftChoice.ts",
     "target": "modules/shared/stores/viewport.store.ts",
-    "reason": "Deep runtime import",
-    "owner": "cart",
-    "remove_when": "Replace with a narrow public module export or remove the dependency."
-  },
-  {
-    "consumer": "modules/cart/composables/useOpenPromoGiftChoice.ts",
-    "target": "modules/widgets/modal/desktop-modal/stores/modal.store.ts",
-    "reason": "Deep runtime import",
-    "owner": "cart",
-    "remove_when": "Replace with a narrow public module export or remove the dependency."
-  },
-  {
-    "consumer": "modules/cart/composables/useOpenPromoGiftChoice.ts",
-    "target": "modules/widgets/modal/mobile-modal/stores/modal.store.ts",
     "reason": "Deep runtime import",
     "owner": "cart",
     "remove_when": "Replace with a narrow public module export or remove the dependency."
@@ -1582,13 +1001,6 @@
     "remove_when": "Replace with a narrow public module export or remove the dependency."
   },
   {
-    "consumer": "modules/fulfillment/components/pickup/PickupBranchCard.vue",
-    "target": "modules/widgets/contacts/utils/tel-format.ts",
-    "reason": "Deep runtime import",
-    "owner": "fulfillment",
-    "remove_when": "Replace with a narrow public module export or remove the dependency."
-  },
-  {
     "consumer": "modules/fulfillment/components/pickup/PickupBranchList.vue",
     "target": "modules/branch/api/branch.service.ts",
     "reason": "Deep type import",
@@ -1633,13 +1045,6 @@
   {
     "consumer": "modules/fulfillment/composables/useAddressEditor.ts",
     "target": "modules/branch/stores/branch.store.ts",
-    "reason": "Deep runtime import",
-    "owner": "fulfillment",
-    "remove_when": "Replace with a narrow public module export or remove the dependency."
-  },
-  {
-    "consumer": "modules/fulfillment/composables/useDeliveryAddresses.ts",
-    "target": "modules/account/composables/useAddressesQuery.ts",
     "reason": "Deep runtime import",
     "owner": "fulfillment",
     "remove_when": "Replace with a narrow public module export or remove the dependency."
@@ -1911,41 +1316,6 @@
     "remove_when": "Replace with a narrow public module export or remove the dependency."
   },
   {
-    "consumer": "modules/order/components/OrderForm.vue",
-    "target": "modules/auth/stores/auth.store.ts",
-    "reason": "Deep runtime import",
-    "owner": "order",
-    "remove_when": "Replace with a narrow public module export or remove the dependency."
-  },
-  {
-    "consumer": "modules/order/components/OrderForm.vue",
-    "target": "modules/fulfillment/stores/fulfillment.store.ts",
-    "reason": "Deep runtime import",
-    "owner": "order",
-    "remove_when": "Replace with a narrow public module export or remove the dependency."
-  },
-  {
-    "consumer": "modules/order/components/OrderForm.vue",
-    "target": "modules/fulfillment/stores/fulfillmentFlow.store.ts",
-    "reason": "Deep runtime import",
-    "owner": "order",
-    "remove_when": "Replace with a narrow public module export or remove the dependency."
-  },
-  {
-    "consumer": "modules/order/components/OrderForm.vue",
-    "target": "modules/fulfillment/utils/deliveryAddress.ts",
-    "reason": "Deep runtime import",
-    "owner": "order",
-    "remove_when": "Replace with a narrow public module export or remove the dependency."
-  },
-  {
-    "consumer": "modules/order/components/OrderForm.vue",
-    "target": "modules/shared/utils/address.ts",
-    "reason": "Deep runtime import",
-    "owner": "order",
-    "remove_when": "Replace with a narrow public module export or remove the dependency."
-  },
-  {
     "consumer": "modules/order/components/OrderSuccess.vue",
     "target": "modules/auth/stores/auth.store.ts",
     "reason": "Deep runtime import",
@@ -2107,13 +1477,6 @@
     "remove_when": "Replace with a narrow public module export or remove the dependency."
   },
   {
-    "consumer": "modules/order/utils/checkoutPayload.ts",
-    "target": "modules/fulfillment/utils/deliveryAddress.ts",
-    "reason": "Deep runtime import",
-    "owner": "order",
-    "remove_when": "Replace with a narrow public module export or remove the dependency."
-  },
-  {
     "consumer": "modules/order/views/CheckoutView.vue",
     "target": "modules/analytics/useFunnelAnalytics.ts",
     "reason": "Deep runtime import",
@@ -2191,13 +1554,6 @@
     "remove_when": "Replace with a narrow public module export or remove the dependency."
   },
   {
-    "consumer": "modules/settings/stores/theme.store.ts",
-    "target": "modules/franchise/stores/franchise.store.ts",
-    "reason": "Deep runtime import",
-    "owner": "settings",
-    "remove_when": "Replace with a narrow public module export or remove the dependency."
-  },
-  {
     "consumer": "modules/stock/components/StoryCard.vue",
     "target": "modules/shared/composables/useProximityImageSource.ts",
     "reason": "Deep runtime import",
@@ -2207,13 +1563,6 @@
   {
     "consumer": "modules/stock/components/StoryViewer.vue",
     "target": "modules/branch/stores/branch.store.ts",
-    "reason": "Deep runtime import",
-    "owner": "stock",
-    "remove_when": "Replace with a narrow public module export or remove the dependency."
-  },
-  {
-    "consumer": "modules/stock/components/StoryViewer.vue",
-    "target": "modules/menu/composables/useProductRoute.ts",
     "reason": "Deep runtime import",
     "owner": "stock",
     "remove_when": "Replace with a narrow public module export or remove the dependency."
@@ -2416,13 +1765,6 @@
   },
   {
     "consumer": "modules/widgets/header/MainHeader.vue",
-    "target": "modules/order/stores/order.store.ts",
-    "reason": "Deep runtime import",
-    "owner": "widgets",
-    "remove_when": "Replace with a narrow public module export or remove the dependency."
-  },
-  {
-    "consumer": "modules/widgets/header/MainHeader.vue",
     "target": "modules/shared/stores/viewport.store.ts",
     "reason": "Deep runtime import",
     "owner": "widgets",
@@ -2473,20 +1815,6 @@
   {
     "consumer": "modules/widgets/powered-by/PoweredByDelivest.vue",
     "target": "modules/franchise/stores/franchise.store.ts",
-    "reason": "Deep runtime import",
-    "owner": "widgets",
-    "remove_when": "Replace with a narrow public module export or remove the dependency."
-  },
-  {
-    "consumer": "modules/widgets/sidebar/MainSidebar.vue",
-    "target": "modules/auth/components/SidebarUserPanel.vue",
-    "reason": "Deep runtime import",
-    "owner": "widgets",
-    "remove_when": "Replace with a narrow public module export or remove the dependency."
-  },
-  {
-    "consumer": "modules/widgets/sidebar/MainSidebar.vue",
-    "target": "modules/branch/components/BranchInfoBarMobile.vue",
     "reason": "Deep runtime import",
     "owner": "widgets",
     "remove_when": "Replace with a narrow public module export or remove the dependency."

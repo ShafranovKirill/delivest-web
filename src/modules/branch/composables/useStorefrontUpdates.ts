@@ -4,17 +4,19 @@ import { getSocket } from '@/api/socket'
 import { invalidateMenuValidity, loadManifest, previousWatermark, rememberWatermark, renewMenuValidity, type StorefrontWatermark } from '@/api/storefront'
 import { queryClient } from '@/api/client'
 import { currentLocale } from '@/i18n'
-import { useAuthStore } from '@/modules/auth/stores/auth.store'
 import { useBranchStore } from '../stores/branch.store'
 import { useFranchiseStore } from '@/modules/franchise/stores/franchise.store'
 import { FranchiseService } from '@/modules/franchise/api/franchise.service'
 import { BranchService } from '../api/branch.service'
-import { useMetrikaAnalytics } from '@/modules/analytics/useMetrikaAnalytics'
+export type StorefrontAnalytics = {
+  disable: () => void
+  applyConfig: (config: Exclude<StorefrontWatermark['advertising'], undefined>, validUntil: string) => void
+  revalidate: () => unknown
+  confirmWatermark: (validUntil: string) => void
+}
 
-export function useStorefrontUpdates() {
+export function useStorefrontUpdates(metrika: StorefrontAnalytics, sessionEpoch: () => number) {
   const branch = useBranchStore()
-  const auth = useAuthStore()
-  const metrika = useMetrikaAnalytics()
   const franchise = useFranchiseStore()
   let channel: Channel | null = null
   let generation = 0
@@ -72,7 +74,7 @@ export function useStorefrontUpdates() {
 
   async function connect(branchId: string, epoch: number, current: number) {
     try {
-      const socket = await getSocket(epoch, () => auth.sessionEpoch === epoch)
+      const socket = await getSocket(epoch, () => sessionEpoch() === epoch)
       if (generation !== current || branch.activeBranch?.id !== branchId) return
       const next = socket.channel(`storefront:${branchId}`)
       channel = next
@@ -82,7 +84,7 @@ export function useStorefrontUpdates() {
     } catch { /* Manifest fallback handles an unavailable socket. */ }
   }
 
-  watch([() => branch.activeBranch?.id, () => auth.sessionEpoch], ([branchId, epoch]) => {
+  watch([() => branch.activeBranch?.id, sessionEpoch], ([branchId, epoch]) => {
     generation++
     disconnect()
     lastWatermark = Date.now()

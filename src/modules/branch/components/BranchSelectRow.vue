@@ -3,7 +3,8 @@ import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { Branch } from '../api/branch.service'
 import { useBranchStatus } from '../composables/useBranchStatus'
-import FulfillmentIllustration from '@/modules/fulfillment/components/FulfillmentIllustration.vue'
+import { SvgArtwork } from '@/modules/shared'
+import pickup from '@/assets/illustrations/fulfillment-pickup.svg?raw'
 
 const props = withDefaults(
   defineProps<{
@@ -50,8 +51,8 @@ const hours = computed(() => hoursLabel(props.branch))
         {{ status }}
       </span>
     </span>
-    <FulfillmentIllustration
-      kind="pickup"
+    <SvgArtwork
+      :source="pickup"
       class="pointer-events-none absolute right-3 top-1/2 z-0 w-[clamp(4.25rem,23vw,7.25rem)] -translate-y-1/2 text-primary-strong opacity-25 sm:right-0 sm:w-36"
       aria-hidden="true"
     />

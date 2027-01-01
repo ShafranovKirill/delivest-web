@@ -6,4 +6,6 @@ export {
   identityQueryKey,
 } from './private-query-cache'
 export { default as AuthRequired } from './components/AuthRequired.vue'
-export { useAuthStore } from './stores/auth.store'
+export { useAuthStore, installPushIdentityProtection } from './stores/auth.store'
+export { useAccountLinks } from './composables/useAccountLinks'
+export type { ClientSession } from './api/auth.service'

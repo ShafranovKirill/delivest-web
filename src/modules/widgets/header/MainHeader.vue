@@ -9,7 +9,6 @@ import { useSidebarStore } from '../sidebar/sidebar.store'
 import { useFranchiseStore } from '@/modules/franchise/stores/franchise.store'
 import { useViewportStore } from '@/modules/shared/stores/viewport.store'
 import { useBranchStore } from '@/modules/branch/stores/branch.store'
-import { useOrderStore } from '@/modules/order/stores/order.store'
 import { useReturnToCart } from '@/modules/cart/composables/useReturnToCart'
 import { useMobileModalStore } from '../modal/mobile-modal/stores/modal.store'
 import BranchInfoBar from '@/modules/branch/components/BranchInfoBar.vue'
@@ -18,13 +17,13 @@ import BrandLogo from '@/modules/franchise/components/BrandLogo.vue'
 import { useI18n } from 'vue-i18n'
 
 const router = useRouter()
+const { createdOrderId } = defineProps<{ createdOrderId: string | number | null }>()
 const sidebarStore = useSidebarStore()
 const contactStore = useContactsStore()
 const viewportStore = useViewportStore()
 const branchStore = useBranchStore()
 const modalStore = useMobileModalStore()
 const franchiseStore = useFranchiseStore()
-const orderStore = useOrderStore()
 const returnToCart = useReturnToCart()
 const { t } = useI18n()
 
@@ -32,7 +31,7 @@ const showStepBack = computed(
   () =>
     viewportStore.isMobile &&
     router.currentRoute.value.name === 'checkout' &&
-    !orderStore.createdOrderId,
+    !createdOrderId,
 )
 const showCartClose = computed(
   () => viewportStore.isMobile && modalStore.isOpen && modalStore.kind === 'cart',

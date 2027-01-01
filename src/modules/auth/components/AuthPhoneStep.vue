@@ -5,7 +5,7 @@ import PhoneInput from '@/modules/shared/components/PhoneInput.vue'
 import AuthConsent from './AuthConsent.vue'
 import { PHONE_MASK, formatDisplayPhone } from '@/modules/shared/utils/phoneFormat'
 import { useAuthStore } from '../stores/auth.store'
-import { formatPhoneNumber } from '@/modules/widgets/contacts/utils/tel-format'
+import { formatPhoneNumber } from '@/modules/shared'
 import { useI18n } from 'vue-i18n'
 
 defineProps<{ loading: boolean }>()

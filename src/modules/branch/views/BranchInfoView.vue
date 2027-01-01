@@ -2,14 +2,13 @@
 import { computed } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useMapStore } from '../stores/map.store'
-import BaseMap from '@/modules/fulfillment/components/map/BaseMap.vue'
 import { useBranchStore } from '../stores/branch.store.ts'
 import PageShell from '@/modules/shared/components/ui/PageShell.vue'
 import PageIllustration from '@/modules/shared/components/ui/PageIllustration.vue'
 import SurfaceCard from '@/modules/shared/components/ui/SurfaceCard.vue'
 import BranchScheduleCard from '../components/BranchScheduleCard.vue'
 import EmptyState from '@/modules/shared/components/ui/EmptyState.vue'
-import { formatPhoneNumber } from '@/modules/widgets/contacts/utils/tel-format'
+import { formatPhoneNumber } from '@/modules/shared'
 import { useI18n } from 'vue-i18n'
 
 const { t } = useI18n()
@@ -85,13 +84,7 @@ const socials = computed(() =>
           v-if="coordinates"
           class="h-87.5 overflow-hidden rounded-2xl border border-gray-200"
         >
-          <BaseMap
-            :center="coordinates"
-            :zoom="16"
-            :markers="[
-              { id: 'branch', lngLat: coordinates, active: true, title: activeBranch.name },
-            ]"
-          />
+          <slot name="map" :center="coordinates" :branch-name="activeBranch.name" />
         </div>
       </SurfaceCard>
 
