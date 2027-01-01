@@ -1568,6 +1568,26 @@ export interface paths {
     patch?: never
     trace?: never
   }
+  '/client/cart/{cart_id}/preview': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    /**
+     * Предпросмотр итоговой суммы заказа
+     * @description Читает корзину владельца и рассчитывает баллы и доставку на одном снимке. При оформлении сервер повторно проверяет сумму и корзину.
+     */
+    post: operations['DelivestWeb.Client.Cart.CartController.preview']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
 }
 export type webhooks = Record<string, never>
 export interface components {
@@ -2528,6 +2548,15 @@ export interface components {
         total_amount: number
         /** @example 3 */
         total_quantity: number
+        /** @description Присутствует только после повтора заказа */
+        repeat?: {
+          added_quantity: number
+          skipped: {
+            /** Format: uuid */
+            product_id: string
+            reason: string
+          }[]
+        } | null
       }
     }
     /** DeliveryQuote */
@@ -3140,6 +3169,54 @@ export interface components {
       error: 'validation_failed'
       message: string
     }
+    /** CartPreviewRequest */
+    CartPreviewRequest: {
+      address?: {
+        formatted?: string | null
+        house?: string | null
+        latitude?: number | null
+        longitude?: number | null
+        street?: string | null
+      } | null
+      /** @default false */
+      address_by_operator: boolean
+      /** Format: uuid */
+      branch_id?: string | null
+      /** @enum {string} */
+      fulfillment_type: 'dine_in' | 'delivery' | 'pickup'
+      /** @default false */
+      spend_points: boolean
+    }
+    /** CartPreviewData */
+    CartPreviewData: {
+      /** @description Максимальное списание баллов сверх товаров за звёзды */
+      allowed_points: number
+      /** @description Применённое списание баллов сверх товаров за звёзды */
+      applied_points: number
+      /** Format: uuid */
+      branch_id: string
+      cart_revision: string
+      catalog_version?: number | null
+      delivery: {
+        minutes?: number | null
+        price: number | null
+        status: string
+        /** Format: uuid */
+        zone_id?: string | null
+        min_order?: number | null
+      }
+      earned_base_stars: number
+      /** @description Товары после скидок и списания баллов, копейки */
+      goods_total: number
+      points_earned: number
+      status: string
+      /** @description К подтверждению в confirmed_payment_total, копейки */
+      total: number | null
+    }
+    /** CartPreviewResponse */
+    CartPreviewResponse: {
+      data: components['schemas']['CartPreviewData']
+    }
   }
   responses: never
   parameters: never
@@ -3550,6 +3627,15 @@ export interface operations {
               total_amount: number
               /** @example 3 */
               total_quantity: number
+              /** @description Присутствует только после повтора заказа */
+              repeat?: {
+                added_quantity: number
+                skipped: {
+                  /** Format: uuid */
+                  product_id: string
+                  reason: string
+                }[]
+              } | null
             } | null
             socket_token: string | null
           }
@@ -8501,6 +8587,51 @@ export interface operations {
       }
       /** @description Заказ не найден */
       404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
+        }
+      }
+    }
+  }
+  'DelivestWeb.Client.Cart.CartController.preview': {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        cart_id: string
+      }
+      cookie?: never
+    }
+    /** @description Параметры оформления */
+    requestBody?: {
+      content: {
+        'application/json': components['schemas']['CartPreviewRequest']
+      }
+    }
+    responses: {
+      /** @description Предпросмотр */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['CartPreviewResponse']
+        }
+      }
+      /** @description Корзина не найдена */
+      404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
+        }
+      }
+      /** @description Способ получения недоступен */
+      422: {
         headers: {
           [name: string]: unknown
         }

@@ -1289,7 +1289,27 @@
                 "type": "integer"
               },
               "total_amount": { "description": "К оплате", "example": 150000, "type": "integer" },
-              "total_quantity": { "example": 3, "type": "integer" }
+              "total_quantity": { "example": 3, "type": "integer" },
+              "repeat": {
+                "description": "Присутствует только после повтора заказа",
+                "nullable": true,
+                "properties": {
+                  "added_quantity": { "type": "integer" },
+                  "skipped": {
+                    "items": {
+                      "properties": {
+                        "product_id": { "format": "uuid", "type": "string" },
+                        "reason": { "type": "string" }
+                      },
+                      "required": ["product_id", "reason"],
+                      "type": "object"
+                    },
+                    "type": "array"
+                  }
+                },
+                "required": ["added_quantity", "skipped"],
+                "type": "object"
+              }
             },
             "required": [
               "id",
@@ -2043,6 +2063,86 @@
         "required": ["error", "message", "details"],
         "title": "CheckoutValidationErrorResponse",
         "type": "object"
+      },
+      "CartPreviewRequest": {
+        "properties": {
+          "address": {
+            "nullable": true,
+            "properties": {
+              "formatted": { "nullable": true, "type": "string" },
+              "house": { "nullable": true, "type": "string" },
+              "latitude": { "nullable": true, "type": "number" },
+              "longitude": { "nullable": true, "type": "number" },
+              "street": { "nullable": true, "type": "string" }
+            },
+            "type": "object"
+          },
+          "address_by_operator": { "default": false, "type": "boolean" },
+          "branch_id": { "format": "uuid", "nullable": true, "type": "string" },
+          "fulfillment_type": { "enum": ["dine_in", "delivery", "pickup"], "type": "string" },
+          "spend_points": { "default": false, "type": "boolean" }
+        },
+        "required": ["fulfillment_type"],
+        "title": "CartPreviewRequest",
+        "type": "object"
+      },
+      "CartPreviewData": {
+        "properties": {
+          "allowed_points": {
+            "description": "Максимальное списание баллов сверх товаров за звёзды",
+            "type": "integer"
+          },
+          "applied_points": {
+            "description": "Применённое списание баллов сверх товаров за звёзды",
+            "type": "integer"
+          },
+          "branch_id": { "format": "uuid", "type": "string" },
+          "cart_revision": { "type": "string" },
+          "catalog_version": { "nullable": true, "type": "integer" },
+          "delivery": {
+            "properties": {
+              "minutes": { "nullable": true, "type": "integer" },
+              "price": { "nullable": true, "type": "integer" },
+              "status": { "type": "string" },
+              "zone_id": { "format": "uuid", "nullable": true, "type": "string" },
+              "min_order": { "nullable": true, "type": "integer" }
+            },
+            "required": ["status", "price"],
+            "type": "object"
+          },
+          "earned_base_stars": { "type": "integer" },
+          "goods_total": {
+            "description": "Товары после скидок и списания баллов, копейки",
+            "type": "integer"
+          },
+          "points_earned": { "type": "integer" },
+          "status": { "type": "string" },
+          "total": {
+            "description": "К подтверждению в confirmed_payment_total, копейки",
+            "nullable": true,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "status",
+          "branch_id",
+          "cart_revision",
+          "goods_total",
+          "allowed_points",
+          "applied_points",
+          "earned_base_stars",
+          "points_earned",
+          "delivery",
+          "total"
+        ],
+        "title": "CartPreviewData",
+        "type": "object"
+      },
+      "CartPreviewResponse": {
+        "properties": { "data": { "$ref": "#/components/schemas/CartPreviewData" } },
+        "required": ["data"],
+        "title": "CartPreviewResponse",
+        "type": "object"
       }
     },
     "securitySchemes": {
@@ -2666,7 +2766,27 @@
                           "example": 150000,
                           "type": "integer"
                         },
-                        "total_quantity": { "example": 3, "type": "integer" }
+                        "total_quantity": { "example": 3, "type": "integer" },
+                        "repeat": {
+                          "description": "Присутствует только после повтора заказа",
+                          "nullable": true,
+                          "properties": {
+                            "added_quantity": { "type": "integer" },
+                            "skipped": {
+                              "items": {
+                                "properties": {
+                                  "product_id": { "format": "uuid", "type": "string" },
+                                  "reason": { "type": "string" }
+                                },
+                                "required": ["product_id", "reason"],
+                                "type": "object"
+                              },
+                              "type": "array"
+                            }
+                          },
+                          "required": ["added_quantity", "skipped"],
+                          "type": "object"
+                        }
                       },
                       "required": [
                         "id",
@@ -8804,6 +8924,53 @@
         "security": [{ "bearer": [] }],
         "summary": "Найти результат оформления в Android",
         "tags": ["Orders"]
+      }
+    },
+    "/client/cart/{cart_id}/preview": {
+      "post": {
+        "callbacks": {},
+        "description": "Читает корзину владельца и рассчитывает баллы и доставку на одном снимке. При оформлении сервер повторно проверяет сумму и корзину.",
+        "operationId": "DelivestWeb.Client.Cart.CartController.preview",
+        "parameters": [
+          {
+            "description": "",
+            "in": "path",
+            "name": "cart_id",
+            "required": true,
+            "schema": { "format": "uuid", "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": { "schema": { "$ref": "#/components/schemas/CartPreviewRequest" } }
+          },
+          "description": "Параметры оформления",
+          "required": false
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/CartPreviewResponse" }
+              }
+            },
+            "description": "Предпросмотр"
+          },
+          "404": {
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } }
+            },
+            "description": "Корзина не найдена"
+          },
+          "422": {
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } }
+            },
+            "description": "Способ получения недоступен"
+          }
+        },
+        "summary": "Предпросмотр итоговой суммы заказа",
+        "tags": ["Cart"]
       }
     }
   },
