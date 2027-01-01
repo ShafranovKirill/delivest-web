@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { LoyaltyEarnings } from '@/modules/shared'
+import { LoyaltyEarnings, formatAddress } from '@/modules/shared'
 
 import { reactive, computed, ref, watch, nextTick, toRef } from 'vue'
 import { useToast } from 'primevue/usetoast'
@@ -14,33 +14,26 @@ import { useBranchOpening } from '@/modules/branch'
 import { addDays } from '@/modules/branch'
 import { formatClock, sameDay } from '@/modules/branch'
 import { intlLocale } from '@/i18n'
-import { formatAddress } from '@/modules/shared/utils/address'
+import { useCheckoutPreview } from '../composables/useCheckoutPreview'
 import {
   emptyDeliveryAddress,
   isManualAddressReady,
   type DeliveryAddress,
-} from '@/modules/fulfillment/utils/deliveryAddress'
-import { useFulfillmentStore } from '@/modules/fulfillment/stores/fulfillment.store'
-import { useFulfillmentFlowStore } from '@/modules/fulfillment/stores/fulfillmentFlow.store'
-import { useAuthStore } from '@/modules/auth/stores/auth.store'
+  useFulfillmentStore,
+  useFulfillmentFlowStore,
+  useDeliveryQuote,
+} from '@/modules/fulfillment'
+import { useAuthStore } from '@/modules/auth'
 import { useCartStore } from '@/modules/cart'
 import { useBranchStore } from '@/modules/branch'
-import { useDeliveryQuote } from '@/modules/fulfillment'
 import { useI18n } from 'vue-i18n'
 import { formatPrice } from '@/utils/money'
-import { useLoyaltyQuery } from '@/modules/account'
-import { starsFor } from '@/modules/account'
 import OrderComposition from './OrderComposition.vue'
 import MessageFilledIcon from '~icons/tabler/message-filled'
 import { useSavedPaymentMethods } from '../composables/useSavedPaymentMethods'
 
 import { useCheckoutFulfillmentSync } from '../composables/useCheckoutFulfillmentSync'
-import {
-  checkoutStarLimit,
-  prepareCheckout,
-  type CheckoutDraft,
-  type OrderFormValues,
-} from '../utils/checkoutPayload'
+import { prepareCheckout, type CheckoutDraft, type OrderFormValues } from '../utils/checkoutPayload'
 import CheckoutContactSection from './CheckoutContactSection.vue'
 import CheckoutAddressSection from './CheckoutAddressSection.vue'
 import CheckoutPaymentSection from './CheckoutPaymentSection.vue'
@@ -91,7 +84,6 @@ const form = reactive<CheckoutDraft>({
   cook_by: null,
   call_operator_for_address: false,
 })
-const loyalty = useLoyaltyQuery()
 
 const isDelivery = computed(
   () =>
@@ -338,7 +330,6 @@ const closedNotice = computed(() => {
   return t('order.form.closed.later', { day, time })
 })
 
-const deliveryFee = computed(() => (isDelivery.value ? delivery.price.value : null))
 const loyaltyRate = computed(() => branchStore.activeBranch?.branch_info?.loyalty)
 const useStars = ref(false)
 useCheckoutDraft({
@@ -358,31 +349,59 @@ useCheckoutDraft({
   },
   useStars,
 })
-const maxStars = computed(() => {
-  const rate = loyaltyRate.value
-  if (!rate?.spend_enabled || !rate.max_percent || !loyalty.data.value?.enabled) return 0
-  const cap = checkoutStarLimit(cartStore.totalAmount, rate.max_percent)
-  return Math.max(
-    Math.min(
-      cap,
-      Math.max(
-        loyalty.data.value.balance -
-          cartStore.items.reduce((sum, item) => sum + (item.stars_price ?? 0) * item.quantity, 0),
-        0,
-      ),
-    ),
-    0,
+const {
+  preview,
+  failed: previewFailed,
+  retry: retryPreview,
+} = useCheckoutPreview(() => {
+  const cart = cartStore.cart
+  const branch = branchStore.activeBranch?.id
+  if (
+    !branch ||
+    !cart?.revision ||
+    cart.branch_id !== branch ||
+    authStore.sessionChanging ||
+    cartUpdating.value ||
+    deliveryBlocked.value ||
+    inlineAddressMissing.value ||
+    !fulfillmentStore.current ||
+    !fulfillmentStore.canOrder
   )
+    return null
+  const operator = canUseOperator.value && form.call_operator_for_address
+  const address = isDelivery.value && !operator ? fulfillmentStore.deliveryAddress : null
+  return {
+    cartId: cart.id,
+    revision: cart.revision,
+    sessionEpoch: authStore.sessionEpoch,
+    subtotal: cartStore.totalAmount,
+    addressKey: JSON.stringify(address),
+    body: {
+      branch_id: branch,
+      fulfillment_type: fulfillmentType.value,
+      address_by_operator: operator,
+      ...(address
+        ? {
+            address: {
+              latitude: address.latitude,
+              longitude: address.longitude,
+              street: address.street.trim(),
+              house: address.house.trim(),
+              formatted: address.geo?.formatted,
+            },
+          }
+        : {}),
+      spend_points: useStars.value,
+    },
+  }
 })
-const starsToSpend = computed(() => (useStars.value ? maxStars.value : 0))
-const earnedBaseStars = computed(() =>
-  starsToSpend.value > 0
-    ? starsFor(cartStore.totalAmount - starsToSpend.value * 100, 0, loyaltyRate.value)
-    : cartStore.baseStars,
+const deliveryFee = computed(() =>
+  isDelivery.value ? (preview.value?.delivery?.price ?? null) : null,
 )
-const orderTotal = computed(
-  () => cartStore.totalAmount - starsToSpend.value * 100 + (deliveryFee.value ?? 0),
-)
+const maxStars = computed(() => preview.value?.allowed_points ?? 0)
+const starsToSpend = computed(() => preview.value?.applied_points ?? 0)
+const earnedBaseStars = computed(() => preview.value?.earned_base_stars ?? 0)
+const orderTotal = computed(() => preview.value?.total ?? null)
 
 const headline = computed(() => {
   if (fulfillmentType.value === 'delivery') return t('order.form.headlineDelivery')
@@ -457,7 +476,17 @@ function updateInlineAddress(address: DeliveryAddress) {
     fulfillmentStore.choose(branchId, { type: 'delivery', address: normalized })
 }
 
+async function refreshPreview() {
+  try {
+    await cartStore.fetchCart(undefined, true)
+    retryPreview()
+  } catch {
+    // Keep the failed state and the retry action available while offline.
+  }
+}
+
 function handleSubmit() {
+  if (orderTotal.value === null) return
   const result = prepareCheckout({
     draft: form,
     cartUpdating: props.isLoading || props.cartBlocked || cartUpdating.value,
@@ -658,7 +687,9 @@ function handleSubmit() {
             class="mt-1 flex justify-between border-t border-gray-200 pt-3 text-base font-bold text-gray-950"
           >
             <span>{{ t('order.form.orderTotal') }}</span>
-            <span class="tabular-nums">{{ formatPrice(orderTotal) }}</span>
+            <span class="tabular-nums">{{
+              orderTotal === null ? '—' : formatPrice(orderTotal)
+            }}</span>
           </div>
           <LoyaltyEarnings
             plain
@@ -675,6 +706,10 @@ function handleSubmit() {
       <p v-if="deliveryBlocked" class="text-center text-sm font-medium text-red-500">
         {{ delivery.hint.value }}
       </p>
+      <div v-if="previewFailed" role="alert" class="text-center text-sm">
+        <p>{{ t('errors.fallback') }}</p>
+        <Button type="button" variant="text" :label="t('common.retry')" @click="refreshPreview" />
+      </div>
       <div v-if="fulfillmentSync === 'failed'" role="alert" class="text-center text-sm">
         <p>{{ t('order.form.fulfillmentSyncFailed') }}</p>
         <Button type="button" variant="text" :label="t('common.retry')" @click="retryFulfillment" />
@@ -694,11 +729,12 @@ function handleSubmit() {
         <Button
           type="submit"
           :label="
-            savedPayment.selectedId.value && savedPayment.available.value
+            orderTotal !== null && savedPayment.selectedId.value && savedPayment.available.value
               ? t('order.savedPayment.payAmount', { amount: formatPrice(orderTotal) })
               : t('order.form.submit')
           "
           :disabled="
+            orderTotal === null ||
             cartBlocked ||
             cartUpdating ||
             deliveryBlocked ||

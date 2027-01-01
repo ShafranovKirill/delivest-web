@@ -1,4 +1,5 @@
 export { useActiveOrdersQuery } from './composables/useActiveOrdersQuery'
+export { useOrderStore } from './stores/order.store'
 export { default as ActiveOrderCard } from './components/active/ActiveOrderCard.vue'
 export { default as ActiveOrderModal } from './components/active/ActiveOrderModal.vue'
 export type { ActiveOrder } from './api/order.service'

@@ -14,9 +14,7 @@ vi.mock('@/modules/auth/stores/auth.store', () => ({ useAuthStore: () => auth })
 vi.mock('@/modules/franchise/stores/franchise.store', () => ({ useFranchiseStore: () => ({ setFranchise }) }))
 vi.mock('@/modules/franchise/api/franchise.service', () => ({ FranchiseService: { getFranchise } }))
 vi.mock('@/modules/branch/api/branch.service', () => ({ BranchService: { getBranches } }))
-vi.mock('@/modules/analytics/useMetrikaAnalytics', () => ({ useMetrikaAnalytics: () => ({
-  disable: vi.fn(), applyConfig: vi.fn(), revalidate: vi.fn(), confirmWatermark: vi.fn(),
-}) }))
+const metrika = { disable: vi.fn(), applyConfig: vi.fn(), revalidate: vi.fn(), confirmWatermark: vi.fn() }
 vi.mock('@/api/client', () => ({ queryClient: { invalidateQueries, getQueryData: vi.fn() } }))
 vi.mock('@/api/socket', () => ({ getSocket }))
 vi.mock('@/i18n', () => ({ currentLocale: () => 'ru' }))
@@ -49,7 +47,7 @@ afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals() })
 
 it('subscribes to updates and polls the manifest when no watermark arrives', async () => {
   const scope = effectScope()
-  scope.run(() => useStorefrontUpdates())
+  scope.run(() => useStorefrontUpdates(metrika, () => auth.sessionEpoch))
   await Promise.resolve()
   expect(getSocket).toHaveBeenCalledOnce()
   await vi.advanceTimersByTimeAsync(21_000)
@@ -59,7 +57,7 @@ it('subscribes to updates and polls the manifest when no watermark arrives', asy
 
 it('applies a socket revision to menu queries', async () => {
   const scope = effectScope()
-  scope.run(() => useStorefrontUpdates())
+  scope.run(() => useStorefrontUpdates(metrika, () => auth.sessionEpoch))
   await Promise.resolve()
   const revision = channelOn.mock.calls.find(call => call[0] === 'revision')?.[1] as ((value: unknown) => void)
   expect(revision).toBeTypeOf('function')
@@ -70,7 +68,7 @@ it('applies a socket revision to menu queries', async () => {
 
 it('retries a failed branch refresh for the same franchise revision', async () => {
   const scope = effectScope()
-  scope.run(() => useStorefrontUpdates())
+  scope.run(() => useStorefrontUpdates(metrika, () => auth.sessionEpoch))
   await Promise.resolve()
   const revision = channelOn.mock.calls.find(call => call[0] === 'revision')?.[1] as ((value: unknown) => void)
   getBranches.mockRejectedValueOnce(new Error('temporary failure')).mockResolvedValueOnce([{ id: pilot }])

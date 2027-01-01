@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { computed, onMounted, onUnmounted, provide, ref } from 'vue'
+import { computed, onMounted, onUnmounted, provide, ref, watch } from 'vue'
 import { useHead } from '@vueuse/head'
-import { useThemeStore } from '@/modules/settings/stores/theme.store'
+import { useThemeStore } from '@/modules/settings'
 import { useLocaleStore } from '@/modules/settings/stores/locale.store'
 import { useFranchiseStore } from '@/modules/franchise/stores/franchise.store'
 import { useBrandColor } from '@/modules/franchise/composables/useBrandColor'
@@ -11,11 +11,13 @@ import { useAuthStore } from '@/modules/auth/stores/auth.store'
 import { useRoute } from 'vue-router'
 import { useBranchStore } from '@/modules/branch/stores/branch.store'
 import { useStorefrontUpdates } from '@/modules/branch/composables/useStorefrontUpdates'
+import { useMetrikaAnalytics } from '@/modules/analytics'
 import MaintenanceView from '@/components/MaintenanceView.vue'
 import { useMenuQuery } from '@/modules/menu'
+import { useMenuStore } from '@/modules/menu'
 import { catalogSuggestionsKey, cartEditCoordinatorKey, createCartEditCoordinator } from '@/modules/shared'
 
-useThemeStore()
+const themeStore = useThemeStore()
 useBrandColor()
 const localeStore = useLocaleStore()
 const franchiseStore = useFranchiseStore()
@@ -38,7 +40,11 @@ provide(catalogSuggestionsKey, () => {
     ),
   )
 })
-useStorefrontUpdates()
+const metrika = useMetrikaAnalytics()
+const menuStore = useMenuStore()
+metrika.setProductState(() => ({ open: menuStore.isProductModalOpen, product: menuStore.activeProduct }))
+useStorefrontUpdates(metrika, () => authStore.sessionEpoch)
+watch(() => franchiseStore.defaultTheme, (theme) => themeStore.setDefaultTheme(theme), { immediate: true, flush: 'sync' })
 const maintenance = computed(() => {
   if (route.name === 'order-confirmation' || route.name === 'my-orders') return false
   if (franchiseStore.franchise?.maintenance_enabled) return true

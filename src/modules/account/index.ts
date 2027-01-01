@@ -1,6 +1,7 @@
 export { useMyOrdersQuery } from './composables/useMyOrdersQuery'
 export { starsFor } from './utils/stars'
 export { useLoyaltyQuery } from './composables/useLoyaltyQuery'
+export { useAddressesQuery } from './composables/useAddressesQuery'
 export { useLoyaltyModalStore } from './stores/loyalty.store'
 export { default as LoyaltyCategoryButton } from './components/LoyaltyCategoryButton.vue'
 export { default as OrderEarnings } from './components/OrderEarnings.vue'

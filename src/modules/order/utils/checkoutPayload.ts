@@ -1,15 +1,6 @@
 import type { FulfillmentType } from '@/modules/cart'
-import {
-  emptyDeliveryAddress,
-  toAddressPayload,
-  type DeliveryAddress,
-} from '@/modules/fulfillment/utils/deliveryAddress'
+import { emptyDeliveryAddress, toAddressPayload, type DeliveryAddress } from '@/modules/fulfillment'
 import type { CreateOrderPayload } from '../api/order.service'
-
-export function checkoutStarLimit(total: number, maxPercent: number) {
-  const discountable = Math.max(total - 100, 0)
-  return Math.min(Math.floor((total * maxPercent) / 10_000), Math.floor(discountable / 100))
-}
 
 export type PaymentMethod = 'cash' | 'card_offline' | 'online'
 

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { watch } from 'vue'
+import { provide, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { useMetrikaAnalytics } from '@/modules/analytics/useMetrikaAnalytics'
 import { useTopMailAnalytics } from '@/modules/analytics/useTopMailAnalytics'
@@ -23,10 +23,17 @@ import AddressPrompt from '@/modules/fulfillment/components/AddressPrompt.vue'
 import FulfillmentPicker from '@/modules/fulfillment/components/FulfillmentPicker.vue'
 import { useCartStore } from '@/modules/cart'
 import { useLiveOrders } from '@/modules/order/composables/useLiveOrders'
+import { useOrderStore } from '@/modules/order'
+import { useLoyaltyQuery } from '@/modules/account'
+import { useAddressesQuery } from '@/modules/account'
+import { addressQueryKey } from '@/modules/shared'
 
 const viewportStore = useViewportStore()
 const branchStore = useBranchStore()
 const cartStore = useCartStore()
+const orderStore = useOrderStore()
+const loyalty = useLoyaltyQuery()
+provide(addressQueryKey, useAddressesQuery())
 const authStore = useAuthStore()
 const analytics = useFunnelAnalytics()
 const route = useRoute()
@@ -48,7 +55,7 @@ useLiveOrders()
     class="min-h-screen flex flex-col mx-auto items-center bg-white rounded-b-4xl lg:rounded-b-[70px] overflow-clip"
   >
     <TopBar v-if="!viewportStore.isMobile" />
-    <MainHeader />
+    <MainHeader :created-order-id="orderStore.createdOrderId" />
 
     <main class="w-full mx-auto flex-1">
       <router-view />
@@ -57,11 +64,11 @@ useLiveOrders()
   <div class="w-full max-w-7xl mx-auto">
     <MainFooter />
   </div>
-  <MainSidebar />
+  <MainSidebar :loyalty-balance="loyalty.data.value?.enabled ? loyalty.data.value.balance : null" />
   <ContactModal />
   <BranchSelectModal />
   <AuthModal />
-  <ProfileDialog />
+  <ProfileDialog :loyalty-balance="loyalty.data.value?.enabled ? loyalty.data.value.balance : null" />
   <AddressPrompt />
   <FulfillmentPicker :subtotal="cartStore.totalAmount" />
   <UniversalMobileModal v-if="viewportStore.isMobile" />

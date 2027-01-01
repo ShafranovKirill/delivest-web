@@ -7,14 +7,14 @@ import { useAuthStore } from '@/modules/auth/stores/auth.store'
 import { useBranchStore } from '@/modules/branch/stores/branch.store'
 import { commerceDelta, createMetrikaRuntime, loadMetrikaSdk, type AdvertisingConfig } from './metrika'
 import type { CartItem } from '@/modules/cart/api/cart.service'
-import { useMenuStore } from '@/modules/menu/stores/menu.store'
 
 const advertisingApi = axios.create({ withCredentials: true, headers: { 'Content-Type': 'application/json' } })
 
 export const useMetrikaAnalytics = defineStore('metrikaAnalytics', () => {
   const auth = useAuthStore()
   const branch = useBranchStore()
-  const menu = useMenuStore()
+  let productState: () => { open: boolean; product: Parameters<ReturnType<typeof createMetrikaRuntime>['detail']>[0] | null } =
+    () => ({ open: false, product: null })
   let request: AbortController | null = null
   let identityRequest: AbortController | null = null
   let identityPending: Promise<unknown> | null = null
@@ -42,9 +42,10 @@ export const useMetrikaAnalytics = defineStore('metrikaAnalytics', () => {
       return isMenu && document.querySelector('[id^="category-"]') !== null
     },
     ready: () => {
-      if (menu.isProductModalOpen && menu.activeProduct) {
+      const { open, product } = productState()
+      if (open && product) {
         track('product_view')
-        runtime.detail(menu.activeProduct)
+        runtime.detail(product)
       }
     },
     layer: event => {
@@ -76,7 +77,7 @@ export const useMetrikaAnalytics = defineStore('metrikaAnalytics', () => {
     expire()
     if (!permitted()) return
     if (event === 'product_view') {
-      const product = menu.activeProduct?.id
+      const product = productState().product?.id
       if (product !== viewedProduct) runtime.closeDetail()
       viewedProduct = product
     }
@@ -87,6 +88,8 @@ export const useMetrikaAnalytics = defineStore('metrikaAnalytics', () => {
     viewedProduct = undefined
     runtime.closeDetail()
   }
+
+  function setProductState(getState: typeof productState) { productState = getState }
 
   async function refresh() {
     const branchId = branch.activeBranch?.id
@@ -157,6 +160,7 @@ export const useMetrikaAnalytics = defineStore('metrikaAnalytics', () => {
   return {
     start, flushIdentity, page: () => { expire(); if (permitted()) runtime.page() }, track,
     detail: (...args: Parameters<typeof runtime.detail>) => { expire(); if (permitted()) runtime.detail(...args) },
+    setProductState,
     closeDetail,
     confirmWatermark: (validUntil: string) => {
       const until = Date.parse(validUntil)

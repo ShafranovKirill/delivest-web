@@ -4,7 +4,6 @@ import { createPinia, setActivePinia } from 'pinia'
 const transport = vi.hoisted(() => ({ get: vi.fn(), post: vi.fn(), load: vi.fn(), ym: vi.fn(), menu: vi.fn() }))
 const auth = reactive({ client: null as { id: string } | null, sessionEpoch: 1, accessToken: null as string | null })
 const menu = reactive({ isProductModalOpen: false, activeProduct: null as { id: string; price: number } | null })
-vi.mock('@/modules/menu/stores/menu.store', () => ({ useMenuStore: () => menu }))
 const branch = reactive({ activeBranch: { id: 'branch-a' } })
 vi.mock('axios', () => ({ default: { create: () => ({ get: transport.get, post: transport.post }) } }))
 vi.mock('@/utils/env', () => ({ getApiBaseUrl: () => 'https://api.test' }))
@@ -22,6 +21,13 @@ const flush = async () => {
   for (let index = 0; index < 12; index++) await Promise.resolve()
   await nextTick()
 }
+function startTracking() {
+  const analytics = useMetrikaAnalytics()
+  analytics.setProductState(() => ({ open: menu.isProductModalOpen, product: menu.activeProduct }))
+  analytics.start()
+  return analytics
+}
+
 beforeEach(() => {
   vi.useFakeTimers()
   setActivePinia(createPinia())
@@ -44,7 +50,7 @@ beforeEach(() => {
 afterEach(() => { store?.$dispose(); store = undefined; vi.useRealTimers(); vi.unstubAllGlobals() })
 
 it('disabled config only polls our config endpoint and allocates no provider layer', async () => {
-  store = useMetrikaAnalytics(); store.start()
+  store = startTracking()
   await flush()
   store.track('cart_add')
   await vi.advanceTimersByTimeAsync(20_000)
@@ -60,7 +66,7 @@ it('uses the server lease on 200 and refreshes that lease from 304', async () =>
     valid_until: new Date(Date.now() + 1_000).toISOString(),
   }), { status: 200, headers: { etag: 'W/"advertising-one"' } })
   transport.get.mockResolvedValueOnce(response)
-  store = useMetrikaAnalytics(); store.start()
+  store = startTracking()
   await flush()
   expect(transport.load).toHaveBeenCalledTimes(1)
 
@@ -82,7 +88,7 @@ it('uses the server lease on 200 and refreshes that lease from 304', async () =>
 it('a stale config response cannot reenable the old branch after identity changes', async () => {
   let resolve!: (value: unknown) => void
   transport.get.mockReturnValueOnce(new Promise(done => { resolve = done })).mockResolvedValue(disabled)
-  store = useMetrikaAnalytics(); store.start()
+  store = startTracking()
   const signal = transport.get.mock.calls[0]?.[1].signal as AbortSignal
   auth.sessionEpoch++
   auth.client = { id: 'client-b' }
@@ -96,7 +102,7 @@ it('a stale config response cannot reenable the old branch after identity change
 
 it('disabling during poll destroys a loaded counter and fences late getClientID callbacks', async () => {
   transport.get.mockResolvedValueOnce(enabled).mockResolvedValue(disabled)
-  store = useMetrikaAnalytics(); store.start()
+  store = startTracking()
   await flush()
   const callback = transport.ym.mock.calls.find(([, method]) => method === 'getClientID')?.[2] as (value: string) => void
   expect(callback).toBeTypeOf('function')
@@ -110,7 +116,7 @@ it('pre-order identity flush has a fixed 200ms ceiling even when optional captur
   vi.stubGlobal('window', { location: { href: 'https://shop.test/center?yclid=123', origin: 'https://shop.test', pathname: '/center', search: '?yclid=123' } })
   transport.get.mockResolvedValue(enabled)
   transport.post.mockReturnValue(new Promise(() => undefined))
-  store = useMetrikaAnalytics(); store.start()
+  store = startTracking()
   await flush()
   let finished = false
   const waiting = store.flushIdentity().then(() => { finished = true })
@@ -125,7 +131,7 @@ it('late configuration records the currently visible loaded menu and forwards th
   let resolve!: (value: unknown) => void
   transport.get.mockReturnValueOnce(new Promise(done => { resolve = done }))
   transport.menu.mockReturnValue({ id: 'category-rendered' })
-  store = useMetrikaAnalytics(); store.start()
+  store = startTracking()
   store.track('visit'); store.track('menu_view')
   resolve(enabled)
   await flush()
@@ -140,7 +146,7 @@ it('does not report a cached menu as visible while checkout is the current scree
   vi.stubGlobal('window', { location: { href: 'https://shop.test/center/checkout', origin: 'https://shop.test', pathname: '/center/checkout', search: '' } })
   transport.menu.mockReturnValue({ id: 'category-rendered' })
   transport.get.mockResolvedValue(enabled)
-  store = useMetrikaAnalytics(); store.start()
+  store = startTracking()
   await flush()
   expect(transport.ym.mock.calls.filter(([, method]) => method === 'reachGoal').map(([, , goal]) => goal)).toEqual(['delivest_visit'])
 })
@@ -152,7 +158,7 @@ for (const duringLoad of [false, true]) {
       transport.get.mockResolvedValue(enabled)
       transport.load.mockReturnValue(new Promise(done => { resolve = done }))
     } else transport.get.mockReturnValue(new Promise(done => { resolve = done }))
-    store = useMetrikaAnalytics(); store.start()
+    store = startTracking()
     await flush()
     menu.isProductModalOpen = true
     menu.activeProduct = { id: '11111111-1111-4111-8111-111111111111', price: 100 }
@@ -174,7 +180,7 @@ for (const duringLoad of [false, true]) {
 it('does not recover a product closed before configuration arrives', async () => {
   let resolve!: (value: unknown) => void
   transport.get.mockReturnValue(new Promise(done => { resolve = done }))
-  store = useMetrikaAnalytics(); store.start()
+  store = startTracking()
   menu.isProductModalOpen = true
   store.track('product_view')
   menu.isProductModalOpen = false

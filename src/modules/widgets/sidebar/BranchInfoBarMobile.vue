@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { useFranchiseStore } from '@/modules/franchise/stores/franchise.store'
-import { useBranchStore } from '@/modules/branch/stores/branch.store'
-import { useSidebarStore } from '@/modules/widgets/sidebar/sidebar.store'
+import { useFranchiseStore } from '@/modules/franchise'
+import { useBranchStore } from '@/modules/branch'
+import { useSidebarStore } from './sidebar.store'
 import { useI18n } from 'vue-i18n'
 
 const { t } = useI18n()

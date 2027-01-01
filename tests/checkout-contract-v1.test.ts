@@ -8,7 +8,6 @@ const fixture = JSON.parse(
 const { post } = vi.hoisted(() => ({ post: vi.fn() }))
 vi.mock('@/api/client', () => ({ api: { post } }))
 const { OrderService } = await import('@/modules/order/api/order.service')
-const { checkoutStarLimit } = await import('@/modules/order/utils/checkoutPayload')
 const { wallClock } = await import('@/modules/branch/utils/zonedTime')
 
 it('uses the v1 money and revision fields and replays the same operation after a lost response', async () => {
@@ -17,9 +16,6 @@ it('uses the v1 money and revision fields and replays the same operation after a
   const body = { ...fixture.request, branch_id: 'branch', cart_id: 'cart' }
   expect(body.expected_total).toBe(fixture.cart.total_amount)
   expect(body.confirmed_payment_total).toBe(fixture.cart.total_amount)
-  expect(checkoutStarLimit(fixture.cart.total_amount, fixture.rounding.max_percent)).toBe(
-    fixture.rounding.expected_points,
-  )
   const clock = wallClock(fixture.time.timezone, new Date(fixture.time.instant))
   expect(
     `${clock.year}-${String(clock.month).padStart(2, '0')}-${String(clock.day).padStart(2, '0')}T${String(clock.hour).padStart(2, '0')}:${String(clock.minute).padStart(2, '0')}:${String(clock.second).padStart(2, '0')}`,

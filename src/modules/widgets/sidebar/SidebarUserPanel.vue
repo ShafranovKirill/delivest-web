@@ -1,14 +1,12 @@
 <script setup lang="ts">
-import { useLoyaltyQuery } from '@/modules/account/composables/useLoyaltyQuery'
 import { computed } from 'vue'
-import { useAuthStore } from '../stores/auth.store'
-import { useSidebarStore } from '@/modules/widgets/sidebar/sidebar.store'
-import { formatPhoneNumber } from '@/modules/widgets/contacts/utils/tel-format'
-import { useAccountLinks } from '../composables/useAccountLinks'
-import SidebarNav from '@/modules/widgets/sidebar/SidebarNav.vue'
+import { useAccountLinks, useAuthStore } from '@/modules/auth'
+import { useSidebarStore } from './sidebar.store'
+import { formatPhoneNumber } from '@/modules/shared'
+import SidebarNav from './SidebarNav.vue'
 import { useI18n } from 'vue-i18n'
 
-const loyalty = useLoyaltyQuery()
+defineProps<{ loyaltyBalance: number | null }>()
 const authStore = useAuthStore()
 const sidebarStore = useSidebarStore()
 const accountLinks = useAccountLinks()
@@ -41,10 +39,10 @@ function signIn() {
         <span v-if="phone" class="block truncate text-xs text-gray-500">{{ phone }}</span>
       </span>
       <span
-        v-if="loyalty.data.value?.enabled"
+        v-if="loyaltyBalance !== null"
         class="inline-flex shrink-0 items-center gap-1 rounded-full bg-amber-50 px-2.5 py-1 text-sm font-bold text-amber-700"
       >
-        <i class="pi pi-star-fill text-xs" aria-hidden="true" />{{ loyalty.data.value.balance }}
+        <i class="pi pi-star-fill text-xs" aria-hidden="true" />{{ loyaltyBalance }}
       </span>
     </button>
     <SidebarNav :aria-label="t('nav.account')" :items="accountLinks" class="pl-8" />

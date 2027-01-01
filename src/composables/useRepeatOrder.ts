@@ -12,25 +12,28 @@ export function useRepeatOrder() {
   const openCart = useOpenCart()
   const repeatingId = ref<string | null>(null)
 
-  function missingCount(order: ActiveOrder) {
-    const inCart = new Set(cartStore.items.map((item) => item.product_id))
-    return order.items.filter((item) => !item.gift && !inCart.has(item.product_id)).length
-  }
-
   function warn(detail: string) {
     toast.add({ severity: 'warn', summary: t('account.orders.repeatOrder'), detail, life: 4000 })
   }
 
   async function repeat(order: ActiveOrder) {
     if (repeatingId.value) return
+    const generation = cartStore.contextGeneration
     repeatingId.value = order.id
     try {
-      await cartStore.repeatOrder(order.id)
-      const missing = missingCount(order)
+      const result = await cartStore.repeatOrder(order.id)
+      if (
+        cartStore.contextGeneration !== generation ||
+        cartStore.cart?.id !== result.id ||
+        cartStore.cart?.revision !== result.revision
+      )
+        return
+      const missing = result.repeat?.skipped.length
       if (cartStore.isEmpty) return warn(t('account.orders.repeatEmpty'))
       if (missing) warn(t('account.orders.repeatPartial'))
       openCart()
     } catch (error) {
+      if (cartStore.contextGeneration !== generation) return
       toast.add({
         severity: 'error',
         summary: t('cart.title'),

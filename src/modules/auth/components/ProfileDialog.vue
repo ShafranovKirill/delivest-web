@@ -4,16 +4,15 @@ import ResponsiveSheet from '@/modules/shared/components/ui/ResponsiveSheet.vue'
 import { useAuthStore } from '../stores/auth.store'
 import { useAccountLinks } from '../composables/useAccountLinks'
 import { useBranchNavigation } from '@/modules/branch/composables/useBranchNavigation'
-import { formatPhoneNumber } from '@/modules/widgets/contacts/utils/tel-format'
+import { formatPhoneNumber } from '@/modules/shared'
 import { useI18n } from 'vue-i18n'
-import { useLoyaltyQuery } from '@/modules/account/composables/useLoyaltyQuery'
 import { useStarsLabel } from '@/modules/shared'
 
 const authStore = useAuthStore()
 const links = useAccountLinks()
 const navigateTo = useBranchNavigation()
 const { t } = useI18n()
-const loyalty = useLoyaltyQuery()
+defineProps<{ loyaltyBalance: number | null }>()
 const starsLabel = useStarsLabel()
 
 const name = computed(() => authStore.client?.name?.trim() || t('auth.profile'))
@@ -43,12 +42,12 @@ function followLink(route: string) {
       </div>
 
       <div
-        v-if="loyalty.data.value?.enabled"
+        v-if="loyaltyBalance !== null"
         class="flex items-center gap-3 rounded-2xl bg-amber-50 px-4 py-3 text-amber-800"
       >
         <i class="pi pi-star-fill" aria-hidden="true" />
         <span class="font-semibold">{{
-          t('loyalty.balance', { stars: starsLabel(loyalty.data.value.balance) })
+          t('loyalty.balance', { stars: starsLabel(loyaltyBalance) })
         }}</span>
       </div>
 

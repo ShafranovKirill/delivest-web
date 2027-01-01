@@ -1,10 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { emptyDeliveryAddress } from '@/modules/fulfillment/utils/deliveryAddress'
-import {
-  buildCreateOrderPayload,
-  checkoutStarLimit,
-  prepareCheckout,
-} from '@/modules/order/utils/checkoutPayload'
+import { buildCreateOrderPayload, prepareCheckout } from '@/modules/order/utils/checkoutPayload'
 
 const address = {
   ...emptyDeliveryAddress('Москва'),
@@ -56,11 +52,8 @@ function payload(input: Parameters<typeof prepareCheckout>[0], owner = cart) {
 }
 
 describe('checkout payload', () => {
-  it('reserves one ruble after promotions and spends only whole stars', () => {
-    expect(
-      [0, 1, 99, 100, 199, 200, 201, 10_000].map((total) => checkoutStarLimit(total, 100)),
-    ).toEqual([0, 0, 0, 0, 0, 1, 1, 99])
-    expect(checkoutStarLimit(10_000, 50)).toBe(50)
+  it('confirms the rendered server total without recalculating it from the cart', () => {
+    expect(payload({ ...snapshot, orderTotal: 58703 }).confirmed_payment_total).toBe(58703)
   })
 
   it('keeps normalized delivery address, scheduled time, and authoritative cart fields', () => {

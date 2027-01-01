@@ -36,7 +36,7 @@ const router = createRouter({
         {
           path: 'branch-info',
           name: 'branch-info',
-          component: () => import('@/modules/branch/views/BranchInfoView.vue'),
+          component: () => import('@/pages/BranchInfoPage.vue'),
         },
         {
           path: 'contacts',

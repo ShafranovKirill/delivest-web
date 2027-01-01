@@ -5,14 +5,12 @@ const reverseRemember = vi.hoisted(() => vi.fn())
 const branchSettings = vi.hoisted(() => ({ mapAddress: false }))
 
 vi.mock('@/modules/branch/stores/branch.store', () => ({
-  useBranchStore: () => ({ activeBranch: null, branches: [], get mapAddress() { return branchSettings.mapAddress } }),
-}))
-vi.mock('@/modules/account/composables/useAddressesQuery', () => ({
-  useAddressesQuery: () => ({
-    data: ref([
-      { id: 'local', city: 'Основной город' },
-      { id: 'nearby', city: 'Соседний город' },
-    ]),
+  useBranchStore: () => ({
+    activeBranch: null,
+    branches: [],
+    get mapAddress() {
+      return branchSettings.mapAddress
+    },
   }),
 }))
 vi.mock('@/modules/fulfillment/composables/useReverseGeocode', () => ({
@@ -96,6 +94,15 @@ describe('cross-city delivery addresses', () => {
   })
 
   it('shows saved addresses from all cities', () => {
-    expect(useDeliveryAddresses().value.map((address) => address.id)).toEqual(['local', 'nearby'])
+    expect(
+      useDeliveryAddresses({
+        data: ref([
+          { id: 'local', city: 'Основной город' },
+          { id: 'nearby', city: 'Соседний город' },
+        ]),
+      } as unknown as Parameters<typeof useDeliveryAddresses>[0]).value.map(
+        (address) => address.id,
+      ),
+    ).toEqual(['local', 'nearby'])
   })
 })
